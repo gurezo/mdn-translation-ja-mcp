@@ -36,16 +36,16 @@
       "pattern": "インターフェース",
       "severity": "warning",
       "message": "MDN 日本語訳では「インターフェイス」に統一する（「インターフェース」は不採用）。",
-      "sourceRef": "mozilla-japan MDN 翻訳レビュー慣行"
+      "sourceRef": "editorial-guideline/references/editorial-guideline.md#MDN 翻訳で頻出する用語表記"
     },
     {
       "id": "EDITORIAL_SPEC_HEADING",
       "skill": "editorial-guideline",
-      "matchType": "literal",
-      "pattern": "## 仕様",
+      "matchType": "regex",
+      "pattern": "## 仕様(?!書)",
       "severity": "warning",
       "message": "見出しは「## 仕様書」に統一する（「## 仕様」はフラグメント不一致の原因になる）。",
-      "sourceRef": "mozilla-japan MDN 翻訳レビュー慣行"
+      "sourceRef": "editorial-guideline/references/editorial-guideline.md#固定見出し"
     },
     {
       "id": "EDITORIAL_BROWSER_COMPAT_HEADING",
@@ -54,7 +54,7 @@
       "pattern": "## ブラウザの互換性",
       "severity": "warning",
       "message": "見出しは「## ブラウザーの互換性」に統一する（自動生成フラグメントと一致させる）。",
-      "sourceRef": "mozilla-japan MDN 翻訳レビュー慣行"
+      "sourceRef": "editorial-guideline/references/editorial-guideline.md#固定見出し"
     },
     {
       "id": "EDITORIAL_TERM_BROWSER_SHORT",

@@ -85,4 +85,10 @@ Mozilla 日本語 L10N は、製品が日本語化されたと感じさせず、
 - 原文のイタリック等の強調を訳でも維持する
 - Wikipedia リンクは概念が一致する言語版を選ぶ。日本語版が別概念なら英語版へ
 
+### ページ内リンクのフラグメント
+
+見出しを訳したら、その見出しへのリンクのフラグメントも訳後の文字列にする。見出しが「一覧表」なら `#一覧表` とする（`#表` ではその節に飛ばない）。定番見出しへリンクする場合は「仕様書」「ブラウザーの互換性」に合わせる。
+
+出典: [translated-content#36277](https://github.com/mdn/translated-content/pull/36277)、[translated-content#40484](https://github.com/mdn/translated-content/pull/40484)
+
 出典: [review-conventions](../../harvest-review-findings/references/review-conventions.md)

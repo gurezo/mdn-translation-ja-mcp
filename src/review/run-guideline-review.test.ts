@@ -26,4 +26,9 @@ describe("runGuidelineReview", () => {
     expect(ruleIds).toContain("EDITORIAL_BROWSER_COMPAT_HEADING");
     expect(ruleIds).toContain("EDITORIAL_TERM_BROWSER_SHORT");
   });
+
+  it("正しい定番見出し「仕様書」は EDITORIAL_SPEC_HEADING にしない", () => {
+    const { findings } = runGuidelineReview("## 仕様書\n\n{{Specifications}}\n");
+    expect(findings.map((f) => f.ruleId)).not.toContain("EDITORIAL_SPEC_HEADING");
+  });
 });

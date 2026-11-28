@@ -18,7 +18,8 @@ description: Applies Mozilla Japan editorial guidelines for notation, katakana, 
 - [ ] カタカナ長音ルール（-er/-or 等は長音、-eer/-ty 等は無長音）
 - [ ] メニュー表記 `[項目]`（前後半角スペース、三点リーダー省略）
 - [ ] 引用符「」、禁止記号（―、～）なし
-- [ ] 用語表記が頻出語リストに一致
+- [ ] 用語表記が頻出語リストに一致（interface は「インターフェイス」）
+- [ ] 定番見出しは「仕様書」「ブラウザーの互換性」
 
 ## Workflow
 

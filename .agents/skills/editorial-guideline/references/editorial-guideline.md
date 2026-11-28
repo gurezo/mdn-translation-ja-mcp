@@ -95,11 +95,23 @@ Mozilla 製品と公式サイト（Pontoon でローカライズされている�
 | syntax | 構文 | シンタックス |
 | sign in/out | ログイン、ログアウト | サインイン、サインアウト |
 | UI | UI、ユーザーインターフェイス | — |
+| interface | インターフェイス | インターフェース |
 | widget | ウィジェット | ウィジット |
 | window manager | ウィンドウマネージャー | ウィンドウマネージャ |
 | attribute | 属性 | アトリビュート |
 | caret | キャレット | カーソル |
 | activity indicator | 読み込み中アイコン | アクティビティインジケーター |
+
+## 固定見出し
+
+次の見出しはページ内フラグメントの自動生成に使われる。表記を変えない。
+
+- Specifications は `## 仕様書`（`## 仕様` は不採用）
+- Browser compatibility は `## ブラウザーの互換性`（`## ブラウザの互換性` は不採用）
+
+ページ内リンク側のフラグメントは、訳した見出し文字列に合わせる。詳細は l10n-guideline を参照。
+
+出典: [translated-content#36277](https://github.com/mdn/translated-content/pull/36277)
 
 ## 表記ルール（補足）
 

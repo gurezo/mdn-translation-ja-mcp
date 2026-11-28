@@ -1,6 +1,6 @@
 ---
 sourceUrl: https://github.com/mdn/translated-content/pulls?q=is%3Apr+is%3Aclosed+label%3Al10n-ja
-retrievedAt: "2026-09-08"
+retrievedAt: "2026-11-28"
 title: MDN 日本語翻訳レビュー慣行
 ---
 
@@ -10,7 +10,7 @@ mozilla-japan/translation の閉じた Issue は作業チケットが中心。�
 
 | ID | スキル | 指摘 | 出典例 |
 | --- | --- | --- | --- |
-| CONV_GLOSSARY_TITLE_EN_JA | l10n-guideline | 用語集 `title` は `English (日本語)` | [#38091](https://github.com/mdn/translated-content/pull/38091) |
+| CONV_GLOSSARY_TITLE_EN_JA | l10n-guideline | 用語集 `title` は `English (日本語)` | [#38091](https://github.com/mdn/translated-content/pull/38091) [#40577](https://github.com/mdn/translated-content/pull/40577) |
 | CONV_SOURCE_COMMIT | l10n-guideline | `l10n.sourceCommit` に英語版コミットハッシュを入れる | [#38090](https://github.com/mdn/translated-content/pull/38090) |
 | CONV_NO_GLOSSARY_SIDEBAR | l10n-guideline | `{{GlossarySidebar}}` は削除（英語版でも廃止） | [#38090](https://github.com/mdn/translated-content/pull/38090) [#38091](https://github.com/mdn/translated-content/pull/38091) |
 | CONV_KEEP_SOURCE_WORDS | l10n-guideline | 原文の語句を省略しない。辞書的意味がずれる訳は避ける | [#37943](https://github.com/mdn/translated-content/pull/37943) |
@@ -21,6 +21,8 @@ mozilla-japan/translation の閉じた Issue は作業チケットが中心。�
 | CONV_KEEP_EMPHASIS | l10n-guideline | 原文のイタリック等の強調を訳でも維持 | [#34442](https://github.com/mdn/translated-content/pull/34442) |
 | CONV_WIKI_CONCEPT_MATCH | l10n-guideline | Wikipedia リンクは概念が一致する言語版を選ぶ。日本語版が別概念なら英語版 | [#35270](https://github.com/mdn/translated-content/pull/35270) |
 | CONV_NO_MIDWORD_SPACE | editorial-guideline | 英単語内部に空白を入れない（`HTM L`、`SS R` は不可） | [#32212](https://github.com/mdn/translated-content/pull/32212) |
+| CONV_STANDARD_HEADINGS | editorial-guideline | 定番見出しは `## 仕様書` と `## ブラウザーの互換性`。フラグメントが自動生成されるため表記を変えない | [#36277](https://github.com/mdn/translated-content/pull/36277) |
+| CONV_FRAGMENT_MATCHES_HEADING | l10n-guideline | ページ内リンクのフラグメントは訳後の見出し文字列と一致させる（見出し「一覧表」なら `#一覧表`） | [#36277](https://github.com/mdn/translated-content/pull/36277) [#40484](https://github.com/mdn/translated-content/pull/40484) |
 
 ## 反映ルール
 

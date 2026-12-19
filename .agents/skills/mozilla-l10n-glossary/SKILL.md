@@ -19,13 +19,19 @@ description: Looks up Mozilla L10N glossary terms and {{glossary}} macro usage f
 3. 既存日本語ページと同じ訳語があるときはそれに揃える
 4. 用語集ページの `title` は `English (日本語)`
 5. 訳語決定後、`mdn_trans_replace_glossary` で第2引数を補完
-6. 用語集にない場合は editorial-guideline / l10n-guideline に従う
+6. 第2引数（画面に出る表示語）が訳されているか確認する。1 引数のままだと英語の id が表示される
+7. 用語集にない場合は editorial-guideline / l10n-guideline に従う
 
 ## {{glossary}} 形式
 
 ```markdown
 {{glossary("compile", "Compile (コンパイル)")}}
+{{glossary("function", "関数")}}
 ```
+
+用語データに表示形がある語はそれに合わせる。データに無い語は日本語の表示語を第2引数に入れる。
+
+出典: [translated-content#40644](https://github.com/mdn/translated-content/pull/40644)、[translated-content#40699](https://github.com/mdn/translated-content/pull/40699)
 
 MCP 用語データ: `src/shared/data/glossary-terms.json`
 

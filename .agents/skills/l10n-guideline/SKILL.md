@@ -26,7 +26,9 @@ description: Applies Mozilla Japan L10N guidelines for natural Japanese translat
 - [ ] 英日併記は初出のみ。括弧内の英語展開も訳す
 - [ ] 原文のイタリック等の強調を維持する
 - [ ] Wikipedia リンクは概念が一致する言語版を選ぶ
+- [ ] 日本語版 Wikipedia のサイト名は「ウィキペディア」（英語版は「Wikipedia」）
 - [ ] ページ内リンクのフラグメントは訳後の見出しと一致（定番は「仕様書」「ブラウザーの互換性」）
+- [ ] リンクテキストはリンク先ページの記事名に合わせる
 
 ## Workflow
 

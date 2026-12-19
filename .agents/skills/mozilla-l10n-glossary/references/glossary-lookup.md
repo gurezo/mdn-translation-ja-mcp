@@ -33,6 +33,9 @@ sign in/out → ログイン/ログアウト, widget（ウィジェット）, to
 - カタカナ語は広く認知されているもの以外は日本語を優先
 - 技術的で分かりにくい用語は説明的・補足的な訳語とする
 - MDN では `{{glossary("id", "表示名")}}` で第2引数を明示する
+- 第2引数は画面に出る表示語。1 引数のままだと英語の id が表示されるので、訳語を入れる（例: `{{glossary("function", "関数")}}`）。用語データに表示形があるときはそれに合わせる
+
+出典: [translated-content#40644](https://github.com/mdn/translated-content/pull/40644)、[translated-content#40699](https://github.com/mdn/translated-content/pull/40699)
 
 ## MCP 連携
 

@@ -24,6 +24,9 @@ description: MDN 翻訳で頻出する用語の抜粋。{{glossary}} 第2引数�
 
 ```markdown
 {{glossary("compile", "Compile (コンパイル)")}}
+{{glossary("function", "関数")}}
 ```
+
+1 引数の `{{glossary("id")}}` は英語の id がそのまま表示される。第2引数に訳語を入れる。
 
 MCP ツール `mdn_trans_replace_glossary` は `src/shared/data/glossary-terms.json` に基づき第2引数を補完する。

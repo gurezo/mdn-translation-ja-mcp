@@ -84,11 +84,25 @@ Mozilla 日本語 L10N は、製品が日本語化されたと感じさせず、
 - 英日併記（`Symbol(シンボル)`）は初出のみ。以降は概念なら日本語、コードなら英語
 - 原文のイタリック等の強調を訳でも維持する
 - Wikipedia リンクは概念が一致する言語版を選ぶ。日本語版が別概念なら英語版へ
+- サイト名もリンク先の言語に合わせる。日本語版なら「ウィキペディア」、英語版なら「Wikipedia」
+
+レビューで示された形（区切りは ` - ` と括弧の両方がある）:
+
+- `[メモ化](https://ja.wikipedia.org/wiki/メモ化) - ウィキペディア`
+- `[DNS over HTTPS](https://ja.wikipedia.org/wiki/DNS_over_HTTPS) (ウィキペディア)`
+
+出典: [translated-content#40699](https://github.com/mdn/translated-content/pull/40699)、[translated-content#40689](https://github.com/mdn/translated-content/pull/40689)
 
 ### ページ内リンクのフラグメント
 
 見出しを訳したら、その見出しへのリンクのフラグメントも訳後の文字列にする。見出しが「一覧表」なら `#一覧表` とする（`#表` ではその節に飛ばない）。定番見出しへリンクする場合は「仕様書」「ブラウザーの互換性」に合わせる。
 
 出典: [translated-content#36277](https://github.com/mdn/translated-content/pull/36277)、[translated-content#40484](https://github.com/mdn/translated-content/pull/40484)
+
+### リンクテキスト
+
+表示文字列はリンク先ページの記事名に合わせる。本文の用語も、そのリンク先で使っている訳語に揃える。
+
+出典: [translated-content#40709](https://github.com/mdn/translated-content/pull/40709)、[translated-content#41056](https://github.com/mdn/translated-content/pull/41056)、[translated-content#40608](https://github.com/mdn/translated-content/pull/40608)
 
 出典: [review-conventions](../../harvest-review-findings/references/review-conventions.md)

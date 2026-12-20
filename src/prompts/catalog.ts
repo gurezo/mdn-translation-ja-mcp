@@ -36,17 +36,31 @@ export const TRANSLATION_PROMPTS: readonly TranslationPromptEntry[] = [
     args: [URL_ARG],
   },
   {
-    name: "mdn_sync",
-    title: "既存訳の sourceCommit 同期",
+    name: "mdn_trans_start",
+    title: "原文のコピー",
     description:
-      "既存の日本語訳に対し、content の最新コミットを l10n.sourceCommit へ反映する手順。",
+      "Tool mdn_trans_start を呼び、content の原文 index.md を translated-content へコピーする。翻訳や他ファイルの編集はしない。",
     args: [URL_ARG],
   },
   {
-    name: "mdn_review",
+    name: "mdn_trans_commit_get",
+    title: "sourceCommit の反映",
+    description:
+      "Tool mdn_trans_commit_get を呼び、l10n.sourceCommit を更新する。本文は再翻訳しない。",
+    args: [URL_ARG],
+  },
+  {
+    name: "mdn_trans_replace_glossary",
+    title: "glossary 第 2 引数の置換",
+    description:
+      "Tool mdn_trans_replace_glossary を呼び、{{glossary}} を第 2 引数付きに置換する。",
+    args: [JA_FILE_ARG],
+  },
+  {
+    name: "mdn_trans_review",
     title: "翻訳の機械レビューと人手確認",
     description:
-      "mdn_trans_review の呼び出し方と、機械では検出しない人手確認項目。対象ファイルは変更しない。",
+      "Tool mdn_trans_review の呼び出し方と、機械では検出しない人手確認項目。対象ファイルは変更しない。",
     args: [JA_FILE_ARG],
   },
 ];

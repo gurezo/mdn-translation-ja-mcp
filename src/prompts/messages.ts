@@ -78,6 +78,10 @@ function requirePromptDescription(name: string): string {
   return entry.description;
 }
 
+function mcpToolCall(name: string): string {
+  return `\`${name}\` は MCP ツールであり、シェルコマンド・npm スクリプトではありません。ターミナルで同名コマンドを実行せず、必ず MCP ツールとして呼び出してください。`;
+}
+
 export function buildTranslatePrompt(url: string): GetPromptResult {
   const text = `# MDN 日本語翻訳（標準フロー）
 
@@ -97,49 +101,84 @@ ${COMMON_CONSTRAINTS}
 6. クライアント LLM が翻訳する。です・ます調で統一する。コードブロックと識別子は翻訳しない。逐語訳ではなく自然な日本語にする。Markdown の見出し・リスト・コードブロック構造は維持する。
 7. MCP ツール \`mdn_trans_replace_glossary\` を、翻訳ファイルの \`jaFile\`（絶対パスまたは \`files/ja/...\`）で呼び出す。
 8. MCP ツール \`mdn_trans_review\` を同じ \`jaFile\` で呼び出す。読み取り専用。レビュー結果を理由に当該ファイルを編集・保存してはならない（ユーザーが明示的に修正を依頼した場合のみ可）。
-9. 次の人手確認項目を提示する。
-
-${HUMAN_REVIEW_ITEMS}`;
+9. 人手確認は Prompt \`mdn_trans_review\` に従い、そこに書かれた人手確認項目を提示する。項目の正本は Prompt \`mdn_trans_review\` であり、この手順では繰り返さない。`;
 
   return promptResult(requirePromptDescription("mdn_translate"), text);
 }
 
-export function buildSyncPrompt(url: string): GetPromptResult {
-  const text = `# 既存訳の sourceCommit 同期
+export function buildTransStartPrompt(url: string): GetPromptResult {
+  const text = `# 原文のコピー
 
 対象 URL: ${url}
 
-既存の日本語訳ファイルの \`l10n.sourceCommit\` を、content リポジトリの最新コミットに合わせます。ユーザーが依頼しない限り、本文の再翻訳はしません。
+この Prompt はクライアント LLM 向けの手順です。MCP サーバー内では LLM を実行しません。
 
-${COMMON_CONSTRAINTS}
+${mcpToolCall("mdn_trans_start")}
 
 ## 手順
 
 1. 対象 URL を確認する: \`${url}\`
-2. 対応する翻訳ファイル \`files/ja/.../index.md\` が存在することを確認する。
-3. MCP ツール \`mdn_trans_commit_get\` を \`url\`=${url} で呼び、\`l10n.sourceCommit\` を反映する。
-4. メタデータの詳細が必要なら Resource \`mdn://guidelines/l10n\` を読む。
-5. ユーザーがレビューも依頼した場合のみ \`mdn_review\` Prompt、または MCP ツール \`mdn_trans_review\` を使う。`;
+2. MCP ツール \`mdn_trans_start\` を \`url\`=${url} で呼び出す。\`content\` の原文 \`index.md\` を \`translated-content\` の対応パスへコピーするだけ。翻訳・\`_redirects.txt\`・他ファイルの編集はしない。既に翻訳ファイルがある場合は、ユーザーに確認してから \`overwrite\` を使う。`;
 
-  return promptResult(requirePromptDescription("mdn_sync"), text);
+  return promptResult(requirePromptDescription("mdn_trans_start"), text);
 }
 
-export function buildReviewPrompt(jaFile: string): GetPromptResult {
+export function buildTransCommitGetPrompt(url: string): GetPromptResult {
+  const text = `# sourceCommit の反映
+
+対象 URL: ${url}
+
+この Prompt はクライアント LLM 向けの手順です。MCP サーバー内では LLM を実行しません。
+
+${mcpToolCall("mdn_trans_commit_get")}
+
+既存の日本語訳ファイルの \`l10n.sourceCommit\` を、content リポジトリの最新コミットに合わせます。ユーザーが依頼しない限り、本文は再翻訳しません。Tool はフロントマターの更新だけを行います。
+
+## 手順
+
+1. 対象 URL を確認する: \`${url}\`
+2. 対応する翻訳ファイル \`files/ja/.../index.md\` が存在することを確認する。無いときは Tool がエラーになる。
+3. MCP ツール \`mdn_trans_commit_get\` を \`url\`=${url} で呼び、\`l10n.sourceCommit\` を反映する。本文は再翻訳しない。`;
+
+  return promptResult(requirePromptDescription("mdn_trans_commit_get"), text);
+}
+
+export function buildReplaceGlossaryPrompt(jaFile: string): GetPromptResult {
+  const text = `# glossary 第 2 引数の置換
+
+対象 jaFile: ${jaFile}
+
+この Prompt はクライアント LLM 向けの手順です。MCP サーバー内では LLM を実行しません。
+
+${mcpToolCall("mdn_trans_replace_glossary")}
+
+## 手順
+
+1. MCP ツール \`mdn_trans_replace_glossary\` を \`jaFile\`=${jaFile} で呼び出す。\`{{glossary("id")}}\` を第 2 引数付きに置換して保存する。`;
+
+  return promptResult(
+    requirePromptDescription("mdn_trans_replace_glossary"),
+    text,
+  );
+}
+
+export function buildTransReviewPrompt(jaFile: string): GetPromptResult {
   const text = `# 翻訳の機械レビューと人手確認
 
 対象 jaFile: ${jaFile}
 
-${COMMON_CONSTRAINTS}
+この Prompt はクライアント LLM 向けの手順です。MCP サーバー内では LLM を実行しません。
+
+${mcpToolCall("mdn_trans_review")}
 
 ## 手順
 
 1. MCP ツール \`mdn_trans_review\` を \`jaFile\`=${jaFile} で呼び出す。このツールは対象ファイルを読むだけで書き込まない。
 2. 返却テキスト（と structuredContent があれば findings）をユーザーに報告する。
 3. レビュー結果を理由に当該ファイルを編集・保存してはならない。ユーザーが「修正して」等と明示した場合のみ編集してよい。
-4. ガイドラインの詳細は Resources（\`mdn://guidelines/editorial\` / \`mdn://guidelines/l10n\` / \`mdn://guidelines/japanese-style\` / \`mdn://glossary\`）を読む。
-5. 次の人手確認項目を提示する。シェルで同名コマンドを探したり、手動スキャンに置き換えたりしない。
+4. 次の人手確認項目を提示する。シェルで同名コマンドを探したり、手動スキャンに置き換えたりしない。
 
 ${HUMAN_REVIEW_ITEMS}`;
 
-  return promptResult(requirePromptDescription("mdn_review"), text);
+  return promptResult(requirePromptDescription("mdn_trans_review"), text);
 }

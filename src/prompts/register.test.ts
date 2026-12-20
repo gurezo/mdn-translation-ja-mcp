@@ -20,6 +20,20 @@ import { MCP_TOOL_NAMES, TRANSLATION_RESOURCE_URIS } from "./messages.js";
 const SAMPLE_URL = "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API";
 const SAMPLE_JA_FILE = "files/ja/web/api/fetch_api/index.md";
 const CURSOR_PATH_RE = /(^|[/\\])\.cursor([/\\]|$)/;
+const PROMPT_NAMES = [
+  "mdn_trans_commit_get",
+  "mdn_trans_replace_glossary",
+  "mdn_trans_review",
+  "mdn_trans_start",
+  "mdn_translate",
+] as const;
+const HUMAN_REVIEW_MARKERS = [
+  "意訳の自然さ",
+  "メソッド名が翻訳されていないか",
+  "STYLE_KATAKANA_AND_GLOSSARY_CONSISTENCY",
+  "STYLE_LIST_AND_PROCEDURE_VOICE",
+  "findings（報告のみ",
+] as const;
 
 async function connectTestClient() {
   const server = createMcpServer();
@@ -60,7 +74,7 @@ describe("MCP translation prompts", () => {
     await server.close();
   });
 
-  it("prompts/list で 3 件を列挙する", async () => {
+  it("prompts/list で 5 件を列挙する", async () => {
     const listed = await client.listPrompts();
     const names = listed.prompts.map((p) => p.name).sort();
     expect(names).toEqual(
@@ -68,7 +82,9 @@ describe("MCP translation prompts", () => {
         .slice()
         .sort(),
     );
-    expect(names).toEqual(["mdn_review", "mdn_sync", "mdn_translate"]);
+    expect(names).toEqual([...PROMPT_NAMES]);
+    expect(names).not.toContain("mdn_sync");
+    expect(names).not.toContain("mdn_review");
   });
 
   it("list の title / description / 必須引数がカタログと一致する", async () => {
@@ -88,55 +104,117 @@ describe("MCP translation prompts", () => {
   });
 
   it("prompts/get で引数が本文に埋め込まれる", async () => {
-    const translate = await client.getPrompt({
-      name: "mdn_translate",
-      arguments: { url: SAMPLE_URL },
-    });
-    expect(promptText(translate)).toContain(SAMPLE_URL);
+    const translate = promptText(
+      await client.getPrompt({
+        name: "mdn_translate",
+        arguments: { url: SAMPLE_URL },
+      }),
+    );
+    expect(translate).toContain(SAMPLE_URL);
 
-    const sync = await client.getPrompt({
-      name: "mdn_sync",
-      arguments: { url: SAMPLE_URL },
-    });
-    expect(promptText(sync)).toContain(SAMPLE_URL);
+    const start = promptText(
+      await client.getPrompt({
+        name: "mdn_trans_start",
+        arguments: { url: SAMPLE_URL },
+      }),
+    );
+    expect(start).toContain(SAMPLE_URL);
 
-    const review = await client.getPrompt({
-      name: "mdn_review",
-      arguments: { jaFile: SAMPLE_JA_FILE },
-    });
-    expect(promptText(review)).toContain(SAMPLE_JA_FILE);
+    const commitGet = promptText(
+      await client.getPrompt({
+        name: "mdn_trans_commit_get",
+        arguments: { url: SAMPLE_URL },
+      }),
+    );
+    expect(commitGet).toContain(SAMPLE_URL);
+    expect(commitGet).toContain("再翻訳しない");
+
+    const glossary = promptText(
+      await client.getPrompt({
+        name: "mdn_trans_replace_glossary",
+        arguments: { jaFile: SAMPLE_JA_FILE },
+      }),
+    );
+    expect(glossary).toContain(SAMPLE_JA_FILE);
+
+    const review = promptText(
+      await client.getPrompt({
+        name: "mdn_trans_review",
+        arguments: { jaFile: SAMPLE_JA_FILE },
+      }),
+    );
+    expect(review).toContain(SAMPLE_JA_FILE);
   });
 
-  it("各 Prompt 本文に Tool 名と Resource URI が含まれる", async () => {
-    const bodies = [
-      promptText(
-        await client.getPrompt({
-          name: "mdn_translate",
-          arguments: { url: SAMPLE_URL },
-        }),
-      ),
-      promptText(
-        await client.getPrompt({
-          name: "mdn_sync",
-          arguments: { url: SAMPLE_URL },
-        }),
-      ),
-      promptText(
-        await client.getPrompt({
-          name: "mdn_review",
-          arguments: { jaFile: SAMPLE_JA_FILE },
-        }),
-      ),
-    ];
+  it("mdn_translate だけが全 Tool 名と Resource URI を含む", async () => {
+    const translate = promptText(
+      await client.getPrompt({
+        name: "mdn_translate",
+        arguments: { url: SAMPLE_URL },
+      }),
+    );
+    for (const tool of MCP_TOOL_NAMES) {
+      expect(translate).toContain(tool);
+    }
+    for (const uri of TRANSLATION_RESOURCE_URIS) {
+      expect(translate).toContain(uri);
+    }
+    expect(translate).toContain("Prompt `mdn_trans_review`");
+    for (const marker of HUMAN_REVIEW_MARKERS) {
+      expect(translate).not.toContain(marker);
+    }
+  });
 
-    for (const body of bodies) {
-      for (const tool of MCP_TOOL_NAMES) {
-        expect(body).toContain(tool);
-      }
+  it("単機能 Prompt は対応する Tool を MCP として呼ぶ", async () => {
+    const cases = [
+      {
+        name: "mdn_trans_start",
+        arguments: { url: SAMPLE_URL },
+        tool: "mdn_trans_start",
+      },
+      {
+        name: "mdn_trans_commit_get",
+        arguments: { url: SAMPLE_URL },
+        tool: "mdn_trans_commit_get",
+      },
+      {
+        name: "mdn_trans_replace_glossary",
+        arguments: { jaFile: SAMPLE_JA_FILE },
+        tool: "mdn_trans_replace_glossary",
+      },
+      {
+        name: "mdn_trans_review",
+        arguments: { jaFile: SAMPLE_JA_FILE },
+        tool: "mdn_trans_review",
+      },
+    ] as const;
+
+    for (const entry of cases) {
+      const body = promptText(
+        await client.getPrompt({
+          name: entry.name,
+          arguments: { ...entry.arguments },
+        }),
+      );
+      expect(body).toContain(entry.tool);
+      expect(body).toContain("シェルコマンド");
       for (const uri of TRANSLATION_RESOURCE_URIS) {
-        expect(body).toContain(uri);
+        expect(body).not.toContain(uri);
       }
     }
+  });
+
+  it("人手確認 5 点は mdn_trans_review だけにある", async () => {
+    const review = promptText(
+      await client.getPrompt({
+        name: "mdn_trans_review",
+        arguments: { jaFile: SAMPLE_JA_FILE },
+      }),
+    );
+    for (const marker of HUMAN_REVIEW_MARKERS) {
+      expect(review).toContain(marker);
+    }
+    expect(review).toContain("編集・保存してはならない");
   });
 
   it("Prompt 本文とサーバー指示に .cursor パスを含まない", async () => {
@@ -150,13 +228,25 @@ describe("MCP translation prompts", () => {
       ),
       promptText(
         await client.getPrompt({
-          name: "mdn_sync",
+          name: "mdn_trans_start",
           arguments: { url: SAMPLE_URL },
         }),
       ),
       promptText(
         await client.getPrompt({
-          name: "mdn_review",
+          name: "mdn_trans_commit_get",
+          arguments: { url: SAMPLE_URL },
+        }),
+      ),
+      promptText(
+        await client.getPrompt({
+          name: "mdn_trans_replace_glossary",
+          arguments: { jaFile: SAMPLE_JA_FILE },
+        }),
+      ),
+      promptText(
+        await client.getPrompt({
+          name: "mdn_trans_review",
           arguments: { jaFile: SAMPLE_JA_FILE },
         }),
       ),
@@ -170,8 +260,12 @@ describe("MCP translation prompts", () => {
 
   it("サーバー指示は Prompt 名へ誘導し Cursor Skill を参照しない", () => {
     expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_translate");
-    expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_sync");
-    expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_review");
+    expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_trans_start");
+    expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_trans_commit_get");
+    expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_trans_replace_glossary");
+    expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_trans_review");
+    expect(MCP_SERVER_INSTRUCTIONS).not.toContain("mdn_sync");
+    expect(MCP_SERVER_INSTRUCTIONS).not.toContain("mdn_review");
     expect(MCP_SERVER_INSTRUCTIONS).not.toContain("mdn-translation-workflow");
   });
 

@@ -3,8 +3,10 @@ import * as z from "zod";
 
 import { findTranslationPrompt } from "./catalog.js";
 import {
-  buildReviewPrompt,
-  buildSyncPrompt,
+  buildReplaceGlossaryPrompt,
+  buildTransCommitGetPrompt,
+  buildTransReviewPrompt,
+  buildTransStartPrompt,
   buildTranslatePrompt,
 } from "./messages.js";
 
@@ -16,6 +18,20 @@ function promptMeta(name: string): { title: string; description: string } {
   return { title: entry.title, description: entry.description };
 }
 
+const urlArgSchema = {
+  url: z
+    .string()
+    .describe("https://developer.mozilla.org/en-US/docs/... 形式の URL"),
+};
+
+const jaFileArgSchema = {
+  jaFile: z
+    .string()
+    .describe(
+      "translated-content 内のパス（絶対パス、または files/ja/ からの相対）",
+    ),
+};
+
 export function registerTranslationPrompts(server: McpServer): void {
   const translate = promptMeta("mdn_translate");
   server.registerPrompt(
@@ -23,44 +39,52 @@ export function registerTranslationPrompts(server: McpServer): void {
     {
       title: translate.title,
       description: translate.description,
-      argsSchema: {
-        url: z
-          .string()
-          .describe("https://developer.mozilla.org/en-US/docs/... 形式の URL"),
-      },
+      argsSchema: urlArgSchema,
     },
     ({ url }) => buildTranslatePrompt(url),
   );
 
-  const sync = promptMeta("mdn_sync");
+  const start = promptMeta("mdn_trans_start");
   server.registerPrompt(
-    "mdn_sync",
+    "mdn_trans_start",
     {
-      title: sync.title,
-      description: sync.description,
-      argsSchema: {
-        url: z
-          .string()
-          .describe("https://developer.mozilla.org/en-US/docs/... 形式の URL"),
-      },
+      title: start.title,
+      description: start.description,
+      argsSchema: urlArgSchema,
     },
-    ({ url }) => buildSyncPrompt(url),
+    ({ url }) => buildTransStartPrompt(url),
   );
 
-  const review = promptMeta("mdn_review");
+  const commitGet = promptMeta("mdn_trans_commit_get");
   server.registerPrompt(
-    "mdn_review",
+    "mdn_trans_commit_get",
+    {
+      title: commitGet.title,
+      description: commitGet.description,
+      argsSchema: urlArgSchema,
+    },
+    ({ url }) => buildTransCommitGetPrompt(url),
+  );
+
+  const glossary = promptMeta("mdn_trans_replace_glossary");
+  server.registerPrompt(
+    "mdn_trans_replace_glossary",
+    {
+      title: glossary.title,
+      description: glossary.description,
+      argsSchema: jaFileArgSchema,
+    },
+    ({ jaFile }) => buildReplaceGlossaryPrompt(jaFile),
+  );
+
+  const review = promptMeta("mdn_trans_review");
+  server.registerPrompt(
+    "mdn_trans_review",
     {
       title: review.title,
       description: review.description,
-      argsSchema: {
-        jaFile: z
-          .string()
-          .describe(
-            "translated-content 内のパス（絶対パス、または files/ja/ からの相対）",
-          ),
-      },
+      argsSchema: jaFileArgSchema,
     },
-    ({ jaFile }) => buildReviewPrompt(jaFile),
+    ({ jaFile }) => buildTransReviewPrompt(jaFile),
   );
 }

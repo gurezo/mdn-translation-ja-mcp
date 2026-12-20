@@ -62,7 +62,7 @@ URL 側の `/docs/` はファイルパスに現れない。解決は [src/shared
 | 副作用 | 対応する翻訳ファイルの front-matter に `l10n.sourceCommit` を書き込む。仕様として `page-type` と `sidebar` を削除する |
 | 読み取り | content の git 履歴（対象原文パスの最新コミット） |
 | やらないこと | 原文コピー、本文の翻訳・再翻訳、glossary 置換、LLM 実行 |
-| 典型的な次の一手 | 新規翻訳では Resources 参照のあとクライアント LLM が翻訳。既存訳の同期ではここで終わり（Prompt `mdn_sync`） |
+| 典型的な次の一手 | 新規翻訳では Resources 参照のあとクライアント LLM が翻訳。既存訳の同期ではここで終わり（Prompt `mdn_trans_commit_get`。本文は再翻訳しない） |
 
 翻訳ファイルが無いときは失敗する。先に `mdn_trans_start` が必要。git 取得は [src/git/get-source-commit.ts](../src/git/get-source-commit.ts)、front-matter は [src/shared/translation-front-matter.ts](../src/shared/translation-front-matter.ts)。
 
@@ -88,7 +88,7 @@ MCP はエディタの開いているファイルを知らない。`jaFile` は�
 | 副作用 | なし（`readOnlyHint`）。対象ファイルへ書き込まない |
 | 読み取り | 対象 `index.md`（`O_RDONLY`）と機械ルール（`review-rules.json`、`prohibited-expressions.json`。各 Resource と同一ファイル） |
 | やらないこと | findings を理由にした自動修正、対象ファイルの整形・追記、シェルでの代替スキャン、LLM 実行。translated-content 外へのパスは拒否 |
-| 典型的な次の一手 | 人手確認項目の提示（Prompt `mdn_review`）。ユーザーが明示しない限り対象ファイルは編集しない |
+| 典型的な次の一手 | 人手確認項目の提示（Prompt `mdn_trans_review`）。ユーザーが明示しない限り対象ファイルは編集しない |
 
 機械では検出しない項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）は Prompt 側の人手確認に残す。
 

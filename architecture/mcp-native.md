@@ -162,15 +162,17 @@ Skill の `SKILL.md`（When to use / checklist）は Resource にしない。Pro
 
 ### Prompts
 
-#107 の名称案を採用する。実装時に変更してよい。Prompt はサーバー内部で LLM を走らせない。クライアントの LLM に標準手順とコンテキストを渡す。
+#107 の名称案を出発点にする。#139 で `mdn_sync` と `mdn_review` を外し、Tool と同名の Prompt を公開した。Prompt はサーバー内部で LLM を走らせない。クライアントの LLM に標準手順とコンテキストを渡す。
 
-| Prompt          | 担う手順                                                                | 現状の置き場                                        |
-| --------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
-| `mdn_translate` | 翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー | `.cursor/skills/mdn-translation-workflow/SKILL.md`  |
-| `mdn_sync`      | 既存訳の `sourceCommit` 同期                                            | workflow Skill の subset、README                    |
-| `mdn_review`    | 機械レビュー呼び出しと人手確認項目                                      | workflow Skill のレビュー節、`01-mdn-mcp-tools.mdc` |
+| Prompt                       | 担う手順                                                                | 現状の置き場                                    |
+| ---------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------- |
+| `mdn_translate`              | 翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー | Prompt 本文。人手確認の正本は `mdn_trans_review` |
+| `mdn_trans_start`            | 原文 1 ファイルのコピー。翻訳や他ファイルの編集はしない                 | Tool `mdn_trans_start` を呼ぶ Prompt            |
+| `mdn_trans_commit_get`       | 既存訳の `sourceCommit` 同期。本文は再翻訳しない                        | Tool `mdn_trans_commit_get` を呼ぶ Prompt       |
+| `mdn_trans_replace_glossary` | `{{glossary}}` 第 2 引数の置換                                          | Tool `mdn_trans_replace_glossary` を呼ぶ Prompt |
+| `mdn_trans_review`           | 機械レビュー呼び出しと人手確認 5 点。対象ファイルは変更しない           | Tool `mdn_trans_review` を呼ぶ Prompt           |
 
-`mdn_translate` が参照する Tool / Resource の順序は #107 の想定フローに従う。ツール対応表とパス指定は Prompt に含め、Cursor 専用 Skill を必須にしない。
+`mdn_translate` が参照する Tool / Resource の順序は #107 の想定フローに従う。ツール対応表とパス指定は `mdn_translate` に含め、単機能 Prompt には複製しない。Cursor 専用 Skill を必須にしない。
 
 ### `MCP_SERVER_INSTRUCTIONS` の目標残量
 
@@ -179,7 +181,7 @@ Skill の `SKILL.md`（When to use / checklist）は Resource にしない。Pro
 - 4 Tools は MCP ツールでありシェルではない
 - `mdn_trans_review` は読み取り専用
 - ワークスペースは兄弟ディレクトリまたは `MDN_CONTENT_ROOT` / `MDN_TRANSLATED_CONTENT_ROOT`
-- 標準手順は Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`）を使う
+- 標準手順は Prompt（`mdn_translate`、および `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review`）を使う
 
 **Cursor Skill パス（`.cursor/skills/mdn-translation-workflow`）への参照は削除する。** 他クライアントではそのパスが存在しない。
 
@@ -212,7 +214,7 @@ MCP クライアントが必要なのは **サーバー登録だけ** である�
 | 現状                                              | 移行先                                                |
 | ------------------------------------------------- | ----------------------------------------------------- |
 | `.cursor/rules/00-mdn-translation.mdc`            | Resource（ガイドライン要約）および Prompt の前提節    |
-| `.cursor/skills/mdn-translation-workflow`         | Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`） |
+| `.cursor/skills/mdn-translation-workflow`         | Prompt（`mdn_translate`、および Tool 同名の 4 Prompt） |
 | `.agents/skills` の translated-content へのコピー | Resource。Skill ラッパは optional                     |
 
 translated-content ワークスペースへ `.cursor/rules` / `.cursor/skills` / `.agents/skills` をコピーしなくても、MCP サーバー登録だけで基本フローが走る（#109 で保証）。

@@ -221,7 +221,7 @@ integrations/cursor/   … optional UX（接続雛形・薄い Rule）
 <p><code>mdn_trans_review</code> と Resource は同一データソースを使う（#106 の要件）。二重の正本は作らない。</p>
 <p>Skill の <code>SKILL.md</code>（When to use / checklist）は Resource にしない。Prompt の手順に含める。<code>references/</code> 本文が Resource の正本である。</p>
 <h3 id="prompts" class="tsd-anchor-link">Prompts<a href="#prompts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<p>#107 の名称案を採用する。実装時に変更してよい。Prompt はサーバー内部で LLM を走らせない。クライアントの LLM に標準手順とコンテキストを渡す。</p>
+<p>#107 の名称案を出発点にする。#139 で <code>mdn_sync</code> と <code>mdn_review</code> を外し、Tool と同名の Prompt を公開した。Prompt はサーバー内部で LLM を走らせない。クライアントの LLM に標準手順とコンテキストを渡す。</p>
 <table>
 <thead>
 <tr>
@@ -234,28 +234,38 @@ integrations/cursor/   … optional UX（接続雛形・薄い Rule）
 <tr>
 <td><code>mdn_translate</code></td>
 <td>翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー</td>
-<td><code>.cursor/skills/mdn-translation-workflow/SKILL.md</code></td>
+<td>Prompt 本文。人手確認の正本は <code>mdn_trans_review</code></td>
 </tr>
 <tr>
-<td><code>mdn_sync</code></td>
-<td>既存訳の <code>sourceCommit</code> 同期</td>
-<td>workflow Skill の subset、README</td>
+<td><code>mdn_trans_start</code></td>
+<td>原文 1 ファイルのコピー。翻訳や他ファイルの編集はしない</td>
+<td>Tool <code>mdn_trans_start</code> を呼ぶ Prompt</td>
 </tr>
 <tr>
-<td><code>mdn_review</code></td>
-<td>機械レビュー呼び出しと人手確認項目</td>
-<td>workflow Skill のレビュー節、<code>01-mdn-mcp-tools.mdc</code></td>
+<td><code>mdn_trans_commit_get</code></td>
+<td>既存訳の <code>sourceCommit</code> 同期。本文は再翻訳しない</td>
+<td>Tool <code>mdn_trans_commit_get</code> を呼ぶ Prompt</td>
+</tr>
+<tr>
+<td><code>mdn_trans_replace_glossary</code></td>
+<td><code>{{glossary}}</code> 第 2 引数の置換</td>
+<td>Tool <code>mdn_trans_replace_glossary</code> を呼ぶ Prompt</td>
+</tr>
+<tr>
+<td><code>mdn_trans_review</code></td>
+<td>機械レビュー呼び出しと人手確認 5 点。対象ファイルは変更しない</td>
+<td>Tool <code>mdn_trans_review</code> を呼ぶ Prompt</td>
 </tr>
 </tbody>
 </table>
-<p><code>mdn_translate</code> が参照する Tool / Resource の順序は #107 の想定フローに従う。ツール対応表とパス指定は Prompt に含め、Cursor 専用 Skill を必須にしない。</p>
+<p><code>mdn_translate</code> が参照する Tool / Resource の順序は #107 の想定フローに従う。ツール対応表とパス指定は <code>mdn_translate</code> に含め、単機能 Prompt には複製しない。Cursor 専用 Skill を必須にしない。</p>
 <h3 id="の目標残量" class="tsd-anchor-link"><code>MCP_SERVER_INSTRUCTIONS</code> の目標残量<a href="#の目標残量" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p><code>src/mcp-server-instructions.ts</code> は Prompt 実装（#107）と同時に薄くする。目標は次のみ。</p>
 <ul>
 <li>4 Tools は MCP ツールでありシェルではない</li>
 <li><code>mdn_trans_review</code> は読み取り専用</li>
 <li>ワークスペースは兄弟ディレクトリまたは <code>MDN_CONTENT_ROOT</code> / <code>MDN_TRANSLATED_CONTENT_ROOT</code></li>
-<li>標準手順は Prompt（<code>mdn_translate</code> / <code>mdn_sync</code> / <code>mdn_review</code>）を使う</li>
+<li>標準手順は Prompt（<code>mdn_translate</code>、および <code>mdn_trans_start</code> / <code>mdn_trans_commit_get</code> / <code>mdn_trans_replace_glossary</code> / <code>mdn_trans_review</code>）を使う</li>
 </ul>
 <p><strong>Cursor Skill パス（<code>.cursor/skills/mdn-translation-workflow</code>）への参照は削除する。</strong> 他クライアントではそのパスが存在しない。</p>
 <p>本 Issue では方針のみ。instructions の実編集は #107。</p>
@@ -316,7 +326,7 @@ integrations/cursor/   … optional UX（接続雛形・薄い Rule）
 </tr>
 <tr>
 <td><code>.cursor/skills/mdn-translation-workflow</code></td>
-<td>Prompt（<code>mdn_translate</code> / <code>mdn_sync</code> / <code>mdn_review</code>）</td>
+<td>Prompt（<code>mdn_translate</code>、および Tool 同名の 4 Prompt）</td>
 </tr>
 <tr>
 <td><code>.agents/skills</code> の translated-content へのコピー</td>

@@ -144,8 +144,10 @@ npm run build
 | Prompt | 引数 | 用途 |
 | --- | --- | --- |
 | `mdn_translate` | `url` | 翻訳開始からレビューまでの標準フロー |
-| `mdn_sync` | `url` | 既存訳の `l10n.sourceCommit` 同期 |
-| `mdn_review` | `jaFile` | 機械レビューと人手確認項目 |
+| `mdn_trans_start` | `url` | 原文 `index.md` のコピーのみ |
+| `mdn_trans_commit_get` | `url` | 既存訳の `l10n.sourceCommit` 同期。本文は再翻訳しない |
+| `mdn_trans_replace_glossary` | `jaFile` | `{{glossary}}` 第 2 引数の置換 |
+| `mdn_trans_review` | `jaFile` | 機械レビューと人手確認項目。対象ファイルは変更しない |
 
 詳細は [MCP Prompts](https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Prompts.html) です。
 
@@ -160,7 +162,7 @@ npm run build
 5. **`mdn_trans_replace_glossary`** — `{{glossary}}` 第 2 引数を補完する
 6. **`mdn_trans_review`** — 機械チェックする（対象ファイルは変更しない）
 
-既存訳の同期は `mdn_sync`、レビューだけなら `mdn_review` です。手順の全体は [Translation Workflow](https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html) です。
+既存訳の同期は `mdn_trans_commit_get`、レビューだけなら `mdn_trans_review` です。手順の全体は [Translation Workflow](https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html) です。
 
 ## Cursor integration（optional）
 

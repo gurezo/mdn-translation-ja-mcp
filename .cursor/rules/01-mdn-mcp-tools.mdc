@@ -30,7 +30,7 @@ MCP ツールが利用できない場合のみ、**mdn-translation-ja-mcp** リ�
 
 それ以外は `node scripts/setup-translated-content-cursor.mjs` で `translated-content/.cursor/mcp.json` を生成し、Cursor をリロードするよう案内する。Rules / Skills のコピーは不要（任意の薄い Rule は `--with-rules`）。
 
-標準手順は MCP Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`）を使う。
+標準手順は MCP Prompt（`mdn_translate`、および `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review`）を使う。
 
 ## 読み取り専用
 

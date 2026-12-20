@@ -26,31 +26,44 @@
 <td>翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー</td>
 </tr>
 <tr>
-<td><code>mdn_sync</code></td>
+<td><code>mdn_trans_start</code></td>
 <td><code>url</code>（必須）</td>
-<td>既存訳の <code>l10n.sourceCommit</code> 同期</td>
+<td>原文 <code>index.md</code> のコピーのみ。翻訳や他ファイルの編集はしない</td>
 </tr>
 <tr>
-<td><code>mdn_review</code></td>
+<td><code>mdn_trans_commit_get</code></td>
+<td><code>url</code>（必須）</td>
+<td>既存訳の <code>l10n.sourceCommit</code> 同期。本文は再翻訳しない</td>
+</tr>
+<tr>
+<td><code>mdn_trans_replace_glossary</code></td>
 <td><code>jaFile</code>（必須）</td>
-<td>機械レビュー呼び出しと人手確認項目</td>
+<td><code>{{glossary}}</code> 第 2 引数の置換</td>
+</tr>
+<tr>
+<td><code>mdn_trans_review</code></td>
+<td><code>jaFile</code>（必須）</td>
+<td>機械レビューの報告と人手確認項目。対象ファイルは変更しない</td>
 </tr>
 </tbody>
 </table>
 <p><code>url</code> は <code>https://developer.mozilla.org/en-US/docs/...</code> 形式です。<code>jaFile</code> は translated-content 内の絶対パス、または <code>files/ja/</code> からの相対パスです。</p>
 <h2 id="共通の制約" class="tsd-anchor-link">共通の制約<a href="#共通の制約" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>各 Prompt は次を手順本文に含みます。</p>
 <ul>
-<li>4 Tools は MCP ツールであり、シェルではない</li>
-<li><code>mdn_trans_review</code> は読み取り専用</li>
-<li>ガイドライン本文は Resource を読む（Prompt には複製しない）</li>
+<li>各 Prompt は、対応する Tool をシェルや npm ではなく MCP ツールとして呼ぶ</li>
+<li>ガイドライン本文の Resource 一覧は <code>mdn_translate</code> だけが持つ。単機能 Prompt には複製しない</li>
+<li><code>mdn_trans_review</code> は読み取り専用。人手確認 5 点の正本もこの Prompt にある</li>
 </ul>
 <h2 id="_" class="tsd-anchor-link"><code>mdn_translate</code><a href="#_" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
-<h2 id="_-1" class="tsd-anchor-link"><code>mdn_sync</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>既存の日本語訳に、content の最新コミットを <code>l10n.sourceCommit</code> へ反映します。ユーザーが依頼しない限り本文の再翻訳はしません。</p>
-<h2 id="_-2" class="tsd-anchor-link"><code>mdn_review</code><a href="#_-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p><code>mdn_trans_review</code> を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）も提示します。対象ファイルは変更しません。</p>
+<p>新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。人手確認 5 点の正本は Prompt <code>mdn_trans_review</code> です。詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
+<h2 id="_-1" class="tsd-anchor-link"><code>mdn_trans_start</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Tool <code>mdn_trans_start</code> を MCP ツールとして呼び、原文 <code>index.md</code> をコピーします。翻訳や他ファイルの編集はしません。</p>
+<h2 id="_-2" class="tsd-anchor-link"><code>mdn_trans_commit_get</code><a href="#_-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Tool <code>mdn_trans_commit_get</code> を呼び、content の最新コミットを <code>l10n.sourceCommit</code> へ反映します。ユーザーが依頼しない限り本文の再翻訳はしません。Tool はフロントマターの更新だけを行います。</p>
+<h2 id="_-3" class="tsd-anchor-link"><code>mdn_trans_replace_glossary</code><a href="#_-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Tool <code>mdn_trans_replace_glossary</code> を <code>jaFile</code> 付きで呼び、<code>{{glossary}}</code> を第 2 引数付きに置換します。</p>
+<h2 id="_-4" class="tsd-anchor-link"><code>mdn_trans_review</code><a href="#_-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Tool <code>mdn_trans_review</code> を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在、findings は報告のみ）も提示します。対象ファイルは変更しません。</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -70,7 +83,9 @@
 <li><a href="#共通の制約"><span>共通の制約</span></a></li>
 <li><a href="#_"><span></span></a></li>
 <li><a href="#_-1"><span></span></a></li>
-<li><a href="#_-2"><span></span></a></li></ul></div></details></div>
+<li><a href="#_-2"><span></span></a></li>
+<li><a href="#_-3"><span></span></a></li>
+<li><a href="#_-4"><span></span></a></li></ul></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">mdn-translation-ja-mcp</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">

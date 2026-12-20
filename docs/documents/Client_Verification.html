@@ -68,7 +68,7 @@
 </tr>
 <tr>
 <td>Prompts を利用できる</td>
-<td>3 件を列挙し、<code>mdn_translate</code> を取得</td>
+<td>検証時は 3 件。現行パッケージ 2.0.0 は 5 件（<code>mdn_translate</code> と Tool 同名の 4 Prompt）</td>
 </tr>
 <tr>
 <td><code>.cursor</code> ディレクトリなしで基本フローを確認できる</td>
@@ -154,7 +154,8 @@
 <pre><code class="bash"><span class="hl-0">--method</span><span class="hl-1"> </span><span class="hl-3">prompts/list</span><br/><span class="hl-0">--method</span><span class="hl-1"> </span><span class="hl-3">prompts/get</span><span class="hl-1"> </span><span class="hl-2">--prompt-name</span><span class="hl-1"> </span><span class="hl-3">mdn_translate</span><span class="hl-1"> </span><span class="hl-5">\</span><br/><span class="hl-1">  </span><span class="hl-2">--prompt-args</span><span class="hl-1"> </span><span class="hl-3">url=https://developer.mozilla.org/en-US/docs/Glossary/E2E_inspector</span>
 </code><button type="button">Copy</button></pre>
 
-<p>列挙: <code>mdn_translate</code> / <code>mdn_sync</code> / <code>mdn_review</code></p>
+<p>検証時（2026-09-02、上表のサーバー <code>1.0.0</code>）の列挙は <code>mdn_translate</code> / <code>mdn_sync</code> / <code>mdn_review</code> だった。この節は、その検証をやり直した記録ではない。</p>
+<p>現行パッケージは <code>2.0.0</code>。Prompt は <code>mdn_translate</code> / <code>mdn_trans_start</code> / <code>mdn_trans_commit_get</code> / <code>mdn_trans_replace_glossary</code> / <code>mdn_trans_review</code>。<code>mdn_sync</code> と <code>mdn_review</code> は無い。</p>
 <p><code>mdn_translate</code> の本文に対象 URL と <code>mdn_trans_start</code> が含まれ、<code>.cursor</code> パスは含まれない。</p>
 <h2 id="streamable-http-スモーク" class="tsd-anchor-link">Streamable HTTP スモーク<a href="#streamable-http-スモーク" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <pre><code class="bash"><span class="hl-6">PORT</span><span class="hl-1">=</span><span class="hl-3">13050</span><span class="hl-1"> </span><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">start:http</span><br/><span class="hl-0">npx</span><span class="hl-1"> </span><span class="hl-2">--yes</span><span class="hl-1"> </span><span class="hl-3">@modelcontextprotocol/inspector</span><span class="hl-1"> </span><span class="hl-2">--cli</span><span class="hl-1"> </span><span class="hl-3">http://127.0.0.1:13050/mcp</span><span class="hl-1"> </span><span class="hl-5">\</span><br/><span class="hl-1">  </span><span class="hl-2">--transport</span><span class="hl-1"> </span><span class="hl-3">http</span><span class="hl-1"> </span><span class="hl-2">--method</span><span class="hl-1"> </span><span class="hl-3">initialize</span><br/><span class="hl-0">npx</span><span class="hl-1"> </span><span class="hl-2">--yes</span><span class="hl-1"> </span><span class="hl-3">@modelcontextprotocol/inspector</span><span class="hl-1"> </span><span class="hl-2">--cli</span><span class="hl-1"> </span><span class="hl-3">http://127.0.0.1:13050/mcp</span><span class="hl-1"> </span><span class="hl-5">\</span><br/><span class="hl-1">  </span><span class="hl-2">--transport</span><span class="hl-1"> </span><span class="hl-3">http</span><span class="hl-1"> </span><span class="hl-2">--method</span><span class="hl-1"> </span><span class="hl-3">tools/list</span>

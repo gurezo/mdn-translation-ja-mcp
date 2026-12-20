@@ -2,7 +2,7 @@
 
 MCP クライアントはサーバーを登録するだけで、Tools / Resources / Prompts による標準翻訳フローを実行できます。このディレクトリは **Cursor 専用の補助**です。必須ではありません。
 
-正本の手順は MCP Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`）と Resources（`mdn://guidelines/*`）です。ここに置く Rule / Skill はそれを置き換えません。
+正本の手順は MCP Prompt（`mdn_translate`、および `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review`）と Resources（`mdn://guidelines/*`）です。ここに置く Rule / Skill はそれを置き換えません。
 
 ## 最低限（必須）
 

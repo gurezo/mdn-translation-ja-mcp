@@ -30,7 +30,7 @@ stdio と Streamable HTTP は同じ `createMcpServer()` を使います。トラ
 | --- | --- | --- |
 | [Tools](./mcp-tools.md) | 決定的な副作用・機械検査 | 既存 4 Tools |
 | [Resources](./mcp-resources.md) | クライアントが読む知識（読み取り専用） | ガイドライン本文と機械用 JSON |
-| [Prompts](./mcp-prompts.md) | クライアント LLM 向け手順 | `mdn_translate` / `mdn_sync` / `mdn_review` |
+| [Prompts](./mcp-prompts.md) | クライアント LLM 向け手順 | `mdn_translate` と Tool 同名の `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review` |
 
 自然言語の翻訳はクライアント側の LLM が行います。サーバー内では LLM を実行しません。手順の合成は Prompt が担い、高レベル Tool は追加していません。
 

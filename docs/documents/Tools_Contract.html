@@ -105,7 +105,7 @@
 </tr>
 <tr>
 <td>典型的な次の一手</td>
-<td>新規翻訳では Resources 参照のあとクライアント LLM が翻訳。既存訳の同期ではここで終わり（Prompt <code>mdn_sync</code>）</td>
+<td>新規翻訳では Resources 参照のあとクライアント LLM が翻訳。既存訳の同期ではここで終わり（Prompt <code>mdn_trans_commit_get</code>。本文は再翻訳しない）</td>
 </tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@
 </tr>
 <tr>
 <td>典型的な次の一手</td>
-<td>人手確認項目の提示（Prompt <code>mdn_review</code>）。ユーザーが明示しない限り対象ファイルは編集しない</td>
+<td>人手確認項目の提示（Prompt <code>mdn_trans_review</code>）。ユーザーが明示しない限り対象ファイルは編集しない</td>
 </tr>
 </tbody>
 </table>

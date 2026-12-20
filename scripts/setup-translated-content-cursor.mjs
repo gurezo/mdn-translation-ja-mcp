@@ -168,7 +168,7 @@ function runCli() {
     "  3. 設定 > MCP でサーバー mdn-translation-ja が有効・接続済みか確認",
   );
   console.log(
-    "  4. 標準手順は MCP Prompt（mdn_translate / mdn_sync / mdn_review）を使う（npm start は不要）",
+    "  4. 標準手順は MCP Prompt（mdn_translate、および mdn_trans_start / mdn_trans_commit_get / mdn_trans_replace_glossary / mdn_trans_review）を使う（npm start は不要）",
   );
   if (!withRules) {
     console.log("");

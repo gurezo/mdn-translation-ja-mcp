@@ -29,19 +29,20 @@
 <li>クライアント LLM が翻訳する。です・ます調。コードブロックと識別子は翻訳しない。Markdown 構造は維持する</li>
 <li><code>mdn_trans_replace_glossary</code> で <code>{{glossary}}</code> 第 2 引数を補完する</li>
 <li><code>mdn_trans_review</code> で機械チェックする（読み取り専用。結果を理由に当該ファイルを編集しない）</li>
-<li>人手確認項目を提示する</li>
+<li>人手確認項目は Prompt <code>mdn_trans_review</code> に従う</li>
 </ol>
-<h2 id="既存訳の同期（）" class="tsd-anchor-link">既存訳の同期（<code>mdn_sync</code>）<a href="#既存訳の同期（）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h2 id="既存訳の同期（）" class="tsd-anchor-link">既存訳の同期（<code>mdn_trans_commit_get</code>）<a href="#既存訳の同期（）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ol>
 <li>対象 URL と対応する <code>files/ja/.../index.md</code> があることを確認する</li>
-<li><code>mdn_trans_commit_get</code> で <code>l10n.sourceCommit</code> を更新する</li>
-<li>ユーザーがレビューも依頼した場合のみ <code>mdn_review</code> または <code>mdn_trans_review</code> を使う</li>
+<li>Prompt <code>mdn_trans_commit_get</code>、または Tool <code>mdn_trans_commit_get</code> で <code>l10n.sourceCommit</code> を更新する。本文は再翻訳しない</li>
+<li>ユーザーがレビューも依頼した場合のみ Prompt <code>mdn_trans_review</code>、または Tool <code>mdn_trans_review</code> を使う</li>
 </ol>
-<h2 id="レビューのみ（）" class="tsd-anchor-link">レビューのみ（<code>mdn_review</code>）<a href="#レビューのみ（）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h2 id="レビューのみ（）" class="tsd-anchor-link">レビューのみ（<code>mdn_trans_review</code>）<a href="#レビューのみ（）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ol>
-<li><code>mdn_trans_review</code> を <code>jaFile</code> 付きで呼ぶ</li>
+<li>Prompt <code>mdn_trans_review</code>、または Tool <code>mdn_trans_review</code> を <code>jaFile</code> 付きで呼ぶ</li>
 <li>返却テキストを報告する</li>
 <li>ユーザーが明示しない限り対象ファイルは編集しない</li>
+<li>人手確認 5 点（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在、findings は報告のみ）を提示する</li>
 </ol>
 <h2 id="パスの対応" class="tsd-anchor-link">パスの対応<a href="#パスの対応" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>URL <code>/en-US/docs/&lt;Category&gt;/&lt;Slug...&gt;</code> は <code>files/ja/&lt;category&gt;/&lt;slug...&gt;/index.md</code> に対応します。URL 側の <code>docs/</code> はファイルパスに現れません。</p>

@@ -5,7 +5,7 @@ description: Runs the MDN Japanese translation MCP workflow via Cursor MCP (serv
 
 # MDN Translation Workflow
 
-この Skill は Cursor 向けの **optional** 補助です。正本の手順は MCP Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`）です。translated-content へこの Skill や Rules をコピーしなくても、MCP サーバー登録だけで基本フローを実行できます。
+この Skill は Cursor 向けの **optional** 補助です。正本の手順は MCP Prompt（`mdn_translate`、および `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review`）です。translated-content へこの Skill や Rules をコピーしなくても、MCP サーバー登録だけで基本フローを実行できます。
 
 ## Prerequisites
 

@@ -28,7 +28,7 @@ CI では同じ stdio 入口を公式 SDK `Client` + `StdioClientTransport` で�
 | Cursor 以外のクライアントで MCP 接続できる         | MCP Inspector（stdio / Streamable HTTP）で `initialize` 成功 |
 | Tools を利用できる                                 | 4 件を列挙し、一時ワークスペースで 4 Tools を順に呼び出し    |
 | Resources を利用できる                             | 7 URI を列挙し、`mdn://guidelines/editorial` を取得          |
-| Prompts を利用できる                               | 3 件を列挙し、`mdn_translate` を取得                         |
+| Prompts を利用できる                               | 検証時は 3 件。現行パッケージ 2.0.0 は 5 件（`mdn_translate` と Tool 同名の 4 Prompt） |
 | `.cursor` ディレクトリなしで基本フローを確認できる | 一時ディレクトリに `.cursor` を置かず、フロー完了後も未作成  |
 | 検証結果がドキュメント化されている                 | 本文書                                                       |
 
@@ -120,7 +120,9 @@ npx --yes @modelcontextprotocol/inspector --cli node dist/index.js --method init
   --prompt-args url=https://developer.mozilla.org/en-US/docs/Glossary/E2E_inspector
 ```
 
-列挙: `mdn_translate` / `mdn_sync` / `mdn_review`
+検証時（2026-09-02、上表のサーバー `1.0.0`）の列挙は `mdn_translate` / `mdn_sync` / `mdn_review` だった。この節は、その検証をやり直した記録ではない。
+
+現行パッケージは `2.0.0`。Prompt は `mdn_translate` / `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review`。`mdn_sync` と `mdn_review` は無い。
 
 `mdn_translate` の本文に対象 URL と `mdn_trans_start` が含まれ、`.cursor` パスは含まれない。
 

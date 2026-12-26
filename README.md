@@ -100,6 +100,27 @@ npm run doctor
 
 クライアント別の置き場は [Client Integration](https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html) を参照してください。
 
+現行の導入手順は、上記の clone とビルドです。更新するときは `git pull` のあと `npm install` と `npm run build` をやり直します。使っている版は、clone したコミットで特定します。
+
+### npm 公開後の npx 起動
+
+`mdn-translation-ja-mcp` は **まだ npm に公開していません**。公開日は未定です。公開されるまで、`npx` では起動できません。それまでは clone とビルドを使ってください。
+
+公開後は、`mdn-translation-ja-mcp` を clone せずに起動できます。`content` と `translated-content` の fork と clone は、その場合も必要です。stdio の登録例:
+
+- `command`: `npx`
+- `args`: `-y`, `mdn-translation-ja-mcp@1.0.0`
+- `env.MDN_CONTENT_ROOT` / `env.MDN_TRANSLATED_CONTENT_ROOT`: 絶対パス
+
+再現性のため版を固定します。`@latest` は追従用です。更新するときは設定の版を上げます。公開後の設定例:
+
+- Cursor: [examples/cursor/mcp.npx.example.json](examples/cursor/mcp.npx.example.json)
+- Claude Desktop: [examples/mcp/claude-desktop.npx.mcp.json](examples/mcp/claude-desktop.npx.mcp.json)
+- Claude Code: [examples/mcp/claude-code.npx.mcp.json](examples/mcp/claude-code.npx.mcp.json)
+- VS Code: [examples/mcp/vscode.npx.mcp.json](examples/mcp/vscode.npx.mcp.json)
+
+HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http` で起動します。診断は `npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-doctor` です。公開前の診断は `npm run doctor` です。
+
 ### `content` / `translated-content` のパス解決
 
 1. **環境変数（推奨）** — `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を**両方**、絶対パスで指定すると、そのパスを使います。片方だけは不可です。
@@ -238,6 +259,7 @@ npm run docs:publish
 | --- | --- |
 | HTTP で MCP に接続できない | **`npm run start:http` が起動しているか**。クライアントの `url`（ホスト・ポート・パス `/mcp`）が一致しているか。 |
 | MCP が起動しない / `Cannot find module` | `npm run build` 済みか。stdio のときは `args` のパスが **`dist/index.js` の絶対パス**か。 |
+| `npx mdn-translation-ja-mcp` が失敗する | パッケージはまだ npm に公開していない。公開までは clone してビルドした `dist/index.js` を使う。 |
 | `dist/index.js` が無い | リポジトリルートで `npm install` と `npm run build`。 |
 | ワークスペースが解決できない | `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は **両方**セットするか、**両方**未設定にする。 |
 | `content` / `translated-content` が見つからない | 環境変数を絶対パスで指定しているか。省略している場合は、サーバープロセスの cwd の親に両方があるか。`files/en-us` / `files/ja` があるかも見る。`npm run doctor` で一括確認できる。 |

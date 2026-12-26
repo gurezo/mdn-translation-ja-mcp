@@ -63,6 +63,38 @@ npm run doctor
 
 クライアント固有の置き場と Inspector の手順は [Client Integration](./client-integration.md) を参照してください。レビュー指摘の収集は [Agent Skills](./agent-skills.md) です。
 
+現行の導入手順は、上記の clone とビルドです。更新するときは `git pull` のあと `npm install` と `npm run build` をやり直します。使っている版は、clone したコミットで特定します。
+
+## npm 公開後の npx 起動
+
+`mdn-translation-ja-mcp` は **まだ npm に公開していません**。公開日は未定です。公開されるまで、`npx` では起動できません。それまでは clone とビルドを使ってください。
+
+公開後は、`mdn-translation-ja-mcp` を clone せずに起動できます。`content` と `translated-content` の fork と clone は、その場合も必要です。
+
+```json
+{
+  "mcpServers": {
+    "mdn-translation-ja": {
+      "command": "npx",
+      "args": ["-y", "mdn-translation-ja-mcp@1.0.0"],
+      "env": {
+        "MDN_CONTENT_ROOT": "/absolute/path/to/content",
+        "MDN_TRANSLATED_CONTENT_ROOT": "/absolute/path/to/translated-content"
+      }
+    }
+  }
+}
+```
+
+再現性のため版を固定します。`@latest` は追従用です。更新するときは設定の版を上げます。HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http` で起動します。診断は `npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-doctor` です。公開前の診断は `npm run doctor` です。
+
+公開後の設定例:
+
+- [examples/cursor/mcp.npx.example.json](../examples/cursor/mcp.npx.example.json)
+- [examples/mcp/claude-desktop.npx.mcp.json](../examples/mcp/claude-desktop.npx.mcp.json)
+- [examples/mcp/claude-code.npx.mcp.json](../examples/mcp/claude-code.npx.mcp.json)
+- [examples/mcp/vscode.npx.mcp.json](../examples/mcp/vscode.npx.mcp.json)
+
 ## 最初の翻訳
 
 登録後、Prompt **`mdn_translate`** に対象の MDN URL を渡すのが標準手順です。個別に Tool を呼んでも同じです。詳細は [Translation Workflow](./translation-workflow.md) です。

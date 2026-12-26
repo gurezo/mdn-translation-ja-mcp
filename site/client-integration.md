@@ -4,7 +4,7 @@ title: Client Integration
 
 # Client Integration
 
-サーバー側の契約はどのクライアントでも同じです（stdio なら `node dist/index.js` + 環境変数、HTTP なら起動済みの `/mcp`）。設定ファイルの形式だけがクライアント固有です。
+サーバー側の契約はどのクライアントでも同じです（stdio なら `node dist/index.js` + 環境変数、HTTP なら起動済みの `/mcp`）。設定ファイルの形式だけがクライアント固有です。現行の導入は clone した `dist/index.js` です。
 
 ## stdio と Streamable HTTP
 
@@ -29,6 +29,17 @@ HTTP のクライアント設定例:
 Claude Desktop の custom connector は Anthropic 側から公開 HTTPS へつなぐため、手元の `http://127.0.0.1:3050/mcp` には使えません。Desktop では stdio を使います。
 
 接続例の一覧は [examples/README.md](../examples/README.md) です。
+
+## npm 公開後の npx 起動
+
+`mdn-translation-ja-mcp` は **まだ npm に公開していません**。公開日は未定です。公開されるまで、`npx` では起動できません。公開後の stdio は `command` を `npx`、`args` を `-y` と `mdn-translation-ja-mcp@1.0.0` にします。`content` と `translated-content` の fork と clone は、その場合も必要です。
+
+- Cursor: [examples/cursor/mcp.npx.example.json](../examples/cursor/mcp.npx.example.json)
+- Claude Desktop: [examples/mcp/claude-desktop.npx.mcp.json](../examples/mcp/claude-desktop.npx.mcp.json)
+- Claude Code: [examples/mcp/claude-code.npx.mcp.json](../examples/mcp/claude-code.npx.mcp.json)
+- VS Code: [examples/mcp/vscode.npx.mcp.json](../examples/mcp/vscode.npx.mcp.json)
+
+HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http` で起動し、クライアントはこれまでどおり `http://127.0.0.1:3050/mcp` へつなぎます。更新するときは設定の版を上げます。
 
 ## 最小（必須）
 

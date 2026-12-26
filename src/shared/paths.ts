@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -6,6 +7,22 @@ const sharedDir = path.dirname(fileURLToPath(import.meta.url));
 /** パッケージルート（src/shared または dist/shared の 2 つ上） */
 export function getPackageRoot(): string {
   return path.join(sharedDir, "..", "..");
+}
+
+/** package.json の version。MCP サーバーの serverInfo.version に使う */
+export function getPackageVersion(): string {
+  const pkgPath = path.join(getPackageRoot(), "package.json");
+  const parsed: unknown = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    !("version" in parsed) ||
+    typeof parsed.version !== "string" ||
+    parsed.version.length === 0
+  ) {
+    throw new Error("package.json の version を読めません");
+  }
+  return parsed.version;
 }
 
 /** glossary-terms.json（dist/shared/data） */

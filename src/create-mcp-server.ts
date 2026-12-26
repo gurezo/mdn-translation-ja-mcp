@@ -4,16 +4,14 @@ import * as z from "zod";
 import { MCP_SERVER_INSTRUCTIONS } from "./mcp-server-instructions.js";
 import { registerTranslationPrompts } from "./prompts/register.js";
 import { registerGuidelineResources } from "./resources/register.js";
+import { getPackageVersion } from "./shared/paths.js";
 import { resolveWorkspaceRoots } from "./shared/workspace.js";
 import { mdnTransStart } from "./tools/trans-start.js";
 import { mdnTransCommitGet } from "./tools/commit-get.js";
 import { mdnTransReplaceGlossary } from "./tools/replace-glossary.js";
 import { mdnTransReview } from "./tools/review.js";
 
-function toolText(
-  body: string,
-  structuredContent: Record<string, unknown>,
-) {
+function toolText(body: string, structuredContent: Record<string, unknown>) {
   return {
     content: [{ type: "text" as const, text: body }],
     structuredContent,
@@ -24,7 +22,7 @@ export function createMcpServer(): McpServer {
   const server = new McpServer(
     {
       name: "mdn-translation-ja-mcp",
-      version: "1.0.0",
+      version: getPackageVersion(),
     },
     {
       instructions: MCP_SERVER_INSTRUCTIONS,

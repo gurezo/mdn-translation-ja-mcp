@@ -14,17 +14,18 @@ MCP クライアント（Cursor / Claude / VS Code など）からサーバー�
 <p>MDN の本文はリポジトリに含めません。手元では
 <a href="https://github.com/mdn/content">mdn/content</a> および
 <a href="https://github.com/mdn/translated-content">mdn/translated-content</a> を GitHub 上で <strong>fork</strong> し、その fork を <strong>clone</strong> して参照する想定です。</p>
-<p>利用者向けの詳細は GitHub Pages（TypeDoc）の次のページです。</p>
+<p>利用者向けの詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/">https://gurezo.net/mdn-translation-ja-mcp/</a> の次のページです。</p>
 <ul>
-<li><a href="documents/Architecture.html">Architecture</a></li>
-<li><a href="documents/Getting_Started.html">Getting Started</a></li>
-<li><a href="documents/MCP_Tools.html">MCP Tools</a></li>
-<li><a href="documents/MCP_Resources.html">MCP Resources</a></li>
-<li><a href="documents/MCP_Prompts.html">MCP Prompts</a></li>
-<li><a href="documents/Translation_Workflow.html">Translation Workflow</a></li>
-<li><a href="documents/Client_Integration.html">Client Integration</a></li>
-<li><a href="documents/Agent_Skills.html">Agent Skills</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Architecture.html">Architecture</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Getting_Started.html">Getting Started</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Tools.html">MCP Tools</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Resources.html">MCP Resources</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Prompts.html">MCP Prompts</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html">Translation Workflow</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Agent_Skills.html">Agent Skills</a></li>
 </ul>
+<p>公開先はこの URL だけです。移行前の <a href="https://gurezo.github.io/mdn-translation-ja-mcp/">https://gurezo.github.io/mdn-translation-ja-mcp/</a> は非公開です。リダイレクトは無く、再公開しません。</p>
 <h2 id="目的" class="tsd-anchor-link">目的<a href="#目的" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
 <li>翻訳開始（原文コピー）の自動化。</li>
@@ -45,7 +46,7 @@ mdn-translation-ja-mcp
 integrations/cursor/   … optional UX
 </code><button type="button">Copy</button></pre>
 
-<p>設計の詳細は <a href="documents/MCP-native_Architecture.html">architecture/mcp-native.md</a> を参照してください。</p>
+<p>設計の詳細は <a href="documents/MCP-native_Architecture.html">MCP-native Architecture</a> を参照してください。</p>
 <h2 id="最小セットアップ" class="tsd-anchor-link">最小セットアップ<a href="#最小セットアップ" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <h3 id="前提リポジトリ（fork-→-clone）" class="tsd-anchor-link">前提リポジトリ（fork → clone）<a href="#前提リポジトリ（fork-→-clone）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <p>同じ親ディレクトリに次を並べます（ディレクトリ名は任意ですが、この名前だと後述の兄弟ディレクトリ解決と一致します）。</p>
@@ -77,12 +78,12 @@ integrations/cursor/   … optional UX
 <li><code>env.MDN_CONTENT_ROOT</code>: content のルート</li>
 <li><code>env.MDN_TRANSLATED_CONTENT_ROOT</code>: translated-content のルート</li>
 </ul>
-<p>設定ファイルの例は <a href="media/README.md">examples/README.md</a> です。</p>
+<p>設定ファイルの例は <a href="media/README.md">Examples</a> です。</p>
 <ul>
-<li>MCP 共通: <a href="media/README-1.md">examples/mcp/README.md</a>（Claude Code / VS Code / Inspector）</li>
-<li>Cursor: <a href="media/mcp.example.json">examples/cursor/mcp.example.json</a></li>
+<li>MCP 共通: <a href="media/README-1.md">MCP 共通の接続例</a>（Claude Code / VS Code / Inspector）</li>
+<li>Cursor: <a href="media/mcp.example.json">Cursor の接続例</a></li>
 </ul>
-<p>クライアント別の置き場は <a href="documents/Client_Integration.html">site/client-integration.md</a> を参照してください。</p>
+<p>クライアント別の置き場は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a> を参照してください。</p>
 <h3 id="-のパス解決" class="tsd-anchor-link"><code>content</code> / <code>translated-content</code> のパス解決<a href="#-のパス解決" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ol>
 <li><strong>環境変数（任意）</strong> — <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> を<strong>両方</strong>指定すると、その絶対パスを使います。片方だけは不可です。</li>
@@ -124,7 +125,7 @@ integrations/cursor/   … optional UX
 </table>
 <p><code>url</code> は <code>https://developer.mozilla.org/en-US/docs/...</code> 形式です。URL 側の <code>/docs/</code> はファイルパスに現れません。</p>
 <p><code>jaFile</code> は translated-content 内の絶対パス、または <code>files/ja/</code> からの相対パスです。MCP はエディタの「開いているファイル」を知りません。</p>
-<p>詳細は <a href="documents/MCP_Tools.html">site/mcp-tools.md</a> です。</p>
+<p>詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Tools.html">MCP Tools</a> です。</p>
 <h2 id="mcp-resources" class="tsd-anchor-link">MCP Resources<a href="#mcp-resources" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>人手翻訳ではガイドラインを Resource から読んでください。<code>.agents/skills</code> のコピーは不要です。</p>
 <table>
@@ -165,7 +166,7 @@ integrations/cursor/   … optional UX
 </tr>
 </tbody>
 </table>
-<p>詳細は <a href="documents/MCP_Resources.html">site/mcp-resources.md</a> です。</p>
+<p>詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Resources.html">MCP Resources</a> です。</p>
 <h2 id="mcp-prompts" class="tsd-anchor-link">MCP Prompts<a href="#mcp-prompts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>標準手順は Prompt です。サーバー内では LLM を実行しません。</p>
 <table>
@@ -194,7 +195,7 @@ integrations/cursor/   … optional UX
 </tr>
 </tbody>
 </table>
-<p>詳細は <a href="documents/MCP_Prompts.html">site/mcp-prompts.md</a> です。</p>
+<p>詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Prompts.html">MCP Prompts</a> です。</p>
 <h2 id="翻訳フロー" class="tsd-anchor-link">翻訳フロー<a href="#翻訳フロー" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>一例として、Prompt <strong><code>mdn_translate</code></strong> は次の順で Tools / Resources を使います。</p>
 <ol>
@@ -205,31 +206,35 @@ integrations/cursor/   … optional UX
 <li><strong><code>mdn_trans_replace_glossary</code></strong> — <code>{{glossary}}</code> 第 2 引数を補完する</li>
 <li><strong><code>mdn_trans_review</code></strong> — 機械チェックする（対象ファイルは変更しない）</li>
 </ol>
-<p>既存訳の同期は <code>mdn_sync</code>、レビューだけなら <code>mdn_review</code> です。手順の全体は <a href="documents/Translation_Workflow.html">site/translation-workflow.md</a> です。</p>
+<p>既存訳の同期は <code>mdn_sync</code>、レビューだけなら <code>mdn_review</code> です。手順の全体は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html">Translation Workflow</a> です。</p>
 <h2 id="cursor-integration（optional）" class="tsd-anchor-link">Cursor integration（optional）<a href="#cursor-integration（optional）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>Cursor で必要なのは MCP 接続設定だけです。Rules / Skills は任意です。</p>
 <ul>
-<li>手動: <a href="media/mcp.example.json">examples/cursor/mcp.example.json</a> を <code>translated-content/.cursor/mcp.json</code> にコピーし、絶対パスを書き換える</li>
+<li>手動: <a href="media/mcp.example.json">Cursor の接続例</a> を <code>translated-content/.cursor/mcp.json</code> にコピーし、絶対パスを書き換える</li>
 <li>一括: <code>npm run setup:translated-content-cursor</code>（既定は <code>mcp.json</code> のみ。薄い Rule は <code>--with-rules</code>）</li>
 </ul>
 <pre><code class="bash"><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-3">mdn-translation-ja-mcp</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">setup:translated-content-cursor</span>
 </code><button type="button">Copy</button></pre>
 
 <p><code>translated-content/.cursor/</code> は手元のローカル設定です。翻訳 PR に含めないでください。</p>
-<p>入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は <a href="media/README-2.md">integrations/cursor/README.md</a> にまとめています。</p>
+<p>入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は <a href="media/README-2.md">Cursor optional integration</a> にまとめています。</p>
 <h2 id="他-mcp-クライアント" class="tsd-anchor-link">他 MCP クライアント<a href="#他-mcp-クライアント" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>Cursor 以外では <a href="media/README-1.md">examples/mcp/README.md</a> の JSON を使います。MCP Inspector なら <code>.cursor</code> は不要です。</p>
+<p>Cursor 以外では <a href="media/README-1.md">MCP 共通の接続例</a> の JSON を使います。MCP Inspector なら <code>.cursor</code> は不要です。</p>
 <pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">inspect</span>
 </code><button type="button">Copy</button></pre>
 
-<p>検証結果は <a href="documents/Client_Verification.html">architecture/client-verification.md</a> を参照してください。</p>
+<p>検証結果は <a href="documents/Client_Verification.html">Client Verification</a> を参照してください。</p>
 <h2 id="ツールの応答" class="tsd-anchor-link">ツールの応答<a href="#ツールの応答" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>本サーバーは <strong>stdio</strong>（<code>npm start</code> → <code>dist/index.js</code>）または <strong>Streamable HTTP</strong>（<code>npm run start:http</code> → <code>dist/http.js</code>）で起動します。各ツールの結果は MCP の <strong><code>text</code> コンテンツ</strong>として返ります。想定外のエラーはクライアント側でツール呼び出しエラーとして扱われることがあります。</p>
 <h2 id="api-ドキュメント（typedoc）" class="tsd-anchor-link">API ドキュメント（TypeDoc）<a href="#api-ドキュメント（typedoc）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>TypeScript API リファレンスと上記の利用者向けページを TypeDoc で生成します（出力先は <code>docs/</code>）。</p>
-<pre><code class="bash"><span class="hl-4"># 生成済みドキュメントの削除</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:clean</span><br/><br/><span class="hl-4"># ドキュメント生成（docs/ を再生成）</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:build</span><br/><br/><span class="hl-4"># docs:publish は docs:build と同じ（ローカルで docs/ を更新する）</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:publish</span>
+<p>TypeScript API リファレンスと上記の利用者向けページを TypeDoc で生成します（出力先は <code>docs/</code>）。公開先は <a href="https://gurezo.net/mdn-translation-ja-mcp/">https://gurezo.net/mdn-translation-ja-mcp/</a> だけです。</p>
+<pre><code class="bash"><span class="hl-4"># 生成済みドキュメントの削除</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:clean</span><br/><br/><span class="hl-4"># ドキュメント生成（docs/ を再生成）</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:build</span><br/><br/><span class="hl-4"># 必須ファイルの確認</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:verify</span><br/><br/><span class="hl-4"># docs:publish は docs:build と同じ（ローカルで docs/ を更新する。リモートへは送らない）</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">docs:publish</span>
 </code><button type="button">Copy</button></pre>
 
+<p>公開の主体は <a href="https://github.com/gurezo/portal">gurezo/portal</a> です。このリポジトリから Firebase Hosting へはデプロイしません。</p>
+<p>ドキュメントを更新するときは、portal の <code>scripts/mdn-translation-ja-mcp.sha</code> を 40 文字のコミット SHA に差し替え、portal の <code>main</code> へマージします。ブランチ名は書きません。生成と配置の詳細は <a href="media/docs-supply.md">ドキュメント供給</a> と portal の README です。</p>
+<p>本番で問題が起きたときの戻しは、Firebase コンソールの Hosting でサイト <code>gurezo-portal</code> を開き、Release history から以前のリリースへ戻します。<code>hosting:clone</code> は、プレビューチャネルの現行リリースを live へコピーする用途です。過去リリースの選択には使いません。戻しは Angular サイトと、取り込んでいる静的ドキュメント一式を含むサイト全体の差し替えです。</p>
+<p>検証結果と、旧 GitHub Pages を再公開しない方針は <a href="media/docs-migration-validation.md">移行検証</a> です。</p>
 <h2 id="トラブルシュート" class="tsd-anchor-link">トラブルシュート<a href="#トラブルシュート" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <table>
 <thead>
@@ -276,7 +281,7 @@ integrations/cursor/   … optional UX
 <h2 id="ライセンスと第三者表記" class="tsd-anchor-link">ライセンスと第三者表記<a href="#ライセンスと第三者表記" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
 <li>本リポジトリのソースコード: <a href="media/LICENSE">MIT License</a>。</li>
-<li>MDN 本文・翻訳データ・外部サイトの扱い: <a href="media/THIRD_PARTY.md">THIRD_PARTY.md</a>。</li>
+<li>MDN 本文・翻訳データ・外部サイトの扱い: <a href="media/THIRD_PARTY.md">第三者表記</a>。</li>
 </ul>
 <h2 id="注意" class="tsd-anchor-link">注意<a href="#注意" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>

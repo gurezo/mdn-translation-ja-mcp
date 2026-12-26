@@ -7,15 +7,8 @@ import {
 import { resolveJaFile } from "../shared/resolve-ja-file.js";
 import type { WorkspaceRoots } from "../shared/workspace.js";
 
-const REVIEW_READ_ONLY_BANNER = [
-  "========================================",
-  "READ-ONLY: mdn_trans_review",
-  "このツールはレビュー対象ファイルを変更しません。",
-  "エージェントはこの結果を理由に当該ファイルを編集・保存してはいけません。",
-  "（ユーザーが「修正して」等と明示した場合のみ編集可）",
-  "========================================",
-  "",
-].join("\n");
+const REVIEW_READ_ONLY_NOTE =
+  "READ-ONLY: 対象ファイルは変更していません。レビュー結果を理由に編集・保存してはいけません（ユーザーが「修正して」等と明示した場合のみ可）。";
 
 export type ReviewArgs = {
   /** translated-content 配下の絶対パス、files/ja/... からの相対パス、または MDN ドキュメント URL */
@@ -60,11 +53,11 @@ export function mdnTransReview(
 
   const { findings, summaryBySkill } = runGuidelineReview(text);
 
-  const message = [
-    REVIEW_READ_ONLY_BANNER,
-    formatFindingsReport(jaPath, { findings, summaryBySkill }),
-    "（このツールはファイルを書き込みません。読み取りとレポートのみです。）",
-  ].join("\n");
+  const report = formatFindingsReport(jaPath, { findings, summaryBySkill });
+  const reportLines = report.split("\n");
+  const summary = reportLines.slice(0, 2).join("\n");
+  const details = reportLines.slice(2).join("\n");
+  const message = [summary, "", REVIEW_READ_ONLY_NOTE, details].join("\n");
 
   return {
     message,

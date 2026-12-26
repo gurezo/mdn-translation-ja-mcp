@@ -45,8 +45,8 @@ export function formatFindingsReport(
   result: GuidelineReviewResult,
 ): string {
   const lines: string[] = [
-    `レビュー対象: ${jaPath}`,
     `検出件数: ${result.findings.length}`,
+    `レビュー対象: ${jaPath}`,
     "",
     "（機械チェック。ルールは mdn://data/review-rules と同じ JSON。意訳の自然さ等は人手確認が必要です。）",
     "",

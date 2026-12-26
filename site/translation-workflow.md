@@ -16,6 +16,63 @@ mdn_translate（Prompt）
   └─ mdn_trans_review
 ```
 
+## クライアントでの Prompt 呼び出し
+
+翻訳作業では `translated-content` をワークスペースとして開きます。接続例のサーバー名は `mdn-translation-ja` です。セットアップ直後の最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
+
+スラッシュコマンドの書式はクライアントごとに異なります。メニューに Prompt が出ない場合は、次のチャット入力を使います。
+
+```text
+Prompt mdn_translate を使って、次のページを日本語に翻訳してください。
+url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
+```
+
+### Cursor
+
+1. `translated-content` を開き、MCP サーバー `mdn-translation-ja` が有効であることを確認する
+2. チャットで `/` を入力し、`mdn_translate` を選ぶ
+3. 引数 `url` に `https://developer.mozilla.org/en-US/docs/Glossary/HTML` を渡す
+4. `/` メニューに Prompt が出ない場合は、上のチャット入力を使う
+
+### Claude Code
+
+1. プロジェクトの `.mcp.json` でサーバー `mdn-translation-ja` が接続されていることを確認する
+2. `/` を入力し、`/mdn-translation-ja:mdn_translate (MCP)` を選ぶ
+3. 同じ Prompt は `/mcp__mdn-translation-ja__mdn_translate` のあとに URL を渡しても呼べる
+
+```text
+/mcp__mdn-translation-ja__mdn_translate https://developer.mozilla.org/en-US/docs/Glossary/HTML
+```
+
+### VS Code
+
+1. `.vscode/mcp.json` でサーバー `mdn-translation-ja` が起動していることを確認する
+2. Local 系のチャットでは `/mdn-translation-ja.mdn_translate` を使う。資料によっては `/mcp.mdn-translation-ja.mdn_translate` と表示される
+3. 現行の Copilot セッションでは、MCP Prompt のスラッシュ呼び出しが出ない場合がある。そのときは上のチャット入力を標準手順とする
+
+## 入出力の例
+
+対象 URL `https://developer.mozilla.org/en-US/docs/Glossary/HTML` では、次の対応になります。
+
+- 原文: `content` の `files/en-us/glossary/html/index.md`
+- 翻訳先: `translated-content` の `files/ja/glossary/html/index.md`
+
+導入文の Before/After です。出典は [MDN の Glossary/HTML](https://developer.mozilla.org/en-US/docs/Glossary/HTML) です。
+
+Before（英語原文）:
+
+```markdown
+**HTML** (HyperText Markup Language) is a descriptive language that specifies webpage structure.
+```
+
+After（日本語訳）:
+
+```markdown
+**HTML** (HyperText Markup Language) は、ウェブページの構造を指定する記述言語です。
+```
+
+翻訳後は `mdn_trans_review` の結果と人手確認項目を確認します。レビュー結果だけを理由に、対象ファイルは編集しません。
+
 ## 新規翻訳（`mdn_translate`）
 
 1. 対象 URL を確認する（`https://developer.mozilla.org/en-US/docs/...`）

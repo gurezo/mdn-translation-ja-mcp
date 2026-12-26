@@ -14,6 +14,8 @@ title: MCP Prompts
 
 `url` は `https://developer.mozilla.org/en-US/docs/...` 形式です。`jaFile` は translated-content 内の絶対パス、または `files/ja/` からの相対パスです。
 
+クライアントでの呼び出し方、チャット入力例、入出力の Before/After は [Translation Workflow](./translation-workflow.md) です。セットアップ直後の最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
+
 ## 共通の制約
 
 各 Prompt は次を手順本文に含みます。
@@ -24,7 +26,7 @@ title: MCP Prompts
 
 ## `mdn_translate`
 
-新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。詳細は [Translation Workflow](./translation-workflow.md) です。
+新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。呼び出し手順と入出力例は [Translation Workflow](./translation-workflow.md) です。
 
 ## `mdn_sync`
 

@@ -20,6 +20,51 @@
   └─ mdn_trans_review
 </code><button type="button">Copy</button></pre>
 
+<h2 id="クライアントでの-prompt-呼び出し" class="tsd-anchor-link">クライアントでの Prompt 呼び出し<a href="#クライアントでの-prompt-呼び出し" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>翻訳作業では <code>translated-content</code> をワークスペースとして開きます。接続例のサーバー名は <code>mdn-translation-ja</code> です。セットアップ直後の最短手順は <a href="Getting_Started.html">Getting Started</a> の「最初の翻訳」です。</p>
+<p>スラッシュコマンドの書式はクライアントごとに異なります。メニューに Prompt が出ない場合は、次のチャット入力を使います。</p>
+<pre><code class="text">Prompt mdn_translate を使って、次のページを日本語に翻訳してください。
+url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
+</code><button type="button">Copy</button></pre>
+
+<h3 id="cursor" class="tsd-anchor-link">Cursor<a href="#cursor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ol>
+<li><code>translated-content</code> を開き、MCP サーバー <code>mdn-translation-ja</code> が有効であることを確認する</li>
+<li>チャットで <code>/</code> を入力し、<code>mdn_translate</code> を選ぶ</li>
+<li>引数 <code>url</code> に <code>https://developer.mozilla.org/en-US/docs/Glossary/HTML</code> を渡す</li>
+<li><code>/</code> メニューに Prompt が出ない場合は、上のチャット入力を使う</li>
+</ol>
+<h3 id="claude-code" class="tsd-anchor-link">Claude Code<a href="#claude-code" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ol>
+<li>プロジェクトの <code>.mcp.json</code> でサーバー <code>mdn-translation-ja</code> が接続されていることを確認する</li>
+<li><code>/</code> を入力し、<code>/mdn-translation-ja:mdn_translate (MCP)</code> を選ぶ</li>
+<li>同じ Prompt は <code>/mcp__mdn-translation-ja__mdn_translate</code> のあとに URL を渡しても呼べる</li>
+</ol>
+<pre><code class="text">/mcp__mdn-translation-ja__mdn_translate https://developer.mozilla.org/en-US/docs/Glossary/HTML
+</code><button type="button">Copy</button></pre>
+
+<h3 id="vs-code" class="tsd-anchor-link">VS Code<a href="#vs-code" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ol>
+<li><code>.vscode/mcp.json</code> でサーバー <code>mdn-translation-ja</code> が起動していることを確認する</li>
+<li>Local 系のチャットでは <code>/mdn-translation-ja.mdn_translate</code> を使う。資料によっては <code>/mcp.mdn-translation-ja.mdn_translate</code> と表示される</li>
+<li>現行の Copilot セッションでは、MCP Prompt のスラッシュ呼び出しが出ない場合がある。そのときは上のチャット入力を標準手順とする</li>
+</ol>
+<h2 id="入出力の例" class="tsd-anchor-link">入出力の例<a href="#入出力の例" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>対象 URL <code>https://developer.mozilla.org/en-US/docs/Glossary/HTML</code> では、次の対応になります。</p>
+<ul>
+<li>原文: <code>content</code> の <code>files/en-us/glossary/html/index.md</code></li>
+<li>翻訳先: <code>translated-content</code> の <code>files/ja/glossary/html/index.md</code></li>
+</ul>
+<p>導入文の Before/After です。出典は <a href="https://developer.mozilla.org/en-US/docs/Glossary/HTML">MDN の Glossary/HTML</a> です。</p>
+<p>Before（英語原文）:</p>
+<pre><code class="markdown">**HTML** (HyperText Markup Language) is a descriptive language that specifies webpage structure.
+</code><button type="button">Copy</button></pre>
+
+<p>After（日本語訳）:</p>
+<pre><code class="markdown">**HTML** (HyperText Markup Language) は、ウェブページの構造を指定する記述言語です。
+</code><button type="button">Copy</button></pre>
+
+<p>翻訳後は <code>mdn_trans_review</code> の結果と人手確認項目を確認します。レビュー結果だけを理由に、対象ファイルは編集しません。</p>
 <h2 id="新規翻訳（）" class="tsd-anchor-link">新規翻訳（<code>mdn_translate</code>）<a href="#新規翻訳（）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ol>
 <li>対象 URL を確認する（<code>https://developer.mozilla.org/en-US/docs/...</code>）</li>
@@ -61,6 +106,13 @@
 <h3>On This Page</h3></summary>
 <div class="tsd-accordion-details"><a href="#translation-workflow"><span>Translation <wbr/>Workflow</span></a>
 <ul>
+<li><a href="#クライアントでの-prompt-呼び出し"><span>クライアントでの <wbr/>Prompt 呼び出し</span></a></li>
+<li>
+<ul>
+<li><a href="#cursor"><span>Cursor</span></a></li>
+<li><a href="#claude-code"><span>Claude <wbr/>Code</span></a></li>
+<li><a href="#vs-code"><span>VS <wbr/>Code</span></a></li></ul></li>
+<li><a href="#入出力の例"><span>入出力の例</span></a></li>
 <li><a href="#新規翻訳（）"><span>新規翻訳（）</span></a></li>
 <li><a href="#既存訳の同期（）"><span>既存訳の同期（）</span></a></li>
 <li><a href="#レビューのみ（）"><span>レビューのみ（）</span></a></li>

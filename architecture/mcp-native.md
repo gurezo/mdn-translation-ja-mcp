@@ -166,7 +166,7 @@ Skill の `SKILL.md`（When to use / checklist）は Resource にしない。Pro
 
 | Prompt          | 担う手順                                                                | 現状の置き場                                        |
 | --------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
-| `mdn_translate` | 翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー | `.cursor/skills/mdn-translation-workflow/SKILL.md`  |
+| `mdn_translate` | 翻訳開始 → sourceCommit → ガイドライン参照 → 翻訳 → glossary → レビュー | `.cursor/skills/mdn-translation-workflow/SKILL.md`  |
 | `mdn_sync`      | 既存訳の `sourceCommit` 同期                                            | workflow Skill の subset、README                    |
 | `mdn_review`    | 機械レビュー呼び出しと人手確認項目                                      | workflow Skill のレビュー節、`01-mdn-mcp-tools.mdc` |
 

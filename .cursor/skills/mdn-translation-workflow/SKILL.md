@@ -32,6 +32,8 @@ description: Runs the MDN Japanese translation MCP workflow via Cursor MCP (serv
 
 ## Workflow
 
+正本の順番は Prompt `mdn_translate` 本文と同じです。翻訳開始 → sourceCommit → ガイドライン参照 → 翻訳 → glossary → レビュー。
+
 ### 1. 翻訳開始
 
 ```
@@ -41,7 +43,14 @@ url: https://developer.mozilla.org/en-US/docs/...
 
 `content` の `files/en-us/.../index.md` を `translated-content` の `files/ja/.../index.md` にコピーするのみ。翻訳・他ファイル編集は行わない。
 
-### 2. 翻訳実施
+### 2. sourceCommit 反映
+
+```
+mdn_trans_commit_get
+url: https://developer.mozilla.org/en-US/docs/...
+```
+
+### 3. 翻訳実施
 
 MCP Resources を読む（`.agents/skills` のコピーは不要）:
 
@@ -50,12 +59,7 @@ MCP Resources を読む（`.agents/skills` のコピーは不要）:
 - `mdn://glossary` — 用語
 - `mdn://guidelines/japanese-style` — 文体
 
-### 3. sourceCommit 反映
-
-```
-mdn_trans_commit_get
-url: https://developer.mozilla.org/en-US/docs/...
-```
+そのあと、クライアント LLM が本文を翻訳する。
 
 ### 4. glossary 第2引数補完
 

@@ -8,7 +8,7 @@ title: MCP Prompts
 
 | Prompt | 引数 | 担う手順 |
 | --- | --- | --- |
-| `mdn_translate` | `url`（必須） | 翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー |
+| `mdn_translate` | `url`（必須） | 翻訳開始 → sourceCommit → ガイドライン参照 → 翻訳 → glossary → レビュー |
 | `mdn_sync` | `url`（必須） | 既存訳の `l10n.sourceCommit` 同期 |
 | `mdn_review` | `jaFile`（必須） | 機械レビュー呼び出しと人手確認項目 |
 

@@ -26,7 +26,7 @@
 
 <p>前提は <code>gh</code> ログイン済みです。自動 PR、bot、Issue テンプレ、短い承認文は除外します。生の harvest JSON はコミットしません。</p>
 <h3 id="収集スクリプト" class="tsd-anchor-link">収集スクリプト<a href="#収集スクリプト" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<pre><code class="bash"><span class="hl-0">node</span><span class="hl-1"> </span><span class="hl-3">.agents/skills/harvest-review-findings/scripts/harvest.mjs</span><span class="hl-1"> </span><span class="hl-5">\</span><br/><span class="hl-1">  </span><span class="hl-2">--pr-limit=40</span><span class="hl-1"> </span><span class="hl-2">--issue-limit=30</span><span class="hl-1"> </span><span class="hl-5">\</span><br/><span class="hl-1">  </span><span class="hl-2">--out=/tmp/mdn-review-harvest.json</span>
+<pre><code class="bash"><span class="hl-0">node</span><span class="hl-1"> </span><span class="hl-3">.agents/skills/harvest-review-findings/scripts/harvest.mjs</span><span class="hl-1"> </span><span class="hl-6">\</span><br/><span class="hl-1">  </span><span class="hl-2">--pr-limit=40</span><span class="hl-1"> </span><span class="hl-2">--issue-limit=30</span><span class="hl-1"> </span><span class="hl-6">\</span><br/><span class="hl-1">  </span><span class="hl-2">--out=/tmp/mdn-review-harvest.json</span>
 </code><button type="button">Copy</button></pre>
 
 <p>エージェントは出力を読み、繰り返す指摘だけを次へ反映します。</p>

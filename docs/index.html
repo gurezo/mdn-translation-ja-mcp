@@ -71,24 +71,31 @@ integrations/cursor/   … optional UX
 
 <p><code>dist/index.js</code>（stdio）と <code>dist/http.js</code>（Streamable HTTP）が生成されます。チャットのエージェントのために <strong><code>npm start</code> を手動で走らせる必要はありません</strong>。クライアントが MCP 設定経由でサーバーを起動します。<code>npm start</code> / <code>npm run start:http</code> は単体確認用です。</p>
 <h3 id="サーバー登録" class="tsd-anchor-link">サーバー登録<a href="#サーバー登録" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<p>どのクライアントでも次を渡します。パスは <strong>絶対パス</strong> に置き換えてください。</p>
+<p>どのクライアントでも次を渡します。パスは <strong>絶対パス</strong> に置き換えてください。環境変数は省略せず、絶対パスで指定することを推奨します。</p>
 <ul>
 <li><code>command</code>: <code>node</code></li>
 <li><code>args</code>: <code>/absolute/path/to/mdn-translation-ja-mcp/dist/index.js</code></li>
-<li><code>env.MDN_CONTENT_ROOT</code>: content のルート</li>
-<li><code>env.MDN_TRANSLATED_CONTENT_ROOT</code>: translated-content のルート</li>
+<li><code>env.MDN_CONTENT_ROOT</code>: content のルート（絶対パス）</li>
+<li><code>env.MDN_TRANSLATED_CONTENT_ROOT</code>: translated-content のルート（絶対パス）</li>
 </ul>
 <p>設定ファイルの例は <a href="media/README.md">Examples</a> です。</p>
 <ul>
-<li>MCP 共通: <a href="media/README-1.md">MCP 共通の接続例</a>（Claude Code / VS Code / Inspector）</li>
+<li>MCP 共通: <a href="media/README-1.md">MCP 共通の接続例</a>（Claude Desktop / Claude Code / VS Code / Inspector）</li>
 <li>Cursor: <a href="media/mcp.example.json">Cursor の接続例</a></li>
 </ul>
 <p>クライアント別の置き場は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a> を参照してください。</p>
 <h3 id="-のパス解決" class="tsd-anchor-link"><code>content</code> / <code>translated-content</code> のパス解決<a href="#-のパス解決" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ol>
-<li><strong>環境変数（任意）</strong> — <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> を<strong>両方</strong>指定すると、その絶対パスを使います。片方だけは不可です。</li>
-<li><strong>兄弟ディレクトリ</strong> — どちらも未設定のとき、プロセスのカレントディレクトリのひとつ上を親とみなし、そこにある <code>content</code> と <code>translated-content</code> を参照します。</li>
+<li><strong>環境変数（推奨）</strong> — <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> を<strong>両方</strong>、絶対パスで指定すると、そのパスを使います。片方だけは不可です。</li>
+<li><strong>兄弟ディレクトリ</strong> — どちらも未設定のとき、プロセスのカレントディレクトリ（cwd）のひとつ上を親とみなし、そこにある <code>content</code> と <code>translated-content</code> を参照します。cwd はクライアントがサーバーを起動したときの作業ディレクトリです。</li>
 </ol>
+<p>省略時の cwd の目安:</p>
+<ul>
+<li>Cursor: 開いているワークスペース</li>
+<li>Claude Code / VS Code: プロジェクトのディレクトリ</li>
+<li>Claude Desktop: GUI 起動のため不定。環境変数の絶対パス指定が必要です</li>
+<li>Streamable HTTP: <code>npm run start:http</code> を実行したディレクトリ。環境変数はクライアント設定ではなく、HTTP サーバーを起動する側に渡します</li>
+</ul>
 <p>解決した <code>content</code> 相当のルートには <code>files/en-us</code> が、<code>translated-content</code> 相当のルートには <code>files/ja</code> がディレクトリとして存在する必要があります。名前だけの空フォルダではエラーになります。</p>
 <h2 id="mcp-tools" class="tsd-anchor-link">MCP Tools<a href="#mcp-tools" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><strong>先頭に <code>/</code> は付きません</strong>（登録名は <code>mdn_trans_start</code> のようなスネークケースです）。シェルコマンドではありません。</p>
@@ -197,6 +204,7 @@ integrations/cursor/   … optional UX
 </table>
 <p>詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Prompts.html">MCP Prompts</a> です。</p>
 <h2 id="翻訳フロー" class="tsd-anchor-link">翻訳フロー<a href="#翻訳フロー" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>翻訳の前に、fork した <code>content</code> と <code>translated-content</code> を上流へ同期し、<code>translated-content</code> で作業ブランチを切ります。<code>mdn_trans_commit_get</code> はローカルの <code>content</code> の git 履歴を読むため、同期を忘れると古い原文や古い <code>sourceCommit</code> が入ります。手順は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html">Translation Workflow</a> です。</p>
 <p>一例として、Prompt <strong><code>mdn_translate</code></strong> は次の順で Tools / Resources を使います。</p>
 <ol>
 <li><strong><code>mdn_trans_start</code></strong> — <code>ja</code> の <code>index.md</code> を用意する</li>
@@ -219,7 +227,7 @@ integrations/cursor/   … optional UX
 <p><code>translated-content/.cursor/</code> は手元のローカル設定です。翻訳 PR に含めないでください。</p>
 <p>入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は <a href="media/README-2.md">Cursor optional integration</a> にまとめています。</p>
 <h2 id="他-mcp-クライアント" class="tsd-anchor-link">他 MCP クライアント<a href="#他-mcp-クライアント" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>Cursor 以外では <a href="media/README-1.md">MCP 共通の接続例</a> の JSON を使います。MCP Inspector なら <code>.cursor</code> は不要です。</p>
+<p>Cursor 以外では <a href="media/README-1.md">MCP 共通の接続例</a> の JSON を使います。Claude Desktop は <a href="media/claude-desktop.mcp.json">claude-desktop.mcp.json</a> を <code>claude_desktop_config.json</code> に置きます。通常は stdio です。HTTP でつなぐ場合は環境変数を渡して <code>npm run start:http</code> を起動し、クライアントは <code>http://127.0.0.1:3050/mcp</code> を指定します。使い分けは <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a> です。MCP Inspector なら <code>.cursor</code> は不要です。</p>
 <pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">inspect</span>
 </code><button type="button">Copy</button></pre>
 
@@ -262,7 +270,7 @@ integrations/cursor/   … optional UX
 </tr>
 <tr>
 <td><code>content</code> / <code>translated-content</code> が見つからない</td>
-<td>親ディレクトリに両方があるか。または上記環境変数で正しい絶対パスを指定。</td>
+<td>環境変数を絶対パスで指定しているか。省略している場合は、サーバープロセスの cwd の親に両方があるか。</td>
 </tr>
 <tr>
 <td><code>mdn_trans_commit_get</code> が git 関連で失敗する</td>

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mdn-translation-ja": {
+      "url": "http://127.0.0.1:3050/mcp"
+    }
+  }
+}

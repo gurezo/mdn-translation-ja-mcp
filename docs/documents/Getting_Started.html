@@ -30,15 +30,18 @@
 
 <p><code>dist/index.js</code>（stdio）と <code>dist/http.js</code>（Streamable HTTP）が生成されます。チャットのエージェントのために <code>npm start</code> を手動で走らせる必要はありません。クライアントが MCP 設定経由で起動します。<code>npm start</code> / <code>npm run start:http</code> は単体確認用です。</p>
 <h2 id="サーバー登録" class="tsd-anchor-link">サーバー登録<a href="#サーバー登録" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>どのクライアントでも次を渡します。パスは絶対パスに置き換えてください。</p>
+<p>どのクライアントでも次を渡します。パスは絶対パスに置き換えてください。環境変数は省略せず、絶対パスで指定することを推奨します。</p>
 <ul>
 <li><code>command</code>: <code>node</code></li>
 <li><code>args</code>: <code>/absolute/path/to/mdn-translation-ja-mcp/dist/index.js</code></li>
-<li><code>env.MDN_CONTENT_ROOT</code>: content のルート</li>
-<li><code>env.MDN_TRANSLATED_CONTENT_ROOT</code>: translated-content のルート</li>
+<li><code>env.MDN_CONTENT_ROOT</code>: content のルート（絶対パス）</li>
+<li><code>env.MDN_TRANSLATED_CONTENT_ROOT</code>: translated-content のルート（絶対パス）</li>
 </ul>
+<p>環境変数を両方とも省略すると、サーバーはプロセスの cwd の親にある <code>content</code> / <code>translated-content</code> を探します。cwd はクライアントごとに異なります。Cursor は開いているワークスペース、Claude Code と VS Code はプロジェクト、Claude Desktop は GUI 起動のため不定、Streamable HTTP は <code>npm run start:http</code> を実行したディレクトリです。HTTP では環境変数をクライアント設定ではなく、HTTP サーバーを起動する側に渡します。</p>
+<p>通常は stdio です。クライアントが <code>dist/index.js</code> を起動します。HTTP を使う場合は、環境変数を渡して <code>npm run start:http</code> を起動し、クライアントは <code>http://127.0.0.1:3050/mcp</code> へつなぎます。使い分けは <a href="Client_Integration.html">Client Integration</a> です。</p>
 <p>設定ファイルの例:</p>
 <ul>
+<li><a href="../media/claude-desktop.mcp.json">examples/mcp/claude-desktop.mcp.json</a></li>
 <li><a href="../media/claude-code.mcp.json">examples/mcp/claude-code.mcp.json</a></li>
 <li><a href="../media/vscode.mcp.json">examples/mcp/vscode.mcp.json</a></li>
 <li><a href="../media/mcp.example.json">examples/cursor/mcp.example.json</a></li>
@@ -46,6 +49,7 @@
 <p>クライアント固有の置き場と Inspector の手順は <a href="Client_Integration.html">Client Integration</a> を参照してください。レビュー指摘の収集は <a href="Agent_Skills.html">Agent Skills</a> です。</p>
 <h2 id="最初の翻訳" class="tsd-anchor-link">最初の翻訳<a href="#最初の翻訳" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>登録後、Prompt <strong><code>mdn_translate</code></strong> に対象の MDN URL を渡すのが標準手順です。個別に Tool を呼んでも同じです。詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
+<p>翻訳の前に、fork した <code>content</code> と <code>translated-content</code> を上流へ同期し、<code>translated-content</code> で作業ブランチを切ります。手順は <a href="Translation_Workflow.html">Translation Workflow</a> の「翻訳前の上流同期とブランチ」です。同期を忘れると、古い原文や古い <code>sourceCommit</code> が入ります。</p>
 <p>翻訳作業では <strong><code>translated-content</code> をワークスペースとして開きます</strong>。サーバー名は接続例どおり <code>mdn-translation-ja</code> です。</p>
 <p>対象 URL の例:</p>
 <pre><code class="text">https://developer.mozilla.org/en-US/docs/Glossary/HTML
@@ -60,6 +64,7 @@ url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
 <p>スラッシュコマンドが使える場合は、次でも同じ Prompt を呼べます。</p>
 <ul>
 <li><strong>Cursor</strong>: チャットで <code>/</code> を入力し、<code>mdn_translate</code> を選ぶ。引数 <code>url</code> に上記 URL を渡す。メニューに出ない場合は、上のチャット入力を使う</li>
+<li><strong>Claude Desktop</strong>: 接続後、上のチャット入力を使う</li>
 <li><strong>Claude Code</strong>: <code>/</code> メニューの <code>/mdn-translation-ja:mdn_translate (MCP)</code>、または <code>/mcp__mdn-translation-ja__mdn_translate</code> のあとに URL を渡す</li>
 <li><strong>VS Code</strong>: Local 系では <code>/mdn-translation-ja.mdn_translate</code>（資料によっては <code>/mcp.mdn-translation-ja.mdn_translate</code>）。現行の Copilot セッションでは MCP Prompt のスラッシュ呼び出しが出ない場合があるため、上のチャット入力を標準手順とする</li>
 </ul>

@@ -40,12 +40,14 @@ npm run build
 
 ## サーバー登録
 
-どのクライアントでも次を渡します。パスは絶対パスに置き換えてください。
+どのクライアントでも次を渡します。パスは絶対パスに置き換えてください。環境変数は省略せず、絶対パスで指定することを推奨します。
 
 - `command`: `node`
 - `args`: `/absolute/path/to/mdn-translation-ja-mcp/dist/index.js`
-- `env.MDN_CONTENT_ROOT`: content のルート
-- `env.MDN_TRANSLATED_CONTENT_ROOT`: translated-content のルート
+- `env.MDN_CONTENT_ROOT`: content のルート（絶対パス）
+- `env.MDN_TRANSLATED_CONTENT_ROOT`: translated-content のルート（絶対パス）
+
+環境変数を両方とも省略すると、サーバーはプロセスの cwd の親にある `content` / `translated-content` を探します。cwd はクライアントごとに異なります。Cursor は開いているワークスペース、Claude Code と VS Code はプロジェクト、Claude Desktop は GUI 起動のため不定、Streamable HTTP は `npm run start:http` を実行したディレクトリです。HTTP では環境変数をクライアント設定ではなく、HTTP サーバーを起動する側に渡します。
 
 設定ファイルの例:
 

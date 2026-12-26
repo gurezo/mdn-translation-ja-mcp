@@ -5,7 +5,7 @@ Cursor 以外の MCP クライアント向けです。`.cursor` は不要です�
 サーバー契約は共通です。
 
 - 起動: `node /absolute/path/to/mdn-translation-ja-mcp/dist/index.js`（先に `npm run build`）
-- 環境変数: `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を両方指定するか、両方未設定（兄弟ディレクトリ）
+- 環境変数: `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を絶対パスで両方指定する（推奨）。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存する
 
 | ファイル | クライアント | 置き場 |
 | --- | --- | --- |

@@ -12,7 +12,14 @@ title: Client Integration
 
 MCP サーバーを登録するだけです。`.cursor/rules` や `.cursor/skills` は不要です。
 
-環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は両方指定するか、両方未設定（兄弟ディレクトリ）にしてください。
+環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は、絶対パスで両方指定することを推奨します。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存します。片方だけは不可です。
+
+省略時の cwd の目安は次のとおりです。
+
+- Cursor: 開いているワークスペース
+- Claude Code / VS Code: プロジェクトのディレクトリ
+- Claude Desktop: GUI 起動のため不定
+- Streamable HTTP: `npm run start:http` を実行したディレクトリ。環境変数は HTTP サーバーを起動する側に渡す
 
 登録後の最初の翻訳は、Prompt `mdn_translate` に対象の MDN URL を渡します。クライアント別の呼び出し方とチャット入力例は [Translation Workflow](./translation-workflow.md) です。最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
 

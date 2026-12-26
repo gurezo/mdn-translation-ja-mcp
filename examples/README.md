@@ -2,6 +2,8 @@
 
 MCP サーバーの接続設定例です。クライアント固有の形式だけが異なります。サーバー側の契約は同じです（`node dist/index.js` と `MDN_CONTENT_ROOT` / `MDN_TRANSLATED_CONTENT_ROOT`）。
 
+設定例では環境変数を絶対パスで指定します。省略すると、サーバープロセスの cwd の親にある兄弟ディレクトリを探します。cwd はクライアントごとに異なるため、省略は推奨しません。
+
 | ディレクトリ | 対象 | 内容 |
 | --- | --- | --- |
 | [mcp/](./mcp/) | MCP 共通 | Claude Code、VS Code、MCP Inspector |

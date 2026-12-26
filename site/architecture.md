@@ -40,10 +40,10 @@ MDN 本文はこのリポジトリに含まれません。手元で [mdn/content
 
 パス解決:
 
-1. `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を**両方**指定する
+1. `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を**両方**、絶対パスで指定する（推奨）
 2. どちらも未設定なら、プロセス cwd の親にある `content` / `translated-content`
 
-片方だけの指定はエラーです。
+片方だけの指定はエラーです。省略時の兄弟ディレクトリ解決は、クライアントがサーバーを起動した cwd に依存します。
 
 ## 設計の詳細
 

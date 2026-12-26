@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /**
  * translated-content/.cursor/ に mcp.json を生成する。
- * Rule は任意（--with-rules）。Skills はコピーしない。
+ * Rule は任意（--with-rules）。Skill は任意（--with-skills）。
+ * Rules / Skills は MCP 本体の利用に必須ではない。
  *
  * 用法（mdn-translation-ja-mcp リポジトリルートで）:
  *   node scripts/setup-translated-content-cursor.mjs
  *   node scripts/setup-translated-content-cursor.mjs /path/to/translated-content
  *   node scripts/setup-translated-content-cursor.mjs --with-rules
+ *   node scripts/setup-translated-content-cursor.mjs --with-skills
+ *   node scripts/setup-translated-content-cursor.mjs --with-rules --with-skills
  *   node scripts/setup-translated-content-cursor.mjs --with-rules /path/to/translated-content
  */
 import fs from "node:fs";
@@ -15,17 +18,24 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const WORKFLOW_SKILL_NAME = "mdn-translation-workflow";
+
 /**
  * @param {string[]} args
- * @returns {{ withRules: boolean; translatedRootArg: string | undefined }}
+ * @returns {{ withRules: boolean; withSkills: boolean; translatedRootArg: string | undefined }}
  */
 export function parseSetupArgs(args) {
   let withRules = false;
+  let withSkills = false;
   /** @type {string | undefined} */
   let translatedRootArg;
   for (const arg of args) {
     if (arg === "--with-rules") {
       withRules = true;
+      continue;
+    }
+    if (arg === "--with-skills") {
+      withSkills = true;
       continue;
     }
     if (arg.startsWith("-")) {
@@ -38,7 +48,24 @@ export function parseSetupArgs(args) {
     }
     translatedRootArg = arg;
   }
-  return { withRules, translatedRootArg };
+  return { withRules, withSkills, translatedRootArg };
+}
+
+/**
+ * @param {string} src
+ * @param {string} dest
+ */
+function copyDirRecursive(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(from, to);
+      continue;
+    }
+    fs.copyFileSync(from, to);
+  }
 }
 
 /**
@@ -48,8 +75,14 @@ export function parseSetupArgs(args) {
  *   contentRoot: string;
  *   distIndex: string;
  *   withRules?: boolean;
+ *   withSkills?: boolean;
  * }} opts
- * @returns {{ mcpJsonPath: string; ruleDest: string | undefined; contentRootExists: boolean }}
+ * @returns {{
+ *   mcpJsonPath: string;
+ *   ruleDest: string | undefined;
+ *   skillDest: string | undefined;
+ *   contentRootExists: boolean;
+ * }}
  */
 export function setupTranslatedContentCursor(opts) {
   const {
@@ -58,6 +91,7 @@ export function setupTranslatedContentCursor(opts) {
     contentRoot,
     distIndex,
     withRules = false,
+    withSkills = false,
   } = opts;
 
   if (!fs.existsSync(distIndex)) {
@@ -114,9 +148,24 @@ export function setupTranslatedContentCursor(opts) {
     fs.copyFileSync(ruleSrc, ruleDest);
   }
 
+  /** @type {string | undefined} */
+  let skillDest;
+  if (withSkills) {
+    const skillSrc = path.join(
+      mcpRepoRoot,
+      "integrations",
+      "cursor",
+      "skills",
+      WORKFLOW_SKILL_NAME,
+    );
+    skillDest = path.join(cursorDir, "skills", WORKFLOW_SKILL_NAME);
+    copyDirRecursive(skillSrc, skillDest);
+  }
+
   return {
     mcpJsonPath,
     ruleDest,
+    skillDest,
     contentRootExists: fs.existsSync(contentRoot),
   };
 }
@@ -128,9 +177,12 @@ function runCli() {
   const distIndex = path.join(mcpRepoRoot, "dist", "index.js");
 
   let withRules;
+  let withSkills;
   let translatedRootArg;
   try {
-    ({ withRules, translatedRootArg } = parseSetupArgs(process.argv.slice(2)));
+    ({ withRules, withSkills, translatedRootArg } = parseSetupArgs(
+      process.argv.slice(2),
+    ));
   } catch (err) {
     console.error(err instanceof Error ? err.message : err);
     process.exit(1);
@@ -149,6 +201,7 @@ function runCli() {
       contentRoot,
       distIndex,
       withRules,
+      withSkills,
     });
   } catch (err) {
     console.error(err instanceof Error ? err.message : err);
@@ -160,6 +213,9 @@ function runCli() {
   if (result.ruleDest !== undefined) {
     console.log(`  ${result.ruleDest}`);
   }
+  if (result.skillDest !== undefined) {
+    console.log(`  ${result.skillDest}`);
+  }
   console.log("");
   console.log("次の手順:");
   console.log("  1. Cursor で translated-content をワークスペースとして開く");
@@ -170,10 +226,20 @@ function runCli() {
   console.log(
     "  4. 標準手順は MCP Prompt（mdn_translate / mdn_sync / mdn_review）を使う（npm start は不要）",
   );
-  if (!withRules) {
+  if (!withRules || !withSkills) {
     console.log("");
     console.log(
+      "Rules / Skills は任意です。MCP サーバー登録だけで基本フローは実行できます。",
+    );
+  }
+  if (!withRules) {
+    console.log(
       "Rule はコピーしていません。エージェントがツール名をシェルと誤認する場合は --with-rules を付けて再実行してください。",
+    );
+  }
+  if (!withSkills) {
+    console.log(
+      "Skill はコピーしていません。Cursor の Skill ピッカーから手順を開きたい場合は --with-skills を付けて再実行してください。",
     );
   }
   if (!result.contentRootExists) {

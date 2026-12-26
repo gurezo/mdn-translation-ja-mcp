@@ -58,3 +58,50 @@ npm run build
 ## 最初の翻訳
 
 登録後、Prompt **`mdn_translate`** に対象の MDN URL を渡すのが標準手順です。個別に Tool を呼んでも同じです。詳細は [Translation Workflow](./translation-workflow.md) です。
+
+翻訳作業では **`translated-content` をワークスペースとして開きます**。サーバー名は接続例どおり `mdn-translation-ja` です。
+
+対象 URL の例:
+
+```text
+https://developer.mozilla.org/en-US/docs/Glossary/HTML
+```
+
+### クライアントでの呼び出し
+
+どのクライアントでも、次のチャット入力で翻訳を始められます。
+
+```text
+Prompt mdn_translate を使って、次のページを日本語に翻訳してください。
+url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
+```
+
+スラッシュコマンドが使える場合は、次でも同じ Prompt を呼べます。
+
+- **Cursor**: チャットで `/` を入力し、`mdn_translate` を選ぶ。引数 `url` に上記 URL を渡す。メニューに出ない場合は、上のチャット入力を使う
+- **Claude Code**: `/` メニューの `/mdn-translation-ja:mdn_translate (MCP)`、または `/mcp__mdn-translation-ja__mdn_translate` のあとに URL を渡す
+- **VS Code**: Local 系では `/mdn-translation-ja.mdn_translate`（資料によっては `/mcp.mdn-translation-ja.mdn_translate`）。現行の Copilot セッションでは MCP Prompt のスラッシュ呼び出しが出ない場合があるため、上のチャット入力を標準手順とする
+
+クライアント別の詳細は [Translation Workflow](./translation-workflow.md) です。
+
+### 成功時の結果
+
+成功すると、`translated-content` に次のファイルが用意され、本文が日本語になります。
+
+```text
+files/ja/glossary/html/index.md
+```
+
+導入文の Before/After の例です。出典は [MDN の Glossary/HTML](https://developer.mozilla.org/en-US/docs/Glossary/HTML) です。
+
+Before（英語原文）:
+
+```markdown
+**HTML** (HyperText Markup Language) is a descriptive language that specifies webpage structure.
+```
+
+After（日本語訳）:
+
+```markdown
+**HTML** (HyperText Markup Language) は、ウェブページの構造を指定する記述言語です。
+```

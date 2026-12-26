@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+category: 利用者向け
 ---
 
 # Getting Started

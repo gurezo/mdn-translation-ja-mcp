@@ -1,5 +1,6 @@
 ---
 title: Translation Workflow
+category: 利用者向け
 ---
 
 # Translation Workflow

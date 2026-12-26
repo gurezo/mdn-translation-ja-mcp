@@ -71,13 +71,15 @@ mdn_trans_replace_glossary
 jaFile: files/ja/.../index.md
 ```
 
+`jaFile` には対象の MDN URL（`https://developer.mozilla.org/en-US/docs/...`）も渡せる。
+
 ### 5. レビュー（読み取り専用）
 
 **MCP ツール:** `mdn_trans_review`（サーバー `mdn-translation-ja`）
 
 | 引数 | 値の例 |
 | --- | --- |
-| `jaFile` | `files/ja/web/api/audio_session_api/index.md` |
+| `jaFile` | `files/ja/web/api/audio_session_api/index.md` または対応する MDN URL |
 
 チャット例（エージェントは上記 MCP ツールを呼ぶ。シェルでは実行しない）:
 

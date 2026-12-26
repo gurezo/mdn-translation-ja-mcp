@@ -18,7 +18,7 @@ alwaysApply: true
 
 | 引数 | 説明 |
 | --- | --- |
-| `jaFile` | translated-content 内のパス（`files/ja/.../index.md` または絶対パス） |
+| `jaFile` | translated-content 内のパス（`files/ja/.../index.md` または絶対パス）、または `https://developer.mozilla.org/en-US/docs/...` 形式の URL |
 
 ユーザーが「`mdn_trans_review` を実行して」と依頼した場合は、**MCP ツール `mdn_trans_review` を `jaFile` 付きで呼び出し**、返却テキストをそのまま報告する。
 

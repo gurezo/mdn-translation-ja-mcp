@@ -12,7 +12,7 @@ title: MCP Prompts
 | `mdn_sync` | `url`（必須） | 既存訳の `l10n.sourceCommit` 同期 |
 | `mdn_review` | `jaFile`（必須） | 機械レビュー呼び出しと人手確認項目 |
 
-`url` は `https://developer.mozilla.org/en-US/docs/...` 形式です。`jaFile` は translated-content 内の絶対パス、または `files/ja/` からの相対パスです。
+`url` は `https://developer.mozilla.org/en-US/docs/...` 形式です。`jaFile` は translated-content 内の絶対パス、`files/ja/` からの相対パス、または同じ形式の MDN URL です。
 
 クライアントでの呼び出し方、チャット入力例、入出力の Before/After は [Translation Workflow](./translation-workflow.md) です。セットアップ直後の最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
 

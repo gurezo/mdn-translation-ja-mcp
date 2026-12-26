@@ -9,7 +9,7 @@ alwaysApply: true
 `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review` は **シェルコマンドではない**。Cursor の MCP サーバー **`mdn-translation-ja`** のツールとして呼び出す。
 
 - **禁止:** ターミナルで `mdn_trans_review` 等を実行すること
-- **必須:** MCP ツール `mdn_trans_review` に `jaFile`（例: `files/ja/.../index.md`）を渡して呼び出す
+- **必須:** MCP ツール `mdn_trans_review` に `jaFile`（例: `files/ja/.../index.md`、または `https://developer.mozilla.org/en-US/docs/...`）を渡して呼び出す
 
 `mdn_trans_review` の結果を理由に対象 `index.md` を編集・保存しない（ユーザーが明示的に修正を依頼した場合のみ可）。
 

@@ -11,7 +11,7 @@
 
 ## パス指定
 
-- `jaFile`: translated-content 内の絶対パス、または `files/ja/` からの相対パス
+- `jaFile`: translated-content 内の絶対パス、`files/ja/` からの相対パス、または `https://developer.mozilla.org/en-US/docs/...` 形式の URL
 - MCP はエディタの「開いているファイル」を自動認識しない
 
 ## mcp.json 設定例
@@ -36,7 +36,7 @@
 ## エージェント向け呼び出し手順
 
 1. Cursor の MCP 一覧でサーバー `mdn-translation-ja` が有効か確認する
-2. ツール `mdn_trans_review` を選び、引数 `jaFile` に translated-content 内のパスを渡す
+2. ツール `mdn_trans_review` を選び、引数 `jaFile` に translated-content 内のパス、または対応する MDN URL を渡す
 3. 返却された text（と structuredContent）をユーザーに報告する
 4. シェルで同名コマンドを探したり、手動で禁止表現スキャンに置き換えたりしない
 

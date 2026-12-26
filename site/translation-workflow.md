@@ -120,8 +120,8 @@ After（日本語訳）:
 4. `mdn_trans_commit_get` で `l10n.sourceCommit` を反映する
 5. Resources（`mdn://guidelines/editorial` / `l10n` / `japanese-style`、`mdn://glossary`）を読む
 6. クライアント LLM が翻訳する。です・ます調。コードブロックと識別子は翻訳しない。Markdown 構造は維持する
-7. `mdn_trans_replace_glossary` で `{{glossary}}` 第 2 引数を補完する
-8. `mdn_trans_review` で機械チェックする（読み取り専用。結果を理由に当該ファイルを編集しない）
+7. `mdn_trans_replace_glossary` で `{{glossary}}` 第 2 引数を補完する（`jaFile` には対象 URL を渡してよい）
+8. `mdn_trans_review` で機械チェックする（読み取り専用。結果を理由に当該ファイルを編集しない。`jaFile` には同じ URL を渡してよい）
 9. 人手確認項目を提示する
 
 ## 既存訳の同期（`mdn_sync`）
@@ -133,10 +133,10 @@ After（日本語訳）:
 
 ## レビューのみ（`mdn_review`）
 
-1. `mdn_trans_review` を `jaFile` 付きで呼ぶ
+1. `mdn_trans_review` を `jaFile` 付きで呼ぶ（パスまたは MDN URL）
 2. 返却テキストを報告する
 3. ユーザーが明示しない限り対象ファイルは編集しない
 
 ## パスの対応
 
-URL `/en-US/docs/<Category>/<Slug...>` は `files/ja/<category>/<slug...>/index.md` に対応します。URL 側の `docs/` はファイルパスに現れません。
+URL `/en-US/docs/<Category>/<Slug...>` は `files/ja/<category>/<slug...>/index.md` に対応します。URL 側の `docs/` はファイルパスに現れません。`mdn_trans_replace_glossary` / `mdn_trans_review` / Prompt `mdn_review` の `jaFile` にも、この URL を渡せます。

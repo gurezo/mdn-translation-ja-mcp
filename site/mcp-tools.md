@@ -17,7 +17,7 @@ stdio と Streamable HTTP は同じ集合を出します。自然言語翻訳は
 
 `url` は `https://developer.mozilla.org/en-US/docs/...` 形式です。URL 側の `/docs/` はファイルパスに現れません。
 
-`jaFile` は translated-content 内の絶対パス、または `files/ja/` からの相対パスです。MCP はエディタの「開いているファイル」を知りません。パスは呼び出し側が明示してください。translated-content 外へのパスは拒否します。
+`jaFile` は translated-content 内の絶対パス、`files/ja/` からの相対パス、または `https://developer.mozilla.org/en-US/docs/...` 形式の URL です。MCP はエディタの「開いているファイル」を知りません。パスまたは URL は呼び出し側が明示してください。translated-content 外へのパスは拒否します。
 
 ## `mdn_trans_start`
 
@@ -35,6 +35,6 @@ content の git 履歴から対象原文の最新コミットを取得し、翻�
 
 対象 `index.md` を読むだけで書き込みません。機械ルールは `mdn://data/review-rules` および `mdn://data/prohibited-expressions` と同じ JSON です。レビュー結果を理由に当該ファイルを編集・保存してはなりません（ユーザーが明示した場合のみ可）。
 
-CLI `npm run mdn:trans:review` は MCP 未接続時のフォールバックであり、必須面ではありません。
+CLI `npm run mdn:trans:review` は MCP 未接続時のフォールバックであり、必須面ではありません。`--jaFile` にもパスまたは MDN URL を渡せます。
 
 契約の詳細は [architecture/tools.md](../architecture/tools.md) を参照してください。

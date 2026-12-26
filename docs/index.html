@@ -85,6 +85,23 @@ integrations/cursor/   … optional UX
 <li>Cursor: <a href="media/mcp.example.json">Cursor の接続例</a></li>
 </ul>
 <p>クライアント別の置き場は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a> を参照してください。</p>
+<p>現行の導入手順は、上記の clone とビルドです。更新するときは <code>git pull</code> のあと <code>npm install</code> と <code>npm run build</code> をやり直します。使っている版は、clone したコミットで特定します。</p>
+<h3 id="npm-公開後の-npx-起動" class="tsd-anchor-link">npm 公開後の npx 起動<a href="#npm-公開後の-npx-起動" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>mdn-translation-ja-mcp</code> は <strong>まだ npm に公開していません</strong>。公開日は未定です。公開されるまで、<code>npx</code> では起動できません。それまでは clone とビルドを使ってください。</p>
+<p>公開後は、<code>mdn-translation-ja-mcp</code> を clone せずに起動できます。<code>content</code> と <code>translated-content</code> の fork と clone は、その場合も必要です。stdio の登録例:</p>
+<ul>
+<li><code>command</code>: <code>npx</code></li>
+<li><code>args</code>: <code>-y</code>, <code>mdn-translation-ja-mcp@1.0.0</code></li>
+<li><code>env.MDN_CONTENT_ROOT</code> / <code>env.MDN_TRANSLATED_CONTENT_ROOT</code>: 絶対パス</li>
+</ul>
+<p>再現性のため版を固定します。<code>@latest</code> は追従用です。更新するときは設定の版を上げます。公開後の設定例:</p>
+<ul>
+<li>Cursor: <a href="media/mcp.npx.example.json">Cursor の npx 接続例</a></li>
+<li>Claude Desktop: <a href="media/claude-desktop.npx.mcp.json">Claude Desktop の npx 接続例</a></li>
+<li>Claude Code: <a href="media/claude-code.npx.mcp.json">Claude Code の npx 接続例</a></li>
+<li>VS Code: <a href="media/vscode.npx.mcp.json">VS Code の npx 接続例</a></li>
+</ul>
+<p>HTTP は公開後、環境変数を渡して <code>npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http</code> で起動します。診断は <code>npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-doctor</code> です。公開前の診断は <code>npm run doctor</code> です。</p>
 <h3 id="-のパス解決" class="tsd-anchor-link"><code>content</code> / <code>translated-content</code> のパス解決<a href="#-のパス解決" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ol>
 <li><strong>環境変数（推奨）</strong> — <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> を<strong>両方</strong>、絶対パスで指定すると、そのパスを使います。片方だけは不可です。</li>
@@ -262,6 +279,10 @@ integrations/cursor/   … optional UX
 <td><code>npm run build</code> 済みか。stdio のときは <code>args</code> のパスが <strong><code>dist/index.js</code> の絶対パス</strong>か。</td>
 </tr>
 <tr>
+<td><code>npx mdn-translation-ja-mcp</code> が失敗する</td>
+<td>パッケージはまだ npm に公開していない。公開までは clone してビルドした <code>dist/index.js</code> を使う。</td>
+</tr>
+<tr>
 <td><code>dist/index.js</code> が無い</td>
 <td>リポジトリルートで <code>npm install</code> と <code>npm run build</code>。</td>
 </tr>
@@ -322,6 +343,7 @@ integrations/cursor/   … optional UX
 <li><a href="#ランタイム"><span>ランタイム</span></a></li>
 <li><a href="#サーバーのビルド"><span>サーバーのビルド</span></a></li>
 <li><a href="#サーバー登録"><span>サーバー登録</span></a></li>
+<li><a href="#npm-公開後の-npx-起動"><span>npm 公開後の npx 起動</span></a></li>
 <li><a href="#-のパス解決"><span> /  のパス解決</span></a></li></ul><a href="#mcp-tools"><span>MCP <wbr/>Tools</span></a><a href="#mcp-resources"><span>MCP <wbr/>Resources</span></a><a href="#mcp-prompts"><span>MCP <wbr/>Prompts</span></a><a href="#翻訳フロー"><span>翻訳フロー</span></a><a href="#cursor-integration（optional）"><span>Cursor integration（optional）</span></a><a href="#他-mcp-クライアント"><span>他 <wbr/>MCP クライアント</span></a><a href="#ツールの応答"><span>ツールの応答</span></a><a href="#api-ドキュメント（typedoc）"><span>API ドキュメント（<wbr/>Type<wbr/>Doc）</span></a><a href="#トラブルシュート"><span>トラブルシュート</span></a><a href="#ライセンスと第三者表記"><span>ライセンスと第三者表記</span></a><a href="#注意"><span>注意</span></a></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="modules.html">mdn-translation-ja-mcp</a>

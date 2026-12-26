@@ -48,6 +48,21 @@
 <li><a href="../media/mcp.example.json">examples/cursor/mcp.example.json</a></li>
 </ul>
 <p>クライアント固有の置き場と Inspector の手順は <a href="Client_Integration.html">Client Integration</a> を参照してください。レビュー指摘の収集は <a href="Agent_Skills.html">Agent Skills</a> です。</p>
+<p>現行の導入手順は、上記の clone とビルドです。更新するときは <code>git pull</code> のあと <code>npm install</code> と <code>npm run build</code> をやり直します。使っている版は、clone したコミットで特定します。</p>
+<h2 id="npm-公開後の-npx-起動" class="tsd-anchor-link">npm 公開後の npx 起動<a href="#npm-公開後の-npx-起動" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>mdn-translation-ja-mcp</code> は <strong>まだ npm に公開していません</strong>。公開日は未定です。公開されるまで、<code>npx</code> では起動できません。それまでは clone とビルドを使ってください。</p>
+<p>公開後は、<code>mdn-translation-ja-mcp</code> を clone せずに起動できます。<code>content</code> と <code>translated-content</code> の fork と clone は、その場合も必要です。</p>
+<pre><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-5">&quot;mcpServers&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-5">&quot;mdn-translation-ja&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">      </span><span class="hl-5">&quot;command&quot;</span><span class="hl-1">: </span><span class="hl-3">&quot;npx&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">&quot;args&quot;</span><span class="hl-1">: [</span><span class="hl-3">&quot;-y&quot;</span><span class="hl-1">, </span><span class="hl-3">&quot;mdn-translation-ja-mcp@1.0.0&quot;</span><span class="hl-1">],</span><br/><span class="hl-1">      </span><span class="hl-5">&quot;env&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">        </span><span class="hl-5">&quot;MDN_CONTENT_ROOT&quot;</span><span class="hl-1">: </span><span class="hl-3">&quot;/absolute/path/to/content&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-5">&quot;MDN_TRANSLATED_CONTENT_ROOT&quot;</span><span class="hl-1">: </span><span class="hl-3">&quot;/absolute/path/to/translated-content&quot;</span><br/><span class="hl-1">      }</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p>再現性のため版を固定します。<code>@latest</code> は追従用です。更新するときは設定の版を上げます。HTTP は公開後、環境変数を渡して <code>npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http</code> で起動します。診断は <code>npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-doctor</code> です。公開前の診断は <code>npm run doctor</code> です。</p>
+<p>公開後の設定例:</p>
+<ul>
+<li><a href="../media/mcp.npx.example.json">Cursor の npx 接続例</a></li>
+<li><a href="../media/claude-desktop.npx.mcp.json">Claude Desktop の npx 接続例</a></li>
+<li><a href="../media/claude-code.npx.mcp.json">Claude Code の npx 接続例</a></li>
+<li><a href="../media/vscode.npx.mcp.json">VS Code の npx 接続例</a></li>
+</ul>
 <h2 id="最初の翻訳" class="tsd-anchor-link">最初の翻訳<a href="#最初の翻訳" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>登録後、Prompt <strong><code>mdn_translate</code></strong> に対象の MDN URL を渡すのが標準手順です。個別に Tool を呼んでも同じです。詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
 <p>翻訳の前に、fork した <code>content</code> と <code>translated-content</code> を上流へ同期し、<code>translated-content</code> で作業ブランチを切ります。手順は <a href="Translation_Workflow.html">Translation Workflow</a> の「翻訳前の上流同期とブランチ」です。同期を忘れると、古い原文や古い <code>sourceCommit</code> が入ります。</p>
@@ -103,6 +118,7 @@ url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
 <li><a href="#前提"><span>前提</span></a></li>
 <li><a href="#サーバーのビルド"><span>サーバーのビルド</span></a></li>
 <li><a href="#サーバー登録"><span>サーバー登録</span></a></li>
+<li><a href="#npm-公開後の-npx-起動"><span>npm 公開後の npx 起動</span></a></li>
 <li><a href="#最初の翻訳"><span>最初の翻訳</span></a></li>
 <li>
 <ul>

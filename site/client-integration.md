@@ -14,6 +14,8 @@ MCP サーバーを登録するだけです。`.cursor/rules` や `.cursor/skill
 
 環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は両方指定するか、両方未設定（兄弟ディレクトリ）にしてください。
 
+登録後の最初の翻訳は、Prompt `mdn_translate` に対象の MDN URL を渡します。クライアント別の呼び出し方とチャット入力例は [Translation Workflow](./translation-workflow.md) です。最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
+
 ## Cursor（optional）
 
 Cursor で必要なのは接続設定だけです。

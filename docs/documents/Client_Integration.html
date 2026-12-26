@@ -49,10 +49,10 @@
 <p>Cursor で必要なのは接続設定だけです。</p>
 <ul>
 <li>手動: <a href="../media/mcp.example.json">examples/cursor/mcp.example.json</a> を <code>translated-content/.cursor/mcp.json</code> にコピーし、絶対パスを書き換える</li>
-<li>一括: <code>npm run setup:translated-content-cursor</code>（既定は <code>mcp.json</code> のみ）</li>
+<li>一括: <code>npm run setup:translated-content-cursor</code>（既定は <code>mcp.json</code> のみ。薄い Rule は <code>--with-rules</code>、workflow Skill は <code>--with-skills</code>）</li>
 </ul>
 <p><code>translated-content/.cursor/</code> は手元のローカル設定です。翻訳 PR に含めないでください。</p>
-<p>薄い Rule や workflow Skill を足すメリットは <a href="../media/README-2.md">integrations/cursor/README.md</a> にあります。基本フローの代替ではありません。</p>
+<p>薄い Rule や workflow Skill を足すメリット、配布元、既存配置からの移行は <a href="../media/README-2.md">integrations/cursor/README.md</a> にあります。基本フローの代替ではありません。<code>.agents/skills</code> はガイドライン Resource の正本であり、translated-content へコピーしません。</p>
 <p>レビュー指摘をガイドラインへ取り込むときは <a href="Agent_Skills.html">Agent Skills</a> の <code>harvest-review-findings</code> を使います。</p>
 <p>HTTP でつなぐ場合は、先に <code>npm run start:http</code> を起動し、<a href="../media/mcp.http.example.json">examples/cursor/mcp.http.example.json</a> を使います。</p>
 <h2 id="claude-desktop" class="tsd-anchor-link">Claude Desktop<a href="#claude-desktop" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>

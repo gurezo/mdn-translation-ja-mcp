@@ -13,15 +13,33 @@ Cursor で使う場合に必要なのは MCP 接続設定だけです。接続 J
 
 `translated-content/.cursor/` は手元のローカル設定です。翻訳 PR に含めないでください。
 
+## 配置
+
+translated-content へ入れる Cursor 任意資産の配布元は、このディレクトリです。
+
+| 配布元                                                                 | translated-content での置き場              | 役割                                                |
+| ---------------------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
+| [rules/01-mdn-mcp-tools.mdc](./rules/01-mdn-mcp-tools.mdc)             | `.cursor/rules/01-mdn-mcp-tools.mdc`       | ツール名をシェルと誤認しにくくする薄い Rule         |
+| [skills/mdn-translation-workflow/](./skills/mdn-translation-workflow/) | `.cursor/skills/mdn-translation-workflow/` | Skill ピッカーから `mdn_translate` 相当の手順を開く |
+
+次のものは translated-content へ入れません。
+
+| 場所                                                  | 役割                                                                                          |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `.agents/skills/` のガイドライン 4 本                 | MCP Resources（`mdn://guidelines/*` / `mdn://glossary`）の正本。翻訳時は Resource を読む      |
+| `.agents/skills/harvest-review-findings`              | 本リポジトリで閉じた JA PR のレビュー指摘を集め、ガイドライン Skills を更新するメンテナ作業用 |
+| 本リポジトリの `.cursor/rules/` と `.cursor/mcp.json` | このリポジトリを Cursor で開いて開発するときの設定                                            |
+
+本リポジトリの `.cursor/skills` は `integrations/cursor/skills` へのシンボリックリンクです。正本の編集は `integrations/cursor/skills/` で行います。
+
 ## 任意で足すもの
 
-| 資産 | 入れると良くなること |
-| --- | --- |
-| [rules/01-mdn-mcp-tools.mdc](./rules/01-mdn-mcp-tools.mdc) | Cursor エージェントが `mdn_trans_*` をシェルコマンドと誤認しにくくなる |
-| `.cursor/skills/mdn-translation-workflow` | Cursor の Skill ピッカーから `mdn_translate` 相当の手順を開ける |
-| `.agents/skills/harvest-review-findings` | 閉じた JA PR のレビュー指摘を集め、ガイドライン Skills を更新する |
+| 資産                                                                   | 入れると良くなること                                                   |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [rules/01-mdn-mcp-tools.mdc](./rules/01-mdn-mcp-tools.mdc)             | Cursor エージェントが `mdn_trans_*` をシェルコマンドと誤認しにくくなる |
+| [skills/mdn-translation-workflow/](./skills/mdn-translation-workflow/) | Cursor の Skill ピッカーから `mdn_translate` 相当の手順を開ける        |
 
-どちらも Prompts / Resources の代替ではありません。Cursor のエージェント UX を足したいときだけ導入します。
+どちらも Prompts / Resources の代替ではありません。Cursor のエージェント UX を足したいときだけ導入します。Rules / Skills がなくても、MCP サーバー登録だけで基本フローは実行できます。
 
 ### 薄い Rule を入れる
 
@@ -35,8 +53,31 @@ cp integrations/cursor/rules/01-mdn-mcp-tools.mdc ../translated-content/.cursor/
 ### workflow Skill を入れる
 
 ```bash
-# mdn-translation-ja-mcp と translated-content が兄弟ディレクトリの場合
+cd mdn-translation-ja-mcp
+npm run setup:translated-content-cursor -- --with-skills
+# Rule と一緒に入れる場合
+npm run setup:translated-content-cursor -- --with-rules --with-skills
+# または手動コピー
+mkdir -p ../translated-content/.cursor/skills
+cp -R integrations/cursor/skills/mdn-translation-workflow ../translated-content/.cursor/skills/
+```
+
+## 既存の配置からの移行
+
+以前の案内は、次のシンボリックリンクでした。
+
+```bash
 ln -s ../mdn-translation-ja-mcp/.cursor/skills translated-content/.cursor/skills
 ```
 
-Skills は setup スクリプトではコピーしません。
+旧 symlink や手コピーが残っていても、翻訳フローは動きます。新しい正本へ合わせるときは、古い `translated-content/.cursor/skills` を外してから setup を再実行します。
+
+```bash
+# translated-content 側の古い Skill 配置を外す
+rm -rf ../translated-content/.cursor/skills
+
+cd mdn-translation-ja-mcp
+npm run setup:translated-content-cursor -- --with-skills
+```
+
+`.cursor/skills` がディレクトリの symlink のまま `--with-skills` を実行すると、コピー先がリンク先へ書き込まれることがあります。更新するときは先に symlink を外してください。

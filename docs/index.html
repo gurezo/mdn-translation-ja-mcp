@@ -240,13 +240,13 @@ integrations/cursor/   … optional UX
 <p>Cursor で必要なのは MCP 接続設定だけです。Rules / Skills は任意です。</p>
 <ul>
 <li>手動: <a href="media/mcp.example.json">Cursor の接続例</a> を <code>translated-content/.cursor/mcp.json</code> にコピーし、絶対パスを書き換える</li>
-<li>一括: <code>npm run setup:translated-content-cursor</code>（既定は <code>mcp.json</code> のみ。薄い Rule は <code>--with-rules</code>）</li>
+<li>一括: <code>npm run setup:translated-content-cursor</code>（既定は <code>mcp.json</code> のみ。薄い Rule は <code>--with-rules</code>、workflow Skill は <code>--with-skills</code>）</li>
 </ul>
 <pre><code class="bash"><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-3">mdn-translation-ja-mcp</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">setup:translated-content-cursor</span>
 </code><button type="button">Copy</button></pre>
 
 <p><code>translated-content/.cursor/</code> は手元のローカル設定です。翻訳 PR に含めないでください。</p>
-<p>入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は <a href="media/README-2.md">Cursor optional integration</a> にまとめています。</p>
+<p>入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）と、既存の Skill 配置からの移行は <a href="media/README-2.md">Cursor optional integration</a> にまとめています。Cursor 向け任意資産の配布元は <code>integrations/cursor/</code> です。<code>.agents/skills</code> はガイドライン Resource の正本であり、translated-content へコピーする必要はありません。</p>
 <h2 id="他-mcp-クライアント" class="tsd-anchor-link">他 MCP クライアント<a href="#他-mcp-クライアント" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>Cursor 以外では <a href="media/README-1.md">MCP 共通の接続例</a> の JSON を使います。Claude Desktop は <a href="media/claude-desktop.mcp.json">claude-desktop.mcp.json</a> を <code>claude_desktop_config.json</code> に置きます。通常は stdio です。HTTP でつなぐ場合は環境変数を渡して <code>npm run start:http</code> を起動し、クライアントは <code>http://127.0.0.1:3050/mcp</code> を指定します。使い分けは <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a> です。MCP Inspector なら <code>.cursor</code> は不要です。</p>
 <pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">inspect</span>

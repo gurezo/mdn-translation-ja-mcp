@@ -15,10 +15,19 @@ const mcpRepoRoot = path.join(
   "..",
 );
 
+const workflowSkillSrc = path.join(
+  mcpRepoRoot,
+  "integrations",
+  "cursor",
+  "skills",
+  "mdn-translation-workflow",
+);
+
 describe("parseSetupArgs", () => {
-  it("引数なしは Rule なし", () => {
+  it("引数なしは Rule も Skill もなし", () => {
     expect(parseSetupArgs([])).toEqual({
       withRules: false,
+      withSkills: false,
       translatedRootArg: undefined,
     });
   });
@@ -26,16 +35,41 @@ describe("parseSetupArgs", () => {
   it("--with-rules とパスを順不同で解釈する", () => {
     expect(parseSetupArgs(["--with-rules", "/tmp/tc"])).toEqual({
       withRules: true,
+      withSkills: false,
       translatedRootArg: "/tmp/tc",
     });
     expect(parseSetupArgs(["/tmp/tc", "--with-rules"])).toEqual({
       withRules: true,
+      withSkills: false,
+      translatedRootArg: "/tmp/tc",
+    });
+  });
+
+  it("--with-skills とパスを順不同で解釈する", () => {
+    expect(parseSetupArgs(["--with-skills", "/tmp/tc"])).toEqual({
+      withRules: false,
+      withSkills: true,
+      translatedRootArg: "/tmp/tc",
+    });
+    expect(parseSetupArgs(["/tmp/tc", "--with-skills"])).toEqual({
+      withRules: false,
+      withSkills: true,
+      translatedRootArg: "/tmp/tc",
+    });
+  });
+
+  it("--with-rules と --with-skills を併用できる", () => {
+    expect(
+      parseSetupArgs(["--with-skills", "/tmp/tc", "--with-rules"]),
+    ).toEqual({
+      withRules: true,
+      withSkills: true,
       translatedRootArg: "/tmp/tc",
     });
   });
 
   it("不明なオプションは失敗する", () => {
-    expect(() => parseSetupArgs(["--with-skills"])).toThrow(/不明なオプション/);
+    expect(() => parseSetupArgs(["--unknown"])).toThrow(/不明なオプション/);
   });
 });
 
@@ -61,7 +95,7 @@ describe("setupTranslatedContentCursor", () => {
     return { translatedRoot, contentRoot, distIndex };
   }
 
-  it("既定では mcp.json のみ生成し rules は作らない", () => {
+  it("既定では mcp.json のみ生成し rules と skills は作らない", () => {
     const { translatedRoot, contentRoot, distIndex } = makeRoots();
     const r = setupTranslatedContentCursor({
       mcpRepoRoot,
@@ -74,10 +108,15 @@ describe("setupTranslatedContentCursor", () => {
       path.join(translatedRoot, ".cursor", "mcp.json"),
     );
     expect(r.ruleDest).toBeUndefined();
+    expect(r.skillDest).toBeUndefined();
     expect(fs.existsSync(r.mcpJsonPath)).toBe(true);
     expect(fs.existsSync(path.join(translatedRoot, ".cursor", "rules"))).toBe(
       false,
     );
+    expect(fs.existsSync(path.join(translatedRoot, ".cursor", "skills"))).toBe(
+      false,
+    );
+    expect(fs.existsSync(path.join(translatedRoot, ".agents"))).toBe(false);
 
     const mcp = JSON.parse(fs.readFileSync(r.mcpJsonPath, "utf8"));
     expect(mcp.mcpServers["mdn-translation-ja"].args[0]).toBe(distIndex);
@@ -114,6 +153,71 @@ describe("setupTranslatedContentCursor", () => {
     expect(copied).toBe(src);
   });
 
+  it("--with-skills のとき workflow Skill をコピーする", () => {
+    const { translatedRoot, contentRoot, distIndex } = makeRoots();
+    const r = setupTranslatedContentCursor({
+      mcpRepoRoot,
+      translatedRoot,
+      contentRoot,
+      distIndex,
+      withSkills: true,
+    });
+
+    expect(r.skillDest).toBe(
+      path.join(
+        translatedRoot,
+        ".cursor",
+        "skills",
+        "mdn-translation-workflow",
+      ),
+    );
+    expect(r.ruleDest).toBeUndefined();
+    expect(fs.existsSync(path.join(r.skillDest, "SKILL.md"))).toBe(true);
+    expect(
+      fs.existsSync(path.join(r.skillDest, "references", "mcp-tools.md")),
+    ).toBe(true);
+    expect(fs.readFileSync(path.join(r.skillDest, "SKILL.md"), "utf8")).toBe(
+      fs.readFileSync(path.join(workflowSkillSrc, "SKILL.md"), "utf8"),
+    );
+    expect(
+      fs.readFileSync(
+        path.join(r.skillDest, "references", "mcp-tools.md"),
+        "utf8",
+      ),
+    ).toBe(
+      fs.readFileSync(
+        path.join(workflowSkillSrc, "references", "mcp-tools.md"),
+        "utf8",
+      ),
+    );
+    expect(fs.existsSync(path.join(translatedRoot, ".agents"))).toBe(false);
+    expect(
+      fs.existsSync(
+        path.join(
+          translatedRoot,
+          ".cursor",
+          "skills",
+          "harvest-review-findings",
+        ),
+      ),
+    ).toBe(false);
+  });
+
+  it("--with-rules と --with-skills を併用できる", () => {
+    const { translatedRoot, contentRoot, distIndex } = makeRoots();
+    const r = setupTranslatedContentCursor({
+      mcpRepoRoot,
+      translatedRoot,
+      contentRoot,
+      distIndex,
+      withRules: true,
+      withSkills: true,
+    });
+
+    expect(fs.existsSync(r.ruleDest)).toBe(true);
+    expect(fs.existsSync(path.join(r.skillDest, "SKILL.md"))).toBe(true);
+  });
+
   it("既定の再実行では既存の rules を削除しない", () => {
     const { translatedRoot, contentRoot, distIndex } = makeRoots();
     const existing = path.join(
@@ -133,6 +237,28 @@ describe("setupTranslatedContentCursor", () => {
     });
 
     expect(fs.readFileSync(existing, "utf8")).toBe("keep-me\n");
+  });
+
+  it("既定の再実行では既存の skills を削除しない", () => {
+    const { translatedRoot, contentRoot, distIndex } = makeRoots();
+    const existing = path.join(
+      translatedRoot,
+      ".cursor",
+      "skills",
+      "mdn-translation-workflow",
+      "SKILL.md",
+    );
+    fs.mkdirSync(path.dirname(existing), { recursive: true });
+    fs.writeFileSync(existing, "keep-skill\n", "utf8");
+
+    setupTranslatedContentCursor({
+      mcpRepoRoot,
+      translatedRoot,
+      contentRoot,
+      distIndex,
+    });
+
+    expect(fs.readFileSync(existing, "utf8")).toBe("keep-skill\n");
   });
 
   it("dist が無いと失敗する", () => {

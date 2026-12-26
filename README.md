@@ -205,7 +205,7 @@ HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1
 Cursor で必要なのは MCP 接続設定だけです。Rules / Skills は任意です。
 
 - 手動: [Cursor の接続例](examples/cursor/mcp.example.json) を `translated-content/.cursor/mcp.json` にコピーし、絶対パスを書き換える
-- 一括: `npm run setup:translated-content-cursor`（既定は `mcp.json` のみ。薄い Rule は `--with-rules`）
+- 一括: `npm run setup:translated-content-cursor`（既定は `mcp.json` のみ。薄い Rule は `--with-rules`、workflow Skill は `--with-skills`）
 
 ```bash
 cd mdn-translation-ja-mcp
@@ -215,7 +215,7 @@ npm run setup:translated-content-cursor
 
 `translated-content/.cursor/` は手元のローカル設定です。翻訳 PR に含めないでください。
 
-入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は [Cursor optional integration](integrations/cursor/README.md) にまとめています。
+入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）と、既存の Skill 配置からの移行は [Cursor optional integration](integrations/cursor/README.md) にまとめています。Cursor 向け任意資産の配布元は `integrations/cursor/` です。`.agents/skills` はガイドライン Resource の正本であり、translated-content へコピーする必要はありません。
 
 ## 他 MCP クライアント
 

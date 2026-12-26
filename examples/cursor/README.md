@@ -4,7 +4,7 @@ Cursor で MCP サーバーを登録するための雛形です。Rules / Skills
 
 - 手動（stdio）: [mcp.example.json](./mcp.example.json) を `translated-content/.cursor/mcp.json` にコピーし、絶対パスを書き換える
 - 手動（HTTP）: 先に `npm run start:http` を起動し、[mcp.http.example.json](./mcp.http.example.json) を使う
-- 一括: `mdn-translation-ja-mcp` で `npm run setup:translated-content-cursor`（`mcp.json` のみ生成。stdio）
+- 一括: `mdn-translation-ja-mcp` で `npm run setup:translated-content-cursor`（`mcp.json` のみ生成。stdio。薄い Rule は `--with-rules`、workflow Skill は `--with-skills`）
 - npm 公開後（stdio）: [mcp.npx.example.json](./mcp.npx.example.json)。パッケージはまだ npm に公開しておらず、公開日は未定です
 
 `env` の `MDN_CONTENT_ROOT` / `MDN_TRANSLATED_CONTENT_ROOT` は絶対パスで指定します。省略すると Cursor がサーバーを起動した cwd（開いているワークスペース）の親を見ます。

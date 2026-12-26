@@ -7,7 +7,7 @@ category: 利用者向け
 
 `.agents/skills` は人手翻訳・レビュー用のドメイン知識です。MCP サーバーは実行時に `SKILL.md` を読みません。ガイドライン本文は [Resources](./mcp-resources.md) が同じ `references/` を公開します。
 
-標準翻訳フローの正本は [Prompts](./mcp-prompts.md) です。Skills は Cursor などのエージェント向けの **optional** 補助です。
+標準翻訳フローの正本は [Prompts](./mcp-prompts.md) です。Skills は Cursor などのエージェント向けの **optional** 補助です。translated-content へ入れる Cursor 向け workflow Skill の配布元は `integrations/cursor/skills/` です。導入手順は [Cursor optional integration](../integrations/cursor/README.md) を見てください。`.agents/skills` と `harvest-review-findings` は translated-content へコピーしません。
 
 ## harvest-review-findings
 
@@ -60,4 +60,4 @@ node .agents/skills/harvest-review-findings/scripts/harvest.mjs \
 | `japanese-style` | ですます・かな漢字 | `mdn://guidelines/japanese-style` |
 | `mozilla-l10n-glossary` | 訳語・`{{glossary}}` | `mdn://glossary` |
 
-翻訳手順そのものは `.cursor/skills/mdn-translation-workflow`（Cursor の Skill ピッカー）か Prompt `mdn_translate` です。
+翻訳手順そのものは `integrations/cursor/skills/mdn-translation-workflow`（Cursor の Skill ピッカー。setup の `--with-skills` で translated-content へ入れる）か Prompt `mdn_translate` です。

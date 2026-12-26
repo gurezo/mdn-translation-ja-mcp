@@ -34,9 +34,12 @@ git clone https://github.com/gurezo/mdn-translation-ja-mcp.git
 cd mdn-translation-ja-mcp
 npm install
 npm run build
+npm run doctor
 ```
 
 `dist/index.js`（stdio）と `dist/http.js`（Streamable HTTP）が生成されます。チャットのエージェントのために `npm start` を手動で走らせる必要はありません。クライアントが MCP 設定経由で起動します。`npm start` / `npm run start:http` は単体確認用です。
+
+`npm run doctor` は Node.js のバージョン、ビルド成果物、`content` / `translated-content` の配置、`content` が git リポジトリかを確認します。問題があるときは原因と次の操作を日本語で表示します。ビルド前でも実行できます。解決した `content` には `files/en-us`、`translated-content` には `files/ja` がディレクトリとして必要です。名前だけの空フォルダではエラーになります。
 
 ## サーバー登録
 

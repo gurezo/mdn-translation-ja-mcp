@@ -42,7 +42,7 @@ mdn-translation-ja-mcp
 integrations/cursor/   … optional UX
 ```
 
-設計の詳細は [architecture/mcp-native.md](architecture/mcp-native.md) を参照してください。
+設計の詳細は [MCP-native Architecture](architecture/mcp-native.md) を参照してください。
 
 ## 最小セットアップ
 
@@ -90,10 +90,10 @@ npm run build
 - `env.MDN_CONTENT_ROOT`: content のルート
 - `env.MDN_TRANSLATED_CONTENT_ROOT`: translated-content のルート
 
-設定ファイルの例は [examples/README.md](examples/README.md) です。
+設定ファイルの例は [Examples](examples/README.md) です。
 
-- MCP 共通: [examples/mcp/README.md](examples/mcp/README.md)（Claude Code / VS Code / Inspector）
-- Cursor: [examples/cursor/mcp.example.json](examples/cursor/mcp.example.json)
+- MCP 共通: [MCP 共通の接続例](examples/mcp/README.md)（Claude Code / VS Code / Inspector）
+- Cursor: [Cursor の接続例](examples/cursor/mcp.example.json)
 
 クライアント別の置き場は [Client Integration](https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html) を参照してください。
 
@@ -166,7 +166,7 @@ npm run build
 
 Cursor で必要なのは MCP 接続設定だけです。Rules / Skills は任意です。
 
-- 手動: [examples/cursor/mcp.example.json](examples/cursor/mcp.example.json) を `translated-content/.cursor/mcp.json` にコピーし、絶対パスを書き換える
+- 手動: [Cursor の接続例](examples/cursor/mcp.example.json) を `translated-content/.cursor/mcp.json` にコピーし、絶対パスを書き換える
 - 一括: `npm run setup:translated-content-cursor`（既定は `mcp.json` のみ。薄い Rule は `--with-rules`）
 
 ```bash
@@ -177,18 +177,18 @@ npm run setup:translated-content-cursor
 
 `translated-content/.cursor/` は手元のローカル設定です。翻訳 PR に含めないでください。
 
-入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は [integrations/cursor/README.md](integrations/cursor/README.md) にまとめています。
+入れると便利な点（エージェントがツール名をシェルと誤認しにくくなる等）は [Cursor optional integration](integrations/cursor/README.md) にまとめています。
 
 ## 他 MCP クライアント
 
-Cursor 以外では [examples/mcp/README.md](examples/mcp/README.md) の JSON を使います。MCP Inspector なら `.cursor` は不要です。
+Cursor 以外では [MCP 共通の接続例](examples/mcp/README.md) の JSON を使います。MCP Inspector なら `.cursor` は不要です。
 
 ```bash
 npm run build
 npm run inspect
 ```
 
-検証結果は [architecture/client-verification.md](architecture/client-verification.md) を参照してください。
+検証結果は [Client Verification](architecture/client-verification.md) を参照してください。
 
 ## ツールの応答
 
@@ -214,11 +214,11 @@ npm run docs:publish
 
 公開の主体は [gurezo/portal](https://github.com/gurezo/portal) です。このリポジトリから Firebase Hosting へはデプロイしません。
 
-ドキュメントを更新するときは、portal の `scripts/mdn-translation-ja-mcp.sha` を 40 文字のコミット SHA に差し替え、portal の `main` へマージします。ブランチ名は書きません。生成と配置の詳細は [architecture/docs-supply.md](architecture/docs-supply.md) と portal の README です。
+ドキュメントを更新するときは、portal の `scripts/mdn-translation-ja-mcp.sha` を 40 文字のコミット SHA に差し替え、portal の `main` へマージします。ブランチ名は書きません。生成と配置の詳細は [ドキュメント供給](architecture/docs-supply.md) と portal の README です。
 
 本番で問題が起きたときの戻しは、Firebase コンソールの Hosting でサイト `gurezo-portal` を開き、Release history から以前のリリースへ戻します。`hosting:clone` は、プレビューチャネルの現行リリースを live へコピーする用途です。過去リリースの選択には使いません。戻しは Angular サイトと、取り込んでいる静的ドキュメント一式を含むサイト全体の差し替えです。
 
-検証結果と、旧 GitHub Pages を再公開しない方針は [architecture/docs-migration-validation.md](architecture/docs-migration-validation.md) です。
+検証結果と、旧 GitHub Pages を再公開しない方針は [移行検証](architecture/docs-migration-validation.md) です。
 
 ## トラブルシュート
 
@@ -236,7 +236,7 @@ npm run docs:publish
 ## ライセンスと第三者表記
 
 - 本リポジトリのソースコード: [MIT License](LICENSE)。
-- MDN 本文・翻訳データ・外部サイトの扱い: [THIRD_PARTY.md](THIRD_PARTY.md)。
+- MDN 本文・翻訳データ・外部サイトの扱い: [第三者表記](THIRD_PARTY.md)。
 
 ## 注意
 

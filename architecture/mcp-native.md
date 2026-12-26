@@ -361,6 +361,6 @@ README / GitHub Pages / examples を MCP-native な構成へ更新した。
 | 最小セットアップ手順が明確になっている | README と [site/getting-started.md](../site/getting-started.md) |
 | Cursor integration が optional として説明されている | README、[site/client-integration.md](../site/client-integration.md)、[integrations/cursor/README.md](../integrations/cursor/README.md) |
 | Tools / Resources / Prompts が説明されている | README の独立節と `site/mcp-*.md` |
-| Cursor 以外の利用例が追加されている | [examples/mcp/](../examples/mcp/) |
+| Cursor 以外の利用例が追加されている | [examples/mcp/README.md](../examples/mcp/README.md) |
 | GitHub Pages が新アーキテクチャを反映している | TypeDoc `projectDocuments`（`site/`）と再生成した `docs/` |
-| examples が責務別に整理されている | [examples/mcp/](../examples/mcp/) と [examples/cursor/](../examples/cursor/) |
+| examples が責務別に整理されている | [examples/mcp/README.md](../examples/mcp/README.md) と [examples/cursor/README.md](../examples/cursor/README.md) |

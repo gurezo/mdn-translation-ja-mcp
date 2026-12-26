@@ -174,6 +174,33 @@ describe("MCP translation prompts", () => {
     }
   });
 
+  it("mdn_review と mdn_translate は明示依頼なしでは編集せず、修正後に再レビューする", async () => {
+    const bodies = [
+      promptText(
+        await client.getPrompt({
+          name: "mdn_translate",
+          arguments: { url: SAMPLE_URL },
+        }),
+      ),
+      promptText(
+        await client.getPrompt({
+          name: "mdn_review",
+          arguments: { jaFile: SAMPLE_JA_FILE },
+        }),
+      ),
+    ];
+
+    for (const body of bodies) {
+      expect(body).toContain("ユーザーが明示しない限り対象ファイルは編集しない");
+      expect(body).toContain("レビュー結果を理由に");
+      expect(body).toContain("指摘箇所を直して");
+      expect(body).toContain(
+        "修正後、同じ `jaFile` で `mdn_trans_review` を再実行して結果を報告する",
+      );
+      expect(body).toContain("人手確認項目を提示する");
+    }
+  });
+
   it("サーバー指示は Prompt 名へ誘導し Cursor Skill を参照しない", () => {
     expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_translate");
     expect(MCP_SERVER_INSTRUCTIONS).toContain("mdn_sync");

@@ -61,7 +61,7 @@ mdn-translation-ja-mcp
        ├─ content
        └─ translated-content
 
-integrations/cursor/   … optional UX（接続雛形・薄い Rule）
+integrations/cursor/   … optional UX（薄い Rule・workflow Skill）
 </code><button type="button">Copy</button></pre>
 
 <pre><code class="mermaid">flowchart TD
@@ -260,9 +260,9 @@ integrations/cursor/   … optional UX（接続雛形・薄い Rule）
 <p><strong>Cursor Skill パス（<code>.cursor/skills/mdn-translation-workflow</code>）への参照は削除する。</strong> 他クライアントではそのパスが存在しない。</p>
 <p>本 Issue では方針のみ。instructions の実編集は #107。</p>
 <h2 id="cursor-固有機能の責務" class="tsd-anchor-link">Cursor 固有機能の責務<a href="#cursor-固有機能の責務" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>Cursor 固有設定は MCP 利用の必須条件にしない。optional 資産は <code>integrations/cursor/</code> に集約した（<a href="https://github.com/gurezo/mdn-translation-ja-mcp/issues/109">#109</a>）。</p>
+<p>Cursor 固有設定は MCP 利用の必須条件にしない。optional 資産は <code>integrations/cursor/</code> に集約した（<a href="https://github.com/gurezo/mdn-translation-ja-mcp/issues/109">#109</a>、Skill 正本は <a href="https://github.com/gurezo/mdn-translation-ja-mcp/issues/152">#152</a>）。</p>
 <pre><code class="text">integrations/
-└─ cursor/     … optional UX（接続雛形・薄い Rule）
+└─ cursor/     … optional UX（薄い Rule・workflow Skill）
 </code><button type="button">Copy</button></pre>
 
 <p>MCP クライアントが必要なのは <strong>サーバー登録だけ</strong> である。Cursor では <code>.cursor/mcp.json</code>（または同等の MCP 設定）がそれに当たる。Rules / Skills がなくても、Tools / Resources / Prompts で基本翻訳フローを実行できる。</p>
@@ -285,19 +285,19 @@ integrations/cursor/   … optional UX（接続雛形・薄い Rule）
 </tr>
 <tr>
 <td><code>scripts/setup-translated-content-cursor.mjs</code></td>
-<td>Cursor 向け一括セットアップ。既定は <code>mcp.json</code> のみ。Rule は <code>--with-rules</code></td>
+<td>Cursor 向け一括セットアップ。既定は <code>mcp.json</code> のみ。Rule は <code>--with-rules</code>、Skill は <code>--with-skills</code></td>
 </tr>
 <tr>
 <td><code>integrations/cursor/</code></td>
-<td>Cursor 向け雛形</td>
+<td>Cursor 向け任意資産の配布元（薄い Rule と workflow Skill）</td>
 </tr>
 <tr>
 <td><code>.cursor/rules/01-mdn-mcp-tools.mdc</code> の薄い残置</td>
 <td>Cursor エージェントがツール名をシェル実行する問題への optional 対策</td>
 </tr>
 <tr>
-<td><code>.cursor/skills</code> の残置</td>
-<td>Cursor で Skill を開く UX が便利なら残してよい。正本は Prompt</td>
+<td><code>.cursor/skills</code></td>
+<td><code>integrations/cursor/skills</code> へのシンボリックリンク。Skill ピッカー用。手順の正本は Prompt</td>
 </tr>
 </tbody>
 </table>
@@ -315,7 +315,7 @@ integrations/cursor/   … optional UX（接続雛形・薄い Rule）
 <td>Resource（ガイドライン要約）および Prompt の前提節</td>
 </tr>
 <tr>
-<td><code>.cursor/skills/mdn-translation-workflow</code></td>
+<td><code>integrations/cursor/skills/mdn-translation-workflow</code></td>
 <td>Prompt（<code>mdn_translate</code> / <code>mdn_sync</code> / <code>mdn_review</code>）</td>
 </tr>
 <tr>
@@ -566,7 +566,7 @@ architecture/              # 設計文書（本 Issue）
 </tr>
 <tr>
 <td>setup script が不要なファイルをコピーしない</td>
-<td>既定は <code>mcp.json</code> のみ。<code>--with-rules</code> は任意</td>
+<td>既定は <code>mcp.json</code> のみ。<code>--with-rules</code> と <code>--with-skills</code> は任意</td>
 </tr>
 <tr>
 <td>Cursor integration を追加した場合のメリットが明文化されている</td>

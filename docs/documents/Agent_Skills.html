@@ -11,7 +11,7 @@
 <li><a href="" aria-current="page">Agent Skills</a></li></ul></div>
 <div class="tsd-panel tsd-typography"><h1 id="agent-skills" class="tsd-anchor-link">Agent Skills<a href="#agent-skills" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
 <p><code>.agents/skills</code> は人手翻訳・レビュー用のドメイン知識です。MCP サーバーは実行時に <code>SKILL.md</code> を読みません。ガイドライン本文は <a href="MCP_Resources.html">Resources</a> が同じ <code>references/</code> を公開します。</p>
-<p>標準翻訳フローの正本は <a href="MCP_Prompts.html">Prompts</a> です。Skills は Cursor などのエージェント向けの <strong>optional</strong> 補助です。</p>
+<p>標準翻訳フローの正本は <a href="MCP_Prompts.html">Prompts</a> です。Skills は Cursor などのエージェント向けの <strong>optional</strong> 補助です。translated-content へ入れる Cursor 向け workflow Skill の配布元は <code>integrations/cursor/skills/</code> です。導入手順は <a href="../media/README-2.md">Cursor optional integration</a> を見てください。<code>.agents/skills</code> と <code>harvest-review-findings</code> は translated-content へコピーしません。</p>
 <h2 id="harvest-review-findings" class="tsd-anchor-link">harvest-review-findings<a href="#harvest-review-findings" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>閉じた <a href="https://github.com/mozilla-japan/translation/issues?q=is%3Aissue+state%3Aclosed">mozilla-japan/translation Issue</a> と <a href="https://github.com/mdn/translated-content/pulls?q=is%3Apr+is%3Aclosed+ja">mdn/translated-content の <code>l10n-ja</code> PR</a> から人手レビュー指摘を集め、繰り返す慣行だけを <code>.agents/skills</code> へ反映します。</p>
 <h3 id="呼び出し（cursor）" class="tsd-anchor-link">呼び出し（Cursor）<a href="#呼び出し（cursor）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
@@ -90,7 +90,7 @@
 </tr>
 </tbody>
 </table>
-<p>翻訳手順そのものは <code>.cursor/skills/mdn-translation-workflow</code>（Cursor の Skill ピッカー）か Prompt <code>mdn_translate</code> です。</p>
+<p>翻訳手順そのものは <code>integrations/cursor/skills/mdn-translation-workflow</code>（Cursor の Skill ピッカー。setup の <code>--with-skills</code> で translated-content へ入れる）か Prompt <code>mdn_translate</code> です。</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">

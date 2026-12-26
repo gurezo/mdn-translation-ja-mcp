@@ -31,6 +31,20 @@ const SOURCE_COMMIT = "2547f622337d6cbf8c3794776b17ed377d6aad57";
 const prevContent = process.env.MDN_CONTENT_ROOT;
 const prevTranslated = process.env.MDN_TRANSLATED_CONTENT_ROOT;
 
+function toolText(result: Awaited<ReturnType<Client["callTool"]>>): string {
+  const content = result.content;
+  if (!Array.isArray(content)) {
+    return "";
+  }
+  return content
+    .map((item) =>
+      item && typeof item === "object" && "text" in item
+        ? String(item.text)
+        : "",
+    )
+    .join("\n");
+}
+
 async function connectTestClient() {
   const server = createMcpServer();
   const [clientTransport, serverTransport] =
@@ -147,6 +161,33 @@ describe("MCP translation tools", () => {
     expect(sc.replaced).toBe(1);
     expect(sc.skipped).toEqual([]);
     expect(sc.jaFile).toEqual(expect.any(String));
+  });
+
+  it("未定義 glossary 用語があるとき mdn://glossary の参照を案内する", async () => {
+    await client.callTool({
+      name: "mdn_trans_start",
+      arguments: { url: SAMPLE_URL, overwrite: true },
+    });
+    const jaPath = path.join(
+      process.env.MDN_TRANSLATED_CONTENT_ROOT ?? "",
+      JA_REL,
+    );
+    fs.writeFileSync(
+      jaPath,
+      '---\ntitle: E2E\n---\n{{glossary("unknown_term_xyz")}}\n',
+      "utf8",
+    );
+
+    const result = await client.callTool({
+      name: "mdn_trans_replace_glossary",
+      arguments: { jaFile: JA_REL },
+    });
+    const text = toolText(result);
+    const sc = result.structuredContent as Record<string, unknown>;
+    expect(sc.skipped).toEqual(["unknown_term_xyz"]);
+    expect(text).toContain("未置換（用語未定義）: unknown_term_xyz");
+    expect(text).toContain("mdn://glossary");
+    expect(text).toContain("訳語を新規決定しません");
   });
 
   it("mdn_trans_review の structuredContent に findings を含む", async () => {

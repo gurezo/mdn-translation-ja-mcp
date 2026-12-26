@@ -4,6 +4,8 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { loadGlossaryTerms } from "../shared/load-glossary-terms.js";
+import { getGlossaryTermsPath } from "../shared/paths.js";
 import { mdnTransReplaceGlossary } from "./replace-glossary.js";
 
 describe("mdnTransReplaceGlossary", () => {
@@ -82,5 +84,30 @@ describe("mdnTransReplaceGlossary", () => {
     expect(fs.readFileSync(jaPath, "utf8")).toContain(
       '{{glossary("compile", "Compile (コンパイル)")}}',
     );
+  });
+
+  it("HTML と Glossary マクロを用語 JSON に照合して置換する", () => {
+    const { contentRoot, translatedRoot, jaRel, jaPath } = setupJa(
+      '本文 {{Glossary("HTML")}} と {{glossary("user agent")}}\n',
+    );
+
+    const r = mdnTransReplaceGlossary(
+      { contentRoot, translatedRoot },
+      { jaFile: jaRel },
+    );
+
+    expect(r.replaced).toBe(2);
+    expect(r.skipped).toEqual([]);
+    const next = fs.readFileSync(jaPath, "utf8");
+    expect(next).toContain('{{Glossary("HTML", "HTML")}}');
+    expect(next).toContain(
+      '{{glossary("user agent", "ユーザーエージェント")}}',
+    );
+  });
+
+  it("glossary-terms.json の browser はブラウザーである", () => {
+    const glossary = loadGlossaryTerms(getGlossaryTermsPath());
+    expect(glossary.terms.browser?.secondArg).toBe("ブラウザー");
+    expect(Object.keys(glossary.terms).length).toBeGreaterThan(10);
   });
 });

@@ -93,4 +93,5 @@ jaFile: files/ja/.../index.md
 ## Additional resources
 
 - MCP ツール詳細: [references/mcp-tools.md](references/mcp-tools.md)
+- この Skill の正本: `integrations/cursor/skills/mdn-translation-workflow`
 - Cursor 向け optional 雛形: `integrations/cursor/README.md`

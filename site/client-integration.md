@@ -62,11 +62,11 @@ MCP サーバーを登録するだけです。`.cursor/rules` や `.cursor/skill
 Cursor で必要なのは接続設定だけです。
 
 - 手動: [examples/cursor/mcp.example.json](../examples/cursor/mcp.example.json) を `translated-content/.cursor/mcp.json` にコピーし、絶対パスを書き換える
-- 一括: `npm run setup:translated-content-cursor`（既定は `mcp.json` のみ）
+- 一括: `npm run setup:translated-content-cursor`（既定は `mcp.json` のみ。薄い Rule は `--with-rules`、workflow Skill は `--with-skills`）
 
 `translated-content/.cursor/` は手元のローカル設定です。翻訳 PR に含めないでください。
 
-薄い Rule や workflow Skill を足すメリットは [integrations/cursor/README.md](../integrations/cursor/README.md) にあります。基本フローの代替ではありません。
+薄い Rule や workflow Skill を足すメリット、配布元、既存配置からの移行は [integrations/cursor/README.md](../integrations/cursor/README.md) にあります。基本フローの代替ではありません。`.agents/skills` はガイドライン Resource の正本であり、translated-content へコピーしません。
 
 レビュー指摘をガイドラインへ取り込むときは [Agent Skills](./agent-skills.md) の `harvest-review-findings` を使います。
 

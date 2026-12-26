@@ -70,7 +70,7 @@ mdn-translation-ja-mcp
        ├─ content
        └─ translated-content
 
-integrations/cursor/   … optional UX（接続雛形・薄い Rule）
+integrations/cursor/   … optional UX（薄い Rule・workflow Skill）
 ```
 
 ```mermaid
@@ -188,11 +188,11 @@ Skill の `SKILL.md`（When to use / checklist）は Resource にしない。Pro
 
 ## Cursor 固有機能の責務
 
-Cursor 固有設定は MCP 利用の必須条件にしない。optional 資産は `integrations/cursor/` に集約した（[#109](https://github.com/gurezo/mdn-translation-ja-mcp/issues/109)）。
+Cursor 固有設定は MCP 利用の必須条件にしない。optional 資産は `integrations/cursor/` に集約した（[#109](https://github.com/gurezo/mdn-translation-ja-mcp/issues/109)、Skill 正本は [#152](https://github.com/gurezo/mdn-translation-ja-mcp/issues/152)）。
 
 ```text
 integrations/
-└─ cursor/     … optional UX（接続雛形・薄い Rule）
+└─ cursor/     … optional UX（薄い Rule・workflow Skill）
 ```
 
 MCP クライアントが必要なのは **サーバー登録だけ** である。Cursor では `.cursor/mcp.json`（または同等の MCP 設定）がそれに当たる。Rules / Skills がなくても、Tools / Resources / Prompts で基本翻訳フローを実行できる。
@@ -203,17 +203,17 @@ MCP クライアントが必要なのは **サーバー登録だけ** である�
 | ----------------------------------------------- | --------------------------------------------------------------------------- |
 | `.cursor/mcp.json`（本リポジトリ）              | Cursor のサーバー登録形式                                                   |
 | `translated-content/.cursor/mcp.json` の生成    | 同上。他クライアントは各自の設定形式                                        |
-| `scripts/setup-translated-content-cursor.mjs`   | Cursor 向け一括セットアップ。既定は `mcp.json` のみ。Rule は `--with-rules` |
-| `integrations/cursor/`                          | Cursor 向け雛形                                                             |
+| `scripts/setup-translated-content-cursor.mjs`   | Cursor 向け一括セットアップ。既定は `mcp.json` のみ。Rule は `--with-rules`、Skill は `--with-skills` |
+| `integrations/cursor/`                          | Cursor 向け任意資産の配布元（薄い Rule と workflow Skill）                   |
 | `.cursor/rules/01-mdn-mcp-tools.mdc` の薄い残置 | Cursor エージェントがツール名をシェル実行する問題への optional 対策         |
-| `.cursor/skills` の残置                         | Cursor で Skill を開く UX が便利なら残してよい。正本は Prompt               |
+| `.cursor/skills`                                | `integrations/cursor/skills` へのシンボリックリンク。Skill ピッカー用。手順の正本は Prompt |
 
 ### 必須から外すもの（知識は MCP 側へ）
 
 | 現状                                              | 移行先                                                |
 | ------------------------------------------------- | ----------------------------------------------------- |
 | `.cursor/rules/00-mdn-translation.mdc`            | Resource（ガイドライン要約）および Prompt の前提節    |
-| `.cursor/skills/mdn-translation-workflow`         | Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`） |
+| `integrations/cursor/skills/mdn-translation-workflow` | Prompt（`mdn_translate` / `mdn_sync` / `mdn_review`） |
 | `.agents/skills` の translated-content へのコピー | Resource。Skill ラッパは optional                     |
 
 translated-content ワークスペースへ `.cursor/rules` / `.cursor/skills` / `.agents/skills` をコピーしなくても、MCP サーバー登録だけで基本フローが走る（#109 で保証）。
@@ -338,7 +338,7 @@ Cursor Rules / Skills は MCP 利用の必須条件ではない。
 | `.cursor/rules` がなくても基本翻訳フローを実行できる          | Prompt / Resource / Tool。setup は Rule をコピーしない                      |
 | `.cursor/skills` がなくても基本翻訳フローを実行できる         | 正本は `mdn_translate` 等。Skill は optional                                |
 | Cursor 固有設定が optional と明記されている                   | README と [integrations/cursor/README.md](../integrations/cursor/README.md) |
-| setup script が不要なファイルをコピーしない                   | 既定は `mcp.json` のみ。`--with-rules` は任意                               |
+| setup script が不要なファイルをコピーしない                   | 既定は `mcp.json` のみ。`--with-rules` と `--with-skills` は任意             |
 | Cursor integration を追加した場合のメリットが明文化されている | [integrations/cursor/README.md](../integrations/cursor/README.md)           |
 
 ## Issue #110 の完了対応

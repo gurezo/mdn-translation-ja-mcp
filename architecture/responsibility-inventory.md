@@ -10,6 +10,8 @@ category: 設計文書
 
 後続: アーキテクチャ境界の確定は [#105](https://github.com/gurezo/mdn-translation-ja-mcp/issues/105)（[mcp-native.md](./mcp-native.md)）。本文書の分類は棚卸し時点の **移行候補** である。責務の決定は mcp-native.md を正とする。
 
+現行の配置（[#152](https://github.com/gurezo/mdn-translation-ja-mcp/issues/152)）: Cursor 向け workflow Skill の正本は `integrations/cursor/skills/mdn-translation-workflow`。本リポジトリの `.cursor/skills` はそのシンボリックリンク。translated-content への導入は setup の `--with-skills`。`.agents/skills` は Resources の正本のまま残す。
+
 ## 目的
 
 `mdn-translation-ja-mcp` には、MCP Tools、`.cursor`、`.agents/skills` など複数の場所に MDN 日本語翻訳の知識と手順が分散している。MCP-native 化（#103）の前に、それぞれが現在どの役割を担っているかを一覧し、次の 5 分類へ割り当てる。

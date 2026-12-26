@@ -92,7 +92,7 @@ npm run build
 
 設定ファイルの例は [Examples](examples/README.md) です。
 
-- MCP 共通: [MCP 共通の接続例](examples/mcp/README.md)（Claude Code / VS Code / Inspector）
+- MCP 共通: [MCP 共通の接続例](examples/mcp/README.md)（Claude Desktop / Claude Code / VS Code / Inspector）
 - Cursor: [Cursor の接続例](examples/cursor/mcp.example.json)
 
 クライアント別の置き場は [Client Integration](https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html) を参照してください。
@@ -190,7 +190,7 @@ npm run setup:translated-content-cursor
 
 ## 他 MCP クライアント
 
-Cursor 以外では [MCP 共通の接続例](examples/mcp/README.md) の JSON を使います。MCP Inspector なら `.cursor` は不要です。
+Cursor 以外では [MCP 共通の接続例](examples/mcp/README.md) の JSON を使います。Claude Desktop は [claude-desktop.mcp.json](examples/mcp/claude-desktop.mcp.json) を `claude_desktop_config.json` に置きます。通常は stdio です。HTTP でつなぐ場合は環境変数を渡して `npm run start:http` を起動し、クライアントは `http://127.0.0.1:3050/mcp` を指定します。使い分けは [Client Integration](https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html) です。MCP Inspector なら `.cursor` は不要です。
 
 ```bash
 npm run build

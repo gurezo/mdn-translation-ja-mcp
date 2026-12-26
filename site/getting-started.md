@@ -49,8 +49,11 @@ npm run build
 
 環境変数を両方とも省略すると、サーバーはプロセスの cwd の親にある `content` / `translated-content` を探します。cwd はクライアントごとに異なります。Cursor は開いているワークスペース、Claude Code と VS Code はプロジェクト、Claude Desktop は GUI 起動のため不定、Streamable HTTP は `npm run start:http` を実行したディレクトリです。HTTP では環境変数をクライアント設定ではなく、HTTP サーバーを起動する側に渡します。
 
+通常は stdio です。クライアントが `dist/index.js` を起動します。HTTP を使う場合は、環境変数を渡して `npm run start:http` を起動し、クライアントは `http://127.0.0.1:3050/mcp` へつなぎます。使い分けは [Client Integration](./client-integration.md) です。
+
 設定ファイルの例:
 
+- [examples/mcp/claude-desktop.mcp.json](../examples/mcp/claude-desktop.mcp.json)
 - [examples/mcp/claude-code.mcp.json](../examples/mcp/claude-code.mcp.json)
 - [examples/mcp/vscode.mcp.json](../examples/mcp/vscode.mcp.json)
 - [examples/cursor/mcp.example.json](../examples/cursor/mcp.example.json)
@@ -83,6 +86,7 @@ url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
 スラッシュコマンドが使える場合は、次でも同じ Prompt を呼べます。
 
 - **Cursor**: チャットで `/` を入力し、`mdn_translate` を選ぶ。引数 `url` に上記 URL を渡す。メニューに出ない場合は、上のチャット入力を使う
+- **Claude Desktop**: 接続後、上のチャット入力を使う
 - **Claude Code**: `/` メニューの `/mdn-translation-ja:mdn_translate (MCP)`、または `/mcp__mdn-translation-ja__mdn_translate` のあとに URL を渡す
 - **VS Code**: Local 系では `/mdn-translation-ja.mdn_translate`（資料によっては `/mcp.mdn-translation-ja.mdn_translate`）。現行の Copilot セッションでは MCP Prompt のスラッシュ呼び出しが出ない場合があるため、上のチャット入力を標準手順とする
 

@@ -6,7 +6,7 @@ MCP サーバーの接続設定例です。クライアント固有の形式だ�
 
 | ディレクトリ | 対象 | 内容 |
 | --- | --- | --- |
-| [mcp/](./mcp/) | MCP 共通 | Claude Code、VS Code、MCP Inspector |
-| [cursor/](./cursor/) | Cursor 固有 | `translated-content/.cursor/mcp.json` の雛形 |
+| [mcp/](./mcp/) | MCP 共通 | Claude Desktop、Claude Code、VS Code、MCP Inspector。stdio と HTTP |
+| [cursor/](./cursor/) | Cursor 固有 | `translated-content/.cursor/mcp.json` の雛形（stdio / HTTP） |
 
 Cursor の薄い Rule / Skill は接続例ではなく optional integration です。[integrations/cursor/](../integrations/cursor/) を参照してください。

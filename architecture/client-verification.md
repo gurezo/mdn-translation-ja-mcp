@@ -144,8 +144,10 @@ npx --yes @modelcontextprotocol/inspector --cli http://127.0.0.1:13050/mcp \
 
 形式はクライアント固有。サーバー側の契約は同じ（`node dist/index.js` + 環境変数）。JSON の正本は [examples/mcp/README.md](../examples/mcp/README.md) です。
 
+- Claude Desktop: [examples/mcp/claude-desktop.mcp.json](../examples/mcp/claude-desktop.mcp.json)（`claude_desktop_config.json`、stdio）
 - Claude Code: [examples/mcp/claude-code.mcp.json](../examples/mcp/claude-code.mcp.json)（プロジェクトの `.mcp.json`）
 - VS Code: [examples/mcp/vscode.mcp.json](../examples/mcp/vscode.mcp.json)（`.vscode/mcp.json`）
+- Streamable HTTP: Cursor / Claude Code / VS Code の HTTP 例は [examples/mcp/README.md](../examples/mcp/README.md) と [examples/cursor/mcp.http.example.json](../examples/cursor/mcp.http.example.json)。Claude Desktop の custom connector は localhost に届かないため、Desktop では stdio を使う
 
 ## Issue #110 の完了対応
 

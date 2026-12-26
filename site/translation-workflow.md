@@ -68,6 +68,11 @@ url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
 3. 引数 `url` に `https://developer.mozilla.org/en-US/docs/Glossary/HTML` を渡す
 4. `/` メニューに Prompt が出ない場合は、上のチャット入力を使う
 
+### Claude Desktop
+
+1. `claude_desktop_config.json` でサーバー `mdn-translation-ja` が接続されていることを確認する
+2. 上のチャット入力を使う
+
 ### Claude Code
 
 1. プロジェクトの `.mcp.json` でサーバー `mdn-translation-ja` が接続されていることを確認する

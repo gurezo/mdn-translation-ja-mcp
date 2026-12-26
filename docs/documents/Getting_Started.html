@@ -46,6 +46,38 @@
 <p>クライアント固有の置き場と Inspector の手順は <a href="Client_Integration.html">Client Integration</a> を参照してください。レビュー指摘の収集は <a href="Agent_Skills.html">Agent Skills</a> です。</p>
 <h2 id="最初の翻訳" class="tsd-anchor-link">最初の翻訳<a href="#最初の翻訳" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>登録後、Prompt <strong><code>mdn_translate</code></strong> に対象の MDN URL を渡すのが標準手順です。個別に Tool を呼んでも同じです。詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
+<p>翻訳作業では <strong><code>translated-content</code> をワークスペースとして開きます</strong>。サーバー名は接続例どおり <code>mdn-translation-ja</code> です。</p>
+<p>対象 URL の例:</p>
+<pre><code class="text">https://developer.mozilla.org/en-US/docs/Glossary/HTML
+</code><button type="button">Copy</button></pre>
+
+<h3 id="クライアントでの呼び出し" class="tsd-anchor-link">クライアントでの呼び出し<a href="#クライアントでの呼び出し" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>どのクライアントでも、次のチャット入力で翻訳を始められます。</p>
+<pre><code class="text">Prompt mdn_translate を使って、次のページを日本語に翻訳してください。
+url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
+</code><button type="button">Copy</button></pre>
+
+<p>スラッシュコマンドが使える場合は、次でも同じ Prompt を呼べます。</p>
+<ul>
+<li><strong>Cursor</strong>: チャットで <code>/</code> を入力し、<code>mdn_translate</code> を選ぶ。引数 <code>url</code> に上記 URL を渡す。メニューに出ない場合は、上のチャット入力を使う</li>
+<li><strong>Claude Code</strong>: <code>/</code> メニューの <code>/mdn-translation-ja:mdn_translate (MCP)</code>、または <code>/mcp__mdn-translation-ja__mdn_translate</code> のあとに URL を渡す</li>
+<li><strong>VS Code</strong>: Local 系では <code>/mdn-translation-ja.mdn_translate</code>（資料によっては <code>/mcp.mdn-translation-ja.mdn_translate</code>）。現行の Copilot セッションでは MCP Prompt のスラッシュ呼び出しが出ない場合があるため、上のチャット入力を標準手順とする</li>
+</ul>
+<p>クライアント別の詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
+<h3 id="成功時の結果" class="tsd-anchor-link">成功時の結果<a href="#成功時の結果" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>成功すると、<code>translated-content</code> に次のファイルが用意され、本文が日本語になります。</p>
+<pre><code class="text">files/ja/glossary/html/index.md
+</code><button type="button">Copy</button></pre>
+
+<p>導入文の Before/After の例です。出典は <a href="https://developer.mozilla.org/en-US/docs/Glossary/HTML">MDN の Glossary/HTML</a> です。</p>
+<p>Before（英語原文）:</p>
+<pre><code class="markdown">**HTML** (HyperText Markup Language) is a descriptive language that specifies webpage structure.
+</code><button type="button">Copy</button></pre>
+
+<p>After（日本語訳）:</p>
+<pre><code class="markdown">**HTML** (HyperText Markup Language) は、ウェブページの構造を指定する記述言語です。
+</code><button type="button">Copy</button></pre>
+
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -65,7 +97,11 @@
 <li><a href="#前提"><span>前提</span></a></li>
 <li><a href="#サーバーのビルド"><span>サーバーのビルド</span></a></li>
 <li><a href="#サーバー登録"><span>サーバー登録</span></a></li>
-<li><a href="#最初の翻訳"><span>最初の翻訳</span></a></li></ul></div></details></div>
+<li><a href="#最初の翻訳"><span>最初の翻訳</span></a></li>
+<li>
+<ul>
+<li><a href="#クライアントでの呼び出し"><span>クライアントでの呼び出し</span></a></li>
+<li><a href="#成功時の結果"><span>成功時の結果</span></a></li></ul></li></ul></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">mdn-translation-ja-mcp</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">

@@ -38,6 +38,7 @@
 </tbody>
 </table>
 <p><code>url</code> は <code>https://developer.mozilla.org/en-US/docs/...</code> 形式です。<code>jaFile</code> は translated-content 内の絶対パス、または <code>files/ja/</code> からの相対パスです。</p>
+<p>クライアントでの呼び出し方、チャット入力例、入出力の Before/After は <a href="Translation_Workflow.html">Translation Workflow</a> です。セットアップ直後の最短手順は <a href="Getting_Started.html">Getting Started</a> の「最初の翻訳」です。</p>
 <h2 id="共通の制約" class="tsd-anchor-link">共通の制約<a href="#共通の制約" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>各 Prompt は次を手順本文に含みます。</p>
 <ul>
@@ -46,7 +47,7 @@
 <li>ガイドライン本文は Resource を読む（Prompt には複製しない）</li>
 </ul>
 <h2 id="_" class="tsd-anchor-link"><code>mdn_translate</code><a href="#_" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。詳細は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
+<p>新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。呼び出し手順と入出力例は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
 <h2 id="_-1" class="tsd-anchor-link"><code>mdn_sync</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>既存の日本語訳に、content の最新コミットを <code>l10n.sourceCommit</code> へ反映します。ユーザーが依頼しない限り本文の再翻訳はしません。</p>
 <h2 id="_-2" class="tsd-anchor-link"><code>mdn_review</code><a href="#_-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>

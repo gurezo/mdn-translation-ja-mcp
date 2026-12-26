@@ -72,10 +72,10 @@ URL 側の `/docs/` はファイルパスに現れない。解決は [src/shared
 | --- | --- |
 | 実装 | [src/tools/replace-glossary.ts](../src/tools/replace-glossary.ts) `mdnTransReplaceGlossary` |
 | 引数 | `jaFile`（必須。translated-content 内の絶対パス、`files/ja/` からの相対、または `https://developer.mozilla.org/en-US/docs/...` 形式の URL） |
-| 副作用 | 1 引数 `{{glossary("id")}}` を用語 JSON に基づき第 2 引数付きへ置換して保存。置換が 0 件なら書き込まない。用語未定義の id は skipped |
+| 副作用 | 1 引数 `{{glossary("id")}}` / `{{Glossary("id")}}` を用語 JSON に基づき第 2 引数付きへ置換して保存。用語 ID は大文字小文字を無視して照合する。置換が 0 件なら書き込まない。用語未定義の id は skipped |
 | 読み取り | 対象 `index.md` と `glossary-terms.json`（Resource `mdn://data/glossary-terms` と同一ファイル） |
 | やらないこと | 訳語の新規決定、ガイドライン本文の解釈、レビュー、LLM 実行。translated-content 外へのパスは拒否 |
-| 典型的な次の一手 | `mdn_trans_review`（Prompt `mdn_translate`） |
+| 典型的な次の一手 | 未定義語があるときは Resource `mdn://glossary` で訳語を確認し、第 2 引数を人手で入れる。その後 `mdn_trans_review`（Prompt `mdn_translate`） |
 
 MCP はエディタの開いているファイルを知らない。`jaFile` は呼び出し側が明示する。URL を渡した場合は `files/ja/.../index.md` へ解決する。戻り値の `jaFile` は解決後の絶対パス。
 

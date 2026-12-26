@@ -101,7 +101,7 @@ export function createMcpServer(): McpServer {
       const r = mdnTransReplaceGlossary(roots, { jaFile });
       const skipped =
         r.skipped.length > 0
-          ? `\n未置換（用語未定義）: ${r.skipped.join(", ")}`
+          ? `\n未置換（用語未定義）: ${r.skipped.join(", ")}\n未定義の用語は Resource mdn://glossary を読んで訳語を確認してください。確認後、{{glossary("id", "表示")}} の第 2 引数を人手で入れてください。このツールは訳語を新規決定しません。`
           : "";
       return toolText(`${r.message}${skipped}`, {
         tool: "mdn_trans_replace_glossary",

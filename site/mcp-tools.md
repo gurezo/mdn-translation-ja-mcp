@@ -29,7 +29,7 @@ content の git 履歴から対象原文の最新コミットを取得し、翻�
 
 ## `mdn_trans_replace_glossary`
 
-1 引数 `{{glossary("id")}}` を用語 JSON（Resource `mdn://data/glossary-terms` と同一ファイル）に基づき第 2 引数付きへ置換して保存します。置換 0 件なら書き込みません。用語未定義の id は skipped です。訳語の新規決定はしません。
+1 引数 `{{glossary("id")}}` / `{{Glossary("id")}}` を用語 JSON（Resource `mdn://data/glossary-terms` と同一ファイル）に基づき第 2 引数付きへ置換して保存します。用語 ID は大文字小文字を無視して照合します。置換 0 件なら書き込みません。用語未定義の id は skipped です。未定義語があるときは Resource `mdn://glossary` を読んで訳語を確認し、`{{glossary("id", "表示")}}` の第 2 引数を人手で入れてください。訳語の新規決定はしません。
 
 ## `mdn_trans_review`
 

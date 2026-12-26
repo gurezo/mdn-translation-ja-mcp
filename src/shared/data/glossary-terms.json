@@ -1,19 +1,70 @@
 {
   "terms": {
+    "accessible name": {
+      "secondArg": "アクセシブル名"
+    },
     "api": {
       "secondArg": "API"
+    },
+    "ASCII": {
+      "secondArg": "ASCII"
+    },
+    "aspect ratio": {
+      "secondArg": "アスペクト比"
+    },
+    "BCP 47 language tag": {
+      "secondArg": "BCP 47 言語タグ"
     },
     "browser": {
       "secondArg": "ブラウザー"
     },
+    "browsing context": {
+      "secondArg": "閲覧コンテキスト"
+    },
+    "camel case": {
+      "secondArg": "キャメルケース"
+    },
+    "camel_case": {
+      "secondArg": "キャメルケース"
+    },
+    "color space": {
+      "secondArg": "色空間"
+    },
     "compile": {
       "secondArg": "Compile (コンパイル)"
+    },
+    "computed value": {
+      "secondArg": "計算値"
+    },
+    "CORS": {
+      "secondArg": "CORS"
+    },
+    "CORS-safelisted request header": {
+      "secondArg": "CORS セーフリストリクエストヘッダー"
+    },
+    "CORS-safelisted response header": {
+      "secondArg": "CORS セーフリストレスポンスヘッダー"
     },
     "css": {
       "secondArg": "CSS"
     },
+    "CSS pixel": {
+      "secondArg": "CSS ピクセル"
+    },
     "dom": {
       "secondArg": "DOM"
+    },
+    "falsy": {
+      "secondArg": "偽値"
+    },
+    "Fetch directive": {
+      "secondArg": "フェッチディレクティブ"
+    },
+    "Forbidden request header": {
+      "secondArg": "禁止リクエストヘッダー"
+    },
+    "function": {
+      "secondArg": "関数"
     },
     "html": {
       "secondArg": "HTML"
@@ -24,11 +75,104 @@
     "https": {
       "secondArg": "HTTPS"
     },
+    "ICE": {
+      "secondArg": "ICE"
+    },
+    "inset properties": {
+      "secondArg": "インセットプロパティ"
+    },
+    "interpolation": {
+      "secondArg": "補間"
+    },
     "javascript": {
       "secondArg": "JavaScript"
     },
     "jit": {
       "secondArg": "JIT (実行時コンパイル)"
+    },
+    "JSON": {
+      "secondArg": "JSON"
+    },
+    "MIME type": {
+      "secondArg": "MIME タイプ"
+    },
+    "Nonce": {
+      "secondArg": "ノンス"
+    },
+    "object": {
+      "secondArg": "オブジェクト"
+    },
+    "origin": {
+      "secondArg": "オリジン"
+    },
+    "protocol": {
+      "secondArg": "プロトコル"
+    },
+    "replaced elements": {
+      "secondArg": "置換要素"
+    },
+    "Representation header": {
+      "secondArg": "表現ヘッダー"
+    },
+    "Request header": {
+      "secondArg": "リクエストヘッダー"
+    },
+    "Response header": {
+      "secondArg": "レスポンスヘッダー"
+    },
+    "RTP": {
+      "secondArg": "RTP"
+    },
+    "scroll container": {
+      "secondArg": "スクロールコンテナー"
+    },
+    "SDP": {
+      "secondArg": "SDP"
+    },
+    "STUN": {
+      "secondArg": "STUN"
+    },
+    "SVG": {
+      "secondArg": "SVG"
+    },
+    "TCP": {
+      "secondArg": "TCP"
+    },
+    "TLS": {
+      "secondArg": "TLS"
+    },
+    "truthy": {
+      "secondArg": "真値"
+    },
+    "TURN": {
+      "secondArg": "TURN"
+    },
+    "URL": {
+      "secondArg": "URL"
+    },
+    "user agent": {
+      "secondArg": "ユーザーエージェント"
+    },
+    "UTF-8": {
+      "secondArg": "UTF-8"
+    },
+    "viewport": {
+      "secondArg": "ビューポート"
+    },
+    "void element": {
+      "secondArg": "空要素"
+    },
+    "WebDAV": {
+      "secondArg": "WebDAV"
+    },
+    "WebGL": {
+      "secondArg": "WebGL"
+    },
+    "WindowProxy": {
+      "secondArg": "WindowProxy"
+    },
+    "XML": {
+      "secondArg": "XML"
     }
   }
 }

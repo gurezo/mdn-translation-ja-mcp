@@ -2,7 +2,10 @@ import fs from "node:fs";
 
 import type { WorkspaceRoots } from "../shared/workspace.js";
 import { replaceGlossarySecondArgs } from "../shared/glossary-macro.js";
-import { loadGlossaryTerms } from "../shared/load-glossary-terms.js";
+import {
+  loadGlossaryTerms,
+  resolveGlossarySecondArg,
+} from "../shared/load-glossary-terms.js";
 import { getGlossaryTermsPath } from "../shared/paths.js";
 import { resolveJaFile } from "../shared/resolve-ja-file.js";
 
@@ -22,7 +25,8 @@ export function mdnTransReplaceGlossary(
 
   const glossaryPath = getGlossaryTermsPath();
   const glossary = loadGlossaryTerms(glossaryPath);
-  const resolveSecond = (id: string) => glossary.terms[id]?.secondArg;
+  const resolveSecond = (id: string) =>
+    resolveGlossarySecondArg(glossary.terms, id);
 
   const body = fs.readFileSync(jaPath, "utf8");
   const { next, replaced, skipped } = replaceGlossarySecondArgs(

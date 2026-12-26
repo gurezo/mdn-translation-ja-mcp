@@ -83,24 +83,31 @@ npm run build
 
 ### サーバー登録
 
-どのクライアントでも次を渡します。パスは **絶対パス** に置き換えてください。
+どのクライアントでも次を渡します。パスは **絶対パス** に置き換えてください。環境変数は省略せず、絶対パスで指定することを推奨します。
 
 - `command`: `node`
 - `args`: `/absolute/path/to/mdn-translation-ja-mcp/dist/index.js`
-- `env.MDN_CONTENT_ROOT`: content のルート
-- `env.MDN_TRANSLATED_CONTENT_ROOT`: translated-content のルート
+- `env.MDN_CONTENT_ROOT`: content のルート（絶対パス）
+- `env.MDN_TRANSLATED_CONTENT_ROOT`: translated-content のルート（絶対パス）
 
 設定ファイルの例は [Examples](examples/README.md) です。
 
-- MCP 共通: [MCP 共通の接続例](examples/mcp/README.md)（Claude Code / VS Code / Inspector）
+- MCP 共通: [MCP 共通の接続例](examples/mcp/README.md)（Claude Desktop / Claude Code / VS Code / Inspector）
 - Cursor: [Cursor の接続例](examples/cursor/mcp.example.json)
 
 クライアント別の置き場は [Client Integration](https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html) を参照してください。
 
 ### `content` / `translated-content` のパス解決
 
-1. **環境変数（任意）** — `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を**両方**指定すると、その絶対パスを使います。片方だけは不可です。
-2. **兄弟ディレクトリ** — どちらも未設定のとき、プロセスのカレントディレクトリのひとつ上を親とみなし、そこにある `content` と `translated-content` を参照します。
+1. **環境変数（推奨）** — `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` を**両方**、絶対パスで指定すると、そのパスを使います。片方だけは不可です。
+2. **兄弟ディレクトリ** — どちらも未設定のとき、プロセスのカレントディレクトリ（cwd）のひとつ上を親とみなし、そこにある `content` と `translated-content` を参照します。cwd はクライアントがサーバーを起動したときの作業ディレクトリです。
+
+省略時の cwd の目安:
+
+- Cursor: 開いているワークスペース
+- Claude Code / VS Code: プロジェクトのディレクトリ
+- Claude Desktop: GUI 起動のため不定。環境変数の絶対パス指定が必要です
+- Streamable HTTP: `npm run start:http` を実行したディレクトリ。環境変数はクライアント設定ではなく、HTTP サーバーを起動する側に渡します
 
 解決した `content` 相当のルートには `files/en-us` が、`translated-content` 相当のルートには `files/ja` がディレクトリとして存在する必要があります。名前だけの空フォルダではエラーになります。
 
@@ -151,6 +158,8 @@ npm run build
 
 ## 翻訳フロー
 
+翻訳の前に、fork した `content` と `translated-content` を上流へ同期し、`translated-content` で作業ブランチを切ります。`mdn_trans_commit_get` はローカルの `content` の git 履歴を読むため、同期を忘れると古い原文や古い `sourceCommit` が入ります。手順は [Translation Workflow](https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html) です。
+
 一例として、Prompt **`mdn_translate`** は次の順で Tools / Resources を使います。
 
 1. **`mdn_trans_start`** — `ja` の `index.md` を用意する
@@ -181,7 +190,7 @@ npm run setup:translated-content-cursor
 
 ## 他 MCP クライアント
 
-Cursor 以外では [MCP 共通の接続例](examples/mcp/README.md) の JSON を使います。MCP Inspector なら `.cursor` は不要です。
+Cursor 以外では [MCP 共通の接続例](examples/mcp/README.md) の JSON を使います。Claude Desktop は [claude-desktop.mcp.json](examples/mcp/claude-desktop.mcp.json) を `claude_desktop_config.json` に置きます。通常は stdio です。HTTP でつなぐ場合は環境変数を渡して `npm run start:http` を起動し、クライアントは `http://127.0.0.1:3050/mcp` を指定します。使い分けは [Client Integration](https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html) です。MCP Inspector なら `.cursor` は不要です。
 
 ```bash
 npm run build
@@ -228,7 +237,7 @@ npm run docs:publish
 | MCP が起動しない / `Cannot find module` | `npm run build` 済みか。stdio のときは `args` のパスが **`dist/index.js` の絶対パス**か。 |
 | `dist/index.js` が無い | リポジトリルートで `npm install` と `npm run build`。 |
 | ワークスペースが解決できない | `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は **両方**セットするか、**両方**未設定にする。 |
-| `content` / `translated-content` が見つからない | 親ディレクトリに両方があるか。または上記環境変数で正しい絶対パスを指定。 |
+| `content` / `translated-content` が見つからない | 環境変数を絶対パスで指定しているか。省略している場合は、サーバープロセスの cwd の親に両方があるか。 |
 | `mdn_trans_commit_get` が git 関連で失敗する | `content` が **fork した [mdn/content](https://github.com/mdn/content) を clone** したリポジトリか、対象ファイルが追跡されているか。 |
 | Node のバージョンエラー | `package.json` の `engines` は `node >= 24`。 |
 | `mdn_trans_review` がシェルで見つからない | **MCP ツールとして呼ぶ**（`npm start` では解決しない）。クライアントにサーバーが接続済みか。フォールバック: `npm run mdn:trans:review -- --jaFile=files/ja/.../index.md` |

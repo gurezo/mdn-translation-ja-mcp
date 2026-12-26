@@ -32,7 +32,7 @@ export const TRANSLATION_PROMPTS: readonly TranslationPromptEntry[] = [
     name: "mdn_translate",
     title: "MDN 日本語翻訳（標準フロー）",
     description:
-      "対象 URL から翻訳開始、ガイドライン参照、翻訳、sourceCommit、glossary、レビューまでの標準手順。サーバー内では LLM を実行しない。",
+      "対象 URL から翻訳開始、sourceCommit、ガイドライン参照、翻訳、glossary、レビューまでの標準手順。サーバー内では LLM を実行しない。",
     args: [URL_ARG],
   },
   {

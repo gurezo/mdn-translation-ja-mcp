@@ -16,6 +16,40 @@ mdn_translate（Prompt）
   └─ mdn_trans_review
 ```
 
+## 翻訳前の上流同期とブランチ
+
+`mdn_trans_start` はローカルの `content` から原文をコピーします。`mdn_trans_commit_get` はローカルの `content` で `git log` を読み、対象原文の最新コミットを `l10n.sourceCommit` に書きます。翻訳の前に fork を上流へ合わせないと、古い原文や古い `sourceCommit` が入ります。
+
+`origin` は自分の fork、`upstream` は MDN 本体です。`upstream` が無いときは先に追加します。
+
+```bash
+# content
+cd content
+git remote add upstream https://github.com/mdn/content.git   # 未設定のときだけ
+git fetch upstream
+git checkout main
+git merge --ff-only upstream/main
+git push origin main
+
+# translated-content
+cd ../translated-content
+git remote add upstream https://github.com/mdn/translated-content.git   # 未設定のときだけ
+git fetch upstream
+git checkout main
+git merge --ff-only upstream/main
+git push origin main
+```
+
+同期した `translated-content` の `main` から作業ブランチを切り、そのブランチ上で翻訳します。
+
+```bash
+cd translated-content
+git checkout main
+git checkout -b ja/glossary-html
+```
+
+ブランチ名は対象ページが分かる名前にします。翻訳の Pull Request は、この作業ブランチから自分の fork へ出します。
+
 ## クライアントでの Prompt 呼び出し
 
 翻訳作業では `translated-content` をワークスペースとして開きます。接続例のサーバー名は `mdn-translation-ja` です。セットアップ直後の最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
@@ -33,6 +67,11 @@ url: https://developer.mozilla.org/en-US/docs/Glossary/HTML
 2. チャットで `/` を入力し、`mdn_translate` を選ぶ
 3. 引数 `url` に `https://developer.mozilla.org/en-US/docs/Glossary/HTML` を渡す
 4. `/` メニューに Prompt が出ない場合は、上のチャット入力を使う
+
+### Claude Desktop
+
+1. `claude_desktop_config.json` でサーバー `mdn-translation-ja` が接続されていることを確認する
+2. 上のチャット入力を使う
 
 ### Claude Code
 
@@ -75,20 +114,22 @@ After（日本語訳）:
 
 ## 新規翻訳（`mdn_translate`）
 
-1. 対象 URL を確認する（`https://developer.mozilla.org/en-US/docs/...`）
-2. `mdn_trans_start` で原文 `index.md` を `translated-content` へコピーする（翻訳はしない）
-3. `mdn_trans_commit_get` で `l10n.sourceCommit` を反映する
-4. Resources（`mdn://guidelines/editorial` / `l10n` / `japanese-style`、`mdn://glossary`）を読む
-5. クライアント LLM が翻訳する。です・ます調。コードブロックと識別子は翻訳しない。Markdown 構造は維持する
-6. `mdn_trans_replace_glossary` で `{{glossary}}` 第 2 引数を補完する
-7. `mdn_trans_review` で機械チェックする（読み取り専用。結果を理由に当該ファイルを編集しない）
-8. 人手確認項目を提示する
+1. `content` と `translated-content` を上流へ同期し、`translated-content` で作業ブランチを切る
+2. 対象 URL を確認する（`https://developer.mozilla.org/en-US/docs/...`）
+3. `mdn_trans_start` で原文 `index.md` を `translated-content` へコピーする（翻訳はしない）
+4. `mdn_trans_commit_get` で `l10n.sourceCommit` を反映する
+5. Resources（`mdn://guidelines/editorial` / `l10n` / `japanese-style`、`mdn://glossary`）を読む
+6. クライアント LLM が翻訳する。です・ます調。コードブロックと識別子は翻訳しない。Markdown 構造は維持する
+7. `mdn_trans_replace_glossary` で `{{glossary}}` 第 2 引数を補完する
+8. `mdn_trans_review` で機械チェックする（読み取り専用。結果を理由に当該ファイルを編集しない）
+9. 人手確認項目を提示する
 
 ## 既存訳の同期（`mdn_sync`）
 
-1. 対象 URL と対応する `files/ja/.../index.md` があることを確認する
-2. `mdn_trans_commit_get` で `l10n.sourceCommit` を更新する
-3. ユーザーがレビューも依頼した場合のみ `mdn_review` または `mdn_trans_review` を使う
+1. `content` と `translated-content` を上流へ同期し、`translated-content` で作業ブランチを切る
+2. 対象 URL と対応する `files/ja/.../index.md` があることを確認する
+3. `mdn_trans_commit_get` で `l10n.sourceCommit` を更新する
+4. ユーザーがレビューも依頼した場合のみ `mdn_review` または `mdn_trans_review` を使う
 
 ## レビューのみ（`mdn_review`）
 

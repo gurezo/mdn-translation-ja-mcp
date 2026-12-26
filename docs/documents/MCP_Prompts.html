@@ -23,7 +23,7 @@
 <tr>
 <td><code>mdn_translate</code></td>
 <td><code>url</code>（必須）</td>
-<td>翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー</td>
+<td>翻訳開始 → sourceCommit → ガイドライン参照 → 翻訳 → glossary → レビュー</td>
 </tr>
 <tr>
 <td><code>mdn_sync</code></td>
@@ -47,9 +47,9 @@
 <li>ガイドライン本文は Resource を読む（Prompt には複製しない）</li>
 </ul>
 <h2 id="_" class="tsd-anchor-link"><code>mdn_translate</code><a href="#_" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。呼び出し手順と入出力例は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
+<p>新規翻訳の標準フローです。先に <code>content</code> / <code>translated-content</code> を上流へ同期し、作業ブランチを切ります。そのあとコピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。呼び出し手順と入出力例は <a href="Translation_Workflow.html">Translation Workflow</a> です。</p>
 <h2 id="_-1" class="tsd-anchor-link"><code>mdn_sync</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>既存の日本語訳に、content の最新コミットを <code>l10n.sourceCommit</code> へ反映します。ユーザーが依頼しない限り本文の再翻訳はしません。</p>
+<p>既存の日本語訳に、content の最新コミットを <code>l10n.sourceCommit</code> へ反映します。同期の前に <code>content</code> / <code>translated-content</code> を上流へ合わせ、作業ブランチを切ります。ユーザーが依頼しない限り本文の再翻訳はしません。</p>
 <h2 id="_-2" class="tsd-anchor-link"><code>mdn_review</code><a href="#_-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><code>mdn_trans_review</code> を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）も提示します。対象ファイルは変更しません。</p>
 </div></div>

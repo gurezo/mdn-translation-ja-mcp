@@ -8,7 +8,7 @@ title: MCP Prompts
 
 | Prompt | 引数 | 担う手順 |
 | --- | --- | --- |
-| `mdn_translate` | `url`（必須） | 翻訳開始 → ガイドライン参照 → 翻訳 → sourceCommit → glossary → レビュー |
+| `mdn_translate` | `url`（必須） | 翻訳開始 → sourceCommit → ガイドライン参照 → 翻訳 → glossary → レビュー |
 | `mdn_sync` | `url`（必須） | 既存訳の `l10n.sourceCommit` 同期 |
 | `mdn_review` | `jaFile`（必須） | 機械レビュー呼び出しと人手確認項目 |
 
@@ -26,11 +26,11 @@ title: MCP Prompts
 
 ## `mdn_translate`
 
-新規翻訳の標準フローです。コピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。呼び出し手順と入出力例は [Translation Workflow](./translation-workflow.md) です。
+新規翻訳の標準フローです。先に `content` / `translated-content` を上流へ同期し、作業ブランチを切ります。そのあとコピー → sourceCommit → Resources 参照 → クライアント LLM が翻訳 → glossary 置換 → 機械レビュー、の順です。呼び出し手順と入出力例は [Translation Workflow](./translation-workflow.md) です。
 
 ## `mdn_sync`
 
-既存の日本語訳に、content の最新コミットを `l10n.sourceCommit` へ反映します。ユーザーが依頼しない限り本文の再翻訳はしません。
+既存の日本語訳に、content の最新コミットを `l10n.sourceCommit` へ反映します。同期の前に `content` / `translated-content` を上流へ合わせ、作業ブランチを切ります。ユーザーが依頼しない限り本文の再翻訳はしません。
 
 ## `mdn_review`
 

@@ -10,11 +10,31 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="" aria-current="page">Client Integration</a></li></ul></div>
 <div class="tsd-panel tsd-typography"><h1 id="client-integration" class="tsd-anchor-link">Client Integration<a href="#client-integration" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
-<p>サーバー側の契約はどのクライアントでも同じです（<code>node dist/index.js</code> + 環境変数）。設定ファイルの形式だけがクライアント固有です。</p>
+<p>サーバー側の契約はどのクライアントでも同じです（stdio なら <code>node dist/index.js</code> + 環境変数、HTTP なら起動済みの <code>/mcp</code>）。設定ファイルの形式だけがクライアント固有です。</p>
+<h2 id="stdio-と-streamable-http" class="tsd-anchor-link">stdio と Streamable HTTP<a href="#stdio-と-streamable-http" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>通常は <strong>stdio</strong> です。クライアントが <code>dist/index.js</code> を起動し、環境変数はクライアント設定の <code>env</code> に書きます。チャットのために <code>npm start</code> を手動で走らせる必要はありません。</p>
+<p><strong>Streamable HTTP</strong> は、クライアントがプロセスを起動できないときや、同じサーバーへ URL でつなぎたいときに使います。先にサーバーを起動し、クライアントは URL だけを渡します。既定はポート <code>3050</code>、パス <code>/mcp</code> です。環境変数はクライアント設定ではなく、HTTP サーバーを起動する側に渡します。</p>
+<pre><code class="bash"><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-3">mdn-translation-ja-mcp</span><br/><span class="hl-2">export</span><span class="hl-1"> </span><span class="hl-5">MDN_CONTENT_ROOT</span><span class="hl-1">=/</span><span class="hl-5">absolute</span><span class="hl-1">/</span><span class="hl-5">path</span><span class="hl-1">/</span><span class="hl-5">to</span><span class="hl-1">/</span><span class="hl-5">content</span><br/><span class="hl-2">export</span><span class="hl-1"> </span><span class="hl-5">MDN_TRANSLATED_CONTENT_ROOT</span><span class="hl-1">=/</span><span class="hl-5">absolute</span><span class="hl-1">/</span><span class="hl-5">path</span><span class="hl-1">/</span><span class="hl-5">to</span><span class="hl-1">/</span><span class="hl-5">translated-content</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">start:http</span>
+</code><button type="button">Copy</button></pre>
+
+<p>HTTP のクライアント設定例:</p>
+<ul>
+<li>Cursor: <a href="../media/mcp.http.example.json">examples/cursor/mcp.http.example.json</a></li>
+<li>Claude Code: <a href="../media/claude-code.http.mcp.json">examples/mcp/claude-code.http.mcp.json</a></li>
+<li>VS Code: <a href="../media/vscode.http.mcp.json">examples/mcp/vscode.http.mcp.json</a></li>
+</ul>
+<p>Claude Desktop の custom connector は Anthropic 側から公開 HTTPS へつなぐため、手元の <code>http://127.0.0.1:3050/mcp</code> には使えません。Desktop では stdio を使います。</p>
 <p>接続例の一覧は <a href="../media/README.md">examples/README.md</a> です。</p>
 <h2 id="最小（必須）" class="tsd-anchor-link">最小（必須）<a href="#最小（必須）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>MCP サーバーを登録するだけです。<code>.cursor/rules</code> や <code>.cursor/skills</code> は不要です。</p>
-<p>環境変数 <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> は両方指定するか、両方未設定（兄弟ディレクトリ）にしてください。</p>
+<p>環境変数 <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> は、絶対パスで両方指定することを推奨します。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存します。片方だけは不可です。</p>
+<p>省略時の cwd の目安は次のとおりです。</p>
+<ul>
+<li>Cursor: 開いているワークスペース</li>
+<li>Claude Code / VS Code: プロジェクトのディレクトリ</li>
+<li>Claude Desktop: GUI 起動のため不定</li>
+<li>Streamable HTTP: <code>npm run start:http</code> を実行したディレクトリ。環境変数は HTTP サーバーを起動する側に渡す</li>
+</ul>
 <p>登録後の最初の翻訳は、Prompt <code>mdn_translate</code> に対象の MDN URL を渡します。クライアント別の呼び出し方とチャット入力例は <a href="Translation_Workflow.html">Translation Workflow</a> です。最短手順は <a href="Getting_Started.html">Getting Started</a> の「最初の翻訳」です。</p>
 <h2 id="cursor（optional）" class="tsd-anchor-link">Cursor（optional）<a href="#cursor（optional）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>Cursor で必要なのは接続設定だけです。</p>
@@ -25,10 +45,20 @@
 <p><code>translated-content/.cursor/</code> は手元のローカル設定です。翻訳 PR に含めないでください。</p>
 <p>薄い Rule や workflow Skill を足すメリットは <a href="../media/README-2.md">integrations/cursor/README.md</a> にあります。基本フローの代替ではありません。</p>
 <p>レビュー指摘をガイドラインへ取り込むときは <a href="Agent_Skills.html">Agent Skills</a> の <code>harvest-review-findings</code> を使います。</p>
+<p>HTTP でつなぐ場合は、先に <code>npm run start:http</code> を起動し、<a href="../media/mcp.http.example.json">examples/cursor/mcp.http.example.json</a> を使います。</p>
+<h2 id="claude-desktop" class="tsd-anchor-link">Claude Desktop<a href="#claude-desktop" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>stdio でつなぎます。<a href="../media/claude-desktop.mcp.json">examples/mcp/claude-desktop.mcp.json</a> を次のファイルへ書き、絶対パスを実環境に合わせます。</p>
+<ul>
+<li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+<li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+</ul>
+<p>設定後は Claude Desktop を完全に終了してから開き直します。GUI 起動のため cwd は不定なので、<code>env</code> の絶対パス指定が必要です。</p>
 <h2 id="claude-code" class="tsd-anchor-link">Claude Code<a href="#claude-code" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p><a href="../media/claude-code.mcp.json">examples/mcp/claude-code.mcp.json</a> をプロジェクトの <code>.mcp.json</code> として使います。</p>
+<p>stdio: <a href="../media/claude-code.mcp.json">examples/mcp/claude-code.mcp.json</a> をプロジェクトの <code>.mcp.json</code> として使います。</p>
+<p>HTTP: 先に <code>npm run start:http</code> を起動し、<a href="../media/claude-code.http.mcp.json">examples/mcp/claude-code.http.mcp.json</a> を使います。</p>
 <h2 id="vs-code" class="tsd-anchor-link">VS Code<a href="#vs-code" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p><a href="../media/vscode.mcp.json">examples/mcp/vscode.mcp.json</a> を <code>.vscode/mcp.json</code> として使います。</p>
+<p>stdio: <a href="../media/vscode.mcp.json">examples/mcp/vscode.mcp.json</a> を <code>.vscode/mcp.json</code> として使います。</p>
+<p>HTTP: 先に <code>npm run start:http</code> を起動し、<a href="../media/vscode.http.mcp.json">examples/mcp/vscode.http.mcp.json</a> を使います。</p>
 <h2 id="mcp-inspector" class="tsd-anchor-link">MCP Inspector<a href="#mcp-inspector" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><code>.cursor</code> は不要です。ビルド後に GUI で Tools / Resources / Prompts を確認できます。</p>
 <pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">inspect</span>
@@ -51,8 +81,10 @@
 <h3>On This Page</h3></summary>
 <div class="tsd-accordion-details"><a href="#client-integration"><span>Client <wbr/>Integration</span></a>
 <ul>
+<li><a href="#stdio-と-streamable-http"><span>stdio と <wbr/>Streamable <wbr/>HTTP</span></a></li>
 <li><a href="#最小（必須）"><span>最小（必須）</span></a></li>
 <li><a href="#cursor（optional）"><span>Cursor（optional）</span></a></li>
+<li><a href="#claude-desktop"><span>Claude <wbr/>Desktop</span></a></li>
 <li><a href="#claude-code"><span>Claude <wbr/>Code</span></a></li>
 <li><a href="#vs-code"><span>VS <wbr/>Code</span></a></li>
 <li><a href="#mcp-inspector"><span>MCP <wbr/>Inspector</span></a></li></ul></div></details></div>

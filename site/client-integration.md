@@ -4,7 +4,29 @@ title: Client Integration
 
 # Client Integration
 
-サーバー側の契約はどのクライアントでも同じです（`node dist/index.js` + 環境変数）。設定ファイルの形式だけがクライアント固有です。
+サーバー側の契約はどのクライアントでも同じです（stdio なら `node dist/index.js` + 環境変数、HTTP なら起動済みの `/mcp`）。設定ファイルの形式だけがクライアント固有です。
+
+## stdio と Streamable HTTP
+
+通常は **stdio** です。クライアントが `dist/index.js` を起動し、環境変数はクライアント設定の `env` に書きます。チャットのために `npm start` を手動で走らせる必要はありません。
+
+**Streamable HTTP** は、クライアントがプロセスを起動できないときや、同じサーバーへ URL でつなぎたいときに使います。先にサーバーを起動し、クライアントは URL だけを渡します。既定はポート `3050`、パス `/mcp` です。環境変数はクライアント設定ではなく、HTTP サーバーを起動する側に渡します。
+
+```bash
+cd mdn-translation-ja-mcp
+export MDN_CONTENT_ROOT=/absolute/path/to/content
+export MDN_TRANSLATED_CONTENT_ROOT=/absolute/path/to/translated-content
+npm run build
+npm run start:http
+```
+
+HTTP のクライアント設定例:
+
+- Cursor: [examples/cursor/mcp.http.example.json](../examples/cursor/mcp.http.example.json)
+- Claude Code: [examples/mcp/claude-code.http.mcp.json](../examples/mcp/claude-code.http.mcp.json)
+- VS Code: [examples/mcp/vscode.http.mcp.json](../examples/mcp/vscode.http.mcp.json)
+
+Claude Desktop の custom connector は Anthropic 側から公開 HTTPS へつなぐため、手元の `http://127.0.0.1:3050/mcp` には使えません。Desktop では stdio を使います。
 
 接続例の一覧は [examples/README.md](../examples/README.md) です。
 
@@ -12,7 +34,14 @@ title: Client Integration
 
 MCP サーバーを登録するだけです。`.cursor/rules` や `.cursor/skills` は不要です。
 
-環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は両方指定するか、両方未設定（兄弟ディレクトリ）にしてください。
+環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は、絶対パスで両方指定することを推奨します。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存します。片方だけは不可です。
+
+省略時の cwd の目安は次のとおりです。
+
+- Cursor: 開いているワークスペース
+- Claude Code / VS Code: プロジェクトのディレクトリ
+- Claude Desktop: GUI 起動のため不定
+- Streamable HTTP: `npm run start:http` を実行したディレクトリ。環境変数は HTTP サーバーを起動する側に渡す
 
 登録後の最初の翻訳は、Prompt `mdn_translate` に対象の MDN URL を渡します。クライアント別の呼び出し方とチャット入力例は [Translation Workflow](./translation-workflow.md) です。最短手順は [Getting Started](./getting-started.md) の「最初の翻訳」です。
 
@@ -29,13 +58,28 @@ Cursor で必要なのは接続設定だけです。
 
 レビュー指摘をガイドラインへ取り込むときは [Agent Skills](./agent-skills.md) の `harvest-review-findings` を使います。
 
+HTTP でつなぐ場合は、先に `npm run start:http` を起動し、[examples/cursor/mcp.http.example.json](../examples/cursor/mcp.http.example.json) を使います。
+
+## Claude Desktop
+
+stdio でつなぎます。[examples/mcp/claude-desktop.mcp.json](../examples/mcp/claude-desktop.mcp.json) を次のファイルへ書き、絶対パスを実環境に合わせます。
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+
+設定後は Claude Desktop を完全に終了してから開き直します。GUI 起動のため cwd は不定なので、`env` の絶対パス指定が必要です。
+
 ## Claude Code
 
-[examples/mcp/claude-code.mcp.json](../examples/mcp/claude-code.mcp.json) をプロジェクトの `.mcp.json` として使います。
+stdio: [examples/mcp/claude-code.mcp.json](../examples/mcp/claude-code.mcp.json) をプロジェクトの `.mcp.json` として使います。
+
+HTTP: 先に `npm run start:http` を起動し、[examples/mcp/claude-code.http.mcp.json](../examples/mcp/claude-code.http.mcp.json) を使います。
 
 ## VS Code
 
-[examples/mcp/vscode.mcp.json](../examples/mcp/vscode.mcp.json) を `.vscode/mcp.json` として使います。
+stdio: [examples/mcp/vscode.mcp.json](../examples/mcp/vscode.mcp.json) を `.vscode/mcp.json` として使います。
+
+HTTP: 先に `npm run start:http` を起動し、[examples/mcp/vscode.http.mcp.json](../examples/mcp/vscode.http.mcp.json) を使います。
 
 ## MCP Inspector
 

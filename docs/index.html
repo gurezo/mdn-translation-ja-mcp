@@ -233,6 +233,7 @@ integrations/cursor/   … optional UX
 <li><strong><code>mdn_trans_replace_glossary</code></strong> — <code>{{glossary}}</code> 第 2 引数を補完する</li>
 <li><strong><code>mdn_trans_review</code></strong> — 機械チェックする（対象ファイルは変更しない）</li>
 </ol>
+<p>レビュー結果だけを理由に対象ファイルは編集しません。ユーザーが明示的に修正を依頼した場合のみ指摘に沿って直し、同じ <code>jaFile</code> で再レビューして人手確認します。</p>
 <p>既存訳の同期は <code>mdn_sync</code>、レビューだけなら <code>mdn_review</code> です。手順の全体は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html">Translation Workflow</a> です。</p>
 <h2 id="cursor-integration（optional）" class="tsd-anchor-link">Cursor integration（optional）<a href="#cursor-integration（optional）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>Cursor で必要なのは MCP 接続設定だけです。Rules / Skills は任意です。</p>

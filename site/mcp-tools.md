@@ -33,7 +33,7 @@ content の git 履歴から対象原文の最新コミットを取得し、翻�
 
 ## `mdn_trans_review`
 
-対象 `index.md` を読むだけで書き込みません。機械ルールは `mdn://data/review-rules` および `mdn://data/prohibited-expressions` と同じ JSON です。レビュー結果を理由に当該ファイルを編集・保存してはなりません（ユーザーが明示した場合のみ可）。
+対象 `index.md` を読むだけで書き込みません。機械ルールは `mdn://data/review-rules` および `mdn://data/prohibited-expressions` と同じ JSON です。レビュー結果を理由に当該ファイルを編集・保存してはなりません（ユーザーが明示した場合のみ可）。ユーザーが明示的に修正を依頼したあとは、指摘に沿って直し、同じ `jaFile` で再レビューして人手確認します。手順は [Translation Workflow](./translation-workflow.md) の「レビューのみ」です。
 
 CLI `npm run mdn:trans:review` は MCP 未接続時のフォールバックであり、必須面ではありません。`--jaFile` にもパスまたは MDN URL を渡せます。
 

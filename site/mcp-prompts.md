@@ -22,6 +22,7 @@ title: MCP Prompts
 
 - 4 Tools は MCP ツールであり、シェルではない
 - `mdn_trans_review` は読み取り専用
+- レビュー結果だけでは対象ファイルを編集しない。ユーザーが明示的に修正を依頼した場合のみ修正し、修正後に再レビューする
 - ガイドライン本文は Resource を読む（Prompt には複製しない）
 
 ## `mdn_translate`
@@ -34,4 +35,4 @@ title: MCP Prompts
 
 ## `mdn_review`
 
-`mdn_trans_review` を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）も提示します。対象ファイルは変更しません。
+`mdn_trans_review` を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）も提示します。対象ファイルは変更しません。ユーザーが明示しない限り編集しません。ユーザーが「指摘箇所を直して」等と明示したら指摘に沿って修正し、同じ `jaFile` で `mdn_trans_review` を再実行して人手確認します。依頼のチャット例は [Translation Workflow](./translation-workflow.md) の「レビューのみ」です。

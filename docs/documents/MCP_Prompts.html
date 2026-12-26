@@ -44,6 +44,7 @@
 <ul>
 <li>4 Tools は MCP ツールであり、シェルではない</li>
 <li><code>mdn_trans_review</code> は読み取り専用</li>
+<li>レビュー結果だけでは対象ファイルを編集しない。ユーザーが明示的に修正を依頼した場合のみ修正し、修正後に再レビューする</li>
 <li>ガイドライン本文は Resource を読む（Prompt には複製しない）</li>
 </ul>
 <h2 id="_" class="tsd-anchor-link"><code>mdn_translate</code><a href="#_" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -51,7 +52,7 @@
 <h2 id="_-1" class="tsd-anchor-link"><code>mdn_sync</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>既存の日本語訳に、content の最新コミットを <code>l10n.sourceCommit</code> へ反映します。同期の前に <code>content</code> / <code>translated-content</code> を上流へ合わせ、作業ブランチを切ります。ユーザーが依頼しない限り本文の再翻訳はしません。</p>
 <h2 id="_-2" class="tsd-anchor-link"><code>mdn_review</code><a href="#_-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p><code>mdn_trans_review</code> を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）も提示します。対象ファイルは変更しません。</p>
+<p><code>mdn_trans_review</code> を呼び、結果を報告します。機械では検出しない人手確認項目（意訳の自然さ、識別子の非翻訳、カタカナと glossary の揃い、箇条書きの文体混在）も提示します。対象ファイルは変更しません。ユーザーが明示しない限り編集しません。ユーザーが「指摘箇所を直して」等と明示したら指摘に沿って修正し、同じ <code>jaFile</code> で <code>mdn_trans_review</code> を再実行して人手確認します。依頼のチャット例は <a href="Translation_Workflow.html">Translation Workflow</a> の「レビューのみ」です。</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">

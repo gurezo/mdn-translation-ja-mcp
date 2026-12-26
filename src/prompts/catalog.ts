@@ -46,7 +46,7 @@ export const TRANSLATION_PROMPTS: readonly TranslationPromptEntry[] = [
     name: "mdn_review",
     title: "翻訳の機械レビューと人手確認",
     description:
-      "mdn_trans_review の呼び出し方と、機械では検出しない人手確認項目。対象ファイルは変更しない。",
+      "mdn_trans_review の呼び出し方と、機械では検出しない人手確認項目。対象ファイルは変更しない。ユーザーが明示的に修正を依頼した場合のみ、修正後に再レビューする。",
     args: [JA_FILE_ARG],
   },
 ];

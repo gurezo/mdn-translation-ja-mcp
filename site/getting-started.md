@@ -59,6 +59,8 @@ npm run build
 
 登録後、Prompt **`mdn_translate`** に対象の MDN URL を渡すのが標準手順です。個別に Tool を呼んでも同じです。詳細は [Translation Workflow](./translation-workflow.md) です。
 
+翻訳の前に、fork した `content` と `translated-content` を上流へ同期し、`translated-content` で作業ブランチを切ります。手順は [Translation Workflow](./translation-workflow.md) の「翻訳前の上流同期とブランチ」です。同期を忘れると、古い原文や古い `sourceCommit` が入ります。
+
 翻訳作業では **`translated-content` をワークスペースとして開きます**。サーバー名は接続例どおり `mdn-translation-ja` です。
 
 対象 URL の例:

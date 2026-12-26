@@ -87,6 +87,10 @@ export function buildTranslatePrompt(url: string): GetPromptResult {
 
 ${COMMON_CONSTRAINTS}
 
+## 事前準備
+
+翻訳を始める前に、fork した \`content\` と \`translated-content\` を上流（\`mdn/content\` / \`mdn/translated-content\`）へ合わせる。\`mdn_trans_commit_get\` はローカルの \`content\` の git 履歴を読むため、同期を忘れると古い原文や古い \`sourceCommit\` が入る。\`translated-content\` では作業用ブランチを切ってから翻訳する。
+
 ## 手順
 
 1. 対象 URL を確認する: \`${url}\`
@@ -112,6 +116,10 @@ export function buildSyncPrompt(url: string): GetPromptResult {
 既存の日本語訳ファイルの \`l10n.sourceCommit\` を、content リポジトリの最新コミットに合わせます。ユーザーが依頼しない限り、本文の再翻訳はしません。
 
 ${COMMON_CONSTRAINTS}
+
+## 事前準備
+
+同期の前に、fork した \`content\` と \`translated-content\` を上流（\`mdn/content\` / \`mdn/translated-content\`）へ合わせる。\`mdn_trans_commit_get\` はローカルの \`content\` の git 履歴を読むため、同期を忘れると古い \`sourceCommit\` が入る。\`translated-content\` では作業用ブランチを切ってから更新する。
 
 ## 手順
 

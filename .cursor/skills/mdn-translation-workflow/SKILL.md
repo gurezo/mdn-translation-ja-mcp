@@ -12,6 +12,7 @@ description: Runs the MDN Japanese translation MCP workflow via Cursor MCP (serv
 - `content` / `translated-content` / `mdn-translation-ja-mcp` が同じ親ディレクトリに並んでいる
 - MCP サーバー `mdn-translation-ja` が設定済み（Cursor では `translated-content/.cursor/mcp.json`）
 - 翻訳作業は `translated-content` をワークスペースとして開く
+- 翻訳前に fork した `content` / `translated-content` を上流へ同期し、`translated-content` で作業ブランチを切る。`mdn_trans_commit_get` はローカルの `content` の git 履歴を読む
 
 薄い Rule（`integrations/cursor/rules/01-mdn-mcp-tools.mdc`）は、エージェントがツール名をシェルと誤認する場合だけ任意で入れる。
 
@@ -33,6 +34,8 @@ description: Runs the MDN Japanese translation MCP workflow via Cursor MCP (serv
 ## Workflow
 
 正本の順番は Prompt `mdn_translate` 本文と同じです。翻訳開始 → sourceCommit → ガイドライン参照 → 翻訳 → glossary → レビュー。
+
+翻訳の前に、`content` と `translated-content` を上流（`mdn/content` / `mdn/translated-content`）へ合わせ、`translated-content` で作業ブランチを切る。同期を忘れると古い原文や古い `sourceCommit` が入る。
 
 ### 1. 翻訳開始
 

@@ -151,6 +151,8 @@ npm run build
 
 ## 翻訳フロー
 
+翻訳の前に、fork した `content` と `translated-content` を上流へ同期し、`translated-content` で作業ブランチを切ります。`mdn_trans_commit_get` はローカルの `content` の git 履歴を読むため、同期を忘れると古い原文や古い `sourceCommit` が入ります。手順は [Translation Workflow](https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html) です。
+
 一例として、Prompt **`mdn_translate`** は次の順で Tools / Resources を使います。
 
 1. **`mdn_trans_start`** — `ja` の `index.md` を用意する

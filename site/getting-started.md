@@ -90,10 +90,10 @@ npm run doctor
 
 公開後の設定例:
 
-- [examples/cursor/mcp.npx.example.json](../examples/cursor/mcp.npx.example.json)
-- [examples/mcp/claude-desktop.npx.mcp.json](../examples/mcp/claude-desktop.npx.mcp.json)
-- [examples/mcp/claude-code.npx.mcp.json](../examples/mcp/claude-code.npx.mcp.json)
-- [examples/mcp/vscode.npx.mcp.json](../examples/mcp/vscode.npx.mcp.json)
+- [Cursor の npx 接続例](../examples/cursor/mcp.npx.example.json)
+- [Claude Desktop の npx 接続例](../examples/mcp/claude-desktop.npx.mcp.json)
+- [Claude Code の npx 接続例](../examples/mcp/claude-code.npx.mcp.json)
+- [VS Code の npx 接続例](../examples/mcp/vscode.npx.mcp.json)
 
 ## 最初の翻訳
 

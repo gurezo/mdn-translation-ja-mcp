@@ -34,10 +34,10 @@ Claude Desktop の custom connector は Anthropic 側から公開 HTTPS へつ�
 
 `mdn-translation-ja-mcp` は **まだ npm に公開していません**。公開日は未定です。公開されるまで、`npx` では起動できません。公開後の stdio は `command` を `npx`、`args` を `-y` と `mdn-translation-ja-mcp@1.0.0` にします。`content` と `translated-content` の fork と clone は、その場合も必要です。
 
-- Cursor: [examples/cursor/mcp.npx.example.json](../examples/cursor/mcp.npx.example.json)
-- Claude Desktop: [examples/mcp/claude-desktop.npx.mcp.json](../examples/mcp/claude-desktop.npx.mcp.json)
-- Claude Code: [examples/mcp/claude-code.npx.mcp.json](../examples/mcp/claude-code.npx.mcp.json)
-- VS Code: [examples/mcp/vscode.npx.mcp.json](../examples/mcp/vscode.npx.mcp.json)
+- Cursor: [Cursor の npx 接続例](../examples/cursor/mcp.npx.example.json)
+- Claude Desktop: [Claude Desktop の npx 接続例](../examples/mcp/claude-desktop.npx.mcp.json)
+- Claude Code: [Claude Code の npx 接続例](../examples/mcp/claude-code.npx.mcp.json)
+- VS Code: [VS Code の npx 接続例](../examples/mcp/vscode.npx.mcp.json)
 
 HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http` で起動し、クライアントはこれまでどおり `http://127.0.0.1:3050/mcp` へつなぎます。更新するときは設定の版を上げます。
 

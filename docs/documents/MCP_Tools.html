@@ -49,7 +49,7 @@
 </tbody>
 </table>
 <p><code>url</code> は <code>https://developer.mozilla.org/en-US/docs/...</code> 形式です。URL 側の <code>/docs/</code> はファイルパスに現れません。</p>
-<p><code>jaFile</code> は translated-content 内の絶対パス、または <code>files/ja/</code> からの相対パスです。MCP はエディタの「開いているファイル」を知りません。パスは呼び出し側が明示してください。translated-content 外へのパスは拒否します。</p>
+<p><code>jaFile</code> は translated-content 内の絶対パス、<code>files/ja/</code> からの相対パス、または <code>https://developer.mozilla.org/en-US/docs/...</code> 形式の URL です。MCP はエディタの「開いているファイル」を知りません。パスまたは URL は呼び出し側が明示してください。translated-content 外へのパスは拒否します。</p>
 <h2 id="_" class="tsd-anchor-link"><code>mdn_trans_start</code><a href="#_" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><code>content</code> の <code>files/en-us/&lt;category&gt;/&lt;slug...&gt;/index.md</code> を <code>translated-content</code> の <code>files/ja/&lt;category&gt;/&lt;slug...&gt;/index.md</code> へコピーするだけです。本文の翻訳、<code>_redirects.txt</code> の変更、他ファイルの修正、<code>l10n.sourceCommit</code> の書き込みはしません。既存ファイルは <code>overwrite: true</code> のときだけ上書きします。</p>
 <h2 id="_-1" class="tsd-anchor-link"><code>mdn_trans_commit_get</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -58,7 +58,7 @@
 <p>1 引数 <code>{{glossary(&quot;id&quot;)}}</code> を用語 JSON（Resource <code>mdn://data/glossary-terms</code> と同一ファイル）に基づき第 2 引数付きへ置換して保存します。置換 0 件なら書き込みません。用語未定義の id は skipped です。訳語の新規決定はしません。</p>
 <h2 id="_-3" class="tsd-anchor-link"><code>mdn_trans_review</code><a href="#_-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>対象 <code>index.md</code> を読むだけで書き込みません。機械ルールは <code>mdn://data/review-rules</code> および <code>mdn://data/prohibited-expressions</code> と同じ JSON です。レビュー結果を理由に当該ファイルを編集・保存してはなりません（ユーザーが明示した場合のみ可）。</p>
-<p>CLI <code>npm run mdn:trans:review</code> は MCP 未接続時のフォールバックであり、必須面ではありません。</p>
+<p>CLI <code>npm run mdn:trans:review</code> は MCP 未接続時のフォールバックであり、必須面ではありません。<code>--jaFile</code> にもパスまたは MDN URL を渡せます。</p>
 <p>契約の詳細は <a href="Tools_Contract.html">architecture/tools.md</a> を参照してください。</p>
 </div></div>
 <div class="col-sidebar">

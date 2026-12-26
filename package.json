@@ -2,10 +2,33 @@
   "name": "mdn-translation-ja-mcp",
   "version": "1.0.0",
   "description": "MDN Web Docs Japanese Translation MCP Server",
+  "license": "MIT",
+  "homepage": "https://gurezo.net/mdn-translation-ja-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gurezo/mdn-translation-ja-mcp.git"
+  },
   "type": "module",
   "main": "dist/index.js",
+  "bin": {
+    "mdn-translation-ja-mcp": "./dist/index.js",
+    "mdn-translation-ja-mcp-http": "./dist/http.js",
+    "mdn-translation-ja-mcp-doctor": "./scripts/doctor.mjs"
+  },
+  "files": [
+    "dist",
+    ".agents/skills",
+    "scripts/doctor.mjs",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-shared-data.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-shared-data.mjs && node scripts/prepare-package-bins.mjs",
+    "prepack": "npm run build",
     "start": "node dist/index.js",
     "start:http": "node dist/http.js",
     "inspect": "npx --yes @modelcontextprotocol/inspector node dist/index.js",

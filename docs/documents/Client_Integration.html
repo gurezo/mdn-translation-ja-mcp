@@ -10,11 +10,11 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="" aria-current="page">Client Integration</a></li></ul></div>
 <div class="tsd-panel tsd-typography"><h1 id="client-integration" class="tsd-anchor-link">Client Integration<a href="#client-integration" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
-<p>サーバー側の契約はどのクライアントでも同じです（stdio なら <code>node dist/index.js</code> + 環境変数、HTTP なら起動済みの <code>/mcp</code>）。設定ファイルの形式だけがクライアント固有です。</p>
+<p>サーバー側の契約はどのクライアントでも同じです（stdio なら <code>node dist/index.js</code> + 環境変数、HTTP なら起動済みの <code>/mcp</code>）。設定ファイルの形式だけがクライアント固有です。現行の導入は clone した <code>dist/index.js</code> です。</p>
 <h2 id="stdio-と-streamable-http" class="tsd-anchor-link">stdio と Streamable HTTP<a href="#stdio-と-streamable-http" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>通常は <strong>stdio</strong> です。クライアントが <code>dist/index.js</code> を起動し、環境変数はクライアント設定の <code>env</code> に書きます。チャットのために <code>npm start</code> を手動で走らせる必要はありません。</p>
 <p><strong>Streamable HTTP</strong> は、クライアントがプロセスを起動できないときや、同じサーバーへ URL でつなぎたいときに使います。先にサーバーを起動し、クライアントは URL だけを渡します。既定はポート <code>3050</code>、パス <code>/mcp</code> です。環境変数はクライアント設定ではなく、HTTP サーバーを起動する側に渡します。</p>
-<pre><code class="bash"><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-3">mdn-translation-ja-mcp</span><br/><span class="hl-2">export</span><span class="hl-1"> </span><span class="hl-5">MDN_CONTENT_ROOT</span><span class="hl-1">=/</span><span class="hl-5">absolute</span><span class="hl-1">/</span><span class="hl-5">path</span><span class="hl-1">/</span><span class="hl-5">to</span><span class="hl-1">/</span><span class="hl-5">content</span><br/><span class="hl-2">export</span><span class="hl-1"> </span><span class="hl-5">MDN_TRANSLATED_CONTENT_ROOT</span><span class="hl-1">=/</span><span class="hl-5">absolute</span><span class="hl-1">/</span><span class="hl-5">path</span><span class="hl-1">/</span><span class="hl-5">to</span><span class="hl-1">/</span><span class="hl-5">translated-content</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">start:http</span>
+<pre><code class="bash"><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-3">mdn-translation-ja-mcp</span><br/><span class="hl-2">export</span><span class="hl-1"> </span><span class="hl-6">MDN_CONTENT_ROOT</span><span class="hl-1">=/</span><span class="hl-6">absolute</span><span class="hl-1">/</span><span class="hl-6">path</span><span class="hl-1">/</span><span class="hl-6">to</span><span class="hl-1">/</span><span class="hl-6">content</span><br/><span class="hl-2">export</span><span class="hl-1"> </span><span class="hl-6">MDN_TRANSLATED_CONTENT_ROOT</span><span class="hl-1">=/</span><span class="hl-6">absolute</span><span class="hl-1">/</span><span class="hl-6">path</span><span class="hl-1">/</span><span class="hl-6">to</span><span class="hl-1">/</span><span class="hl-6">translated-content</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">build</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-3">run</span><span class="hl-1"> </span><span class="hl-3">start:http</span>
 </code><button type="button">Copy</button></pre>
 
 <p>HTTP のクライアント設定例:</p>
@@ -25,6 +25,15 @@
 </ul>
 <p>Claude Desktop の custom connector は Anthropic 側から公開 HTTPS へつなぐため、手元の <code>http://127.0.0.1:3050/mcp</code> には使えません。Desktop では stdio を使います。</p>
 <p>接続例の一覧は <a href="../media/README.md">examples/README.md</a> です。</p>
+<h2 id="npm-公開後の-npx-起動" class="tsd-anchor-link">npm 公開後の npx 起動<a href="#npm-公開後の-npx-起動" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>mdn-translation-ja-mcp</code> は <strong>まだ npm に公開していません</strong>。公開日は未定です。公開されるまで、<code>npx</code> では起動できません。公開後の stdio は <code>command</code> を <code>npx</code>、<code>args</code> を <code>-y</code> と <code>mdn-translation-ja-mcp@1.0.0</code> にします。<code>content</code> と <code>translated-content</code> の fork と clone は、その場合も必要です。</p>
+<ul>
+<li>Cursor: <a href="../media/mcp.npx.example.json">Cursor の npx 接続例</a></li>
+<li>Claude Desktop: <a href="../media/claude-desktop.npx.mcp.json">Claude Desktop の npx 接続例</a></li>
+<li>Claude Code: <a href="../media/claude-code.npx.mcp.json">Claude Code の npx 接続例</a></li>
+<li>VS Code: <a href="../media/vscode.npx.mcp.json">VS Code の npx 接続例</a></li>
+</ul>
+<p>HTTP は公開後、環境変数を渡して <code>npx -y -p mdn-translation-ja-mcp@1.0.0 mdn-translation-ja-mcp-http</code> で起動し、クライアントはこれまでどおり <code>http://127.0.0.1:3050/mcp</code> へつなぎます。更新するときは設定の版を上げます。</p>
 <h2 id="最小（必須）" class="tsd-anchor-link">最小（必須）<a href="#最小（必須）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>MCP サーバーを登録するだけです。<code>.cursor/rules</code> や <code>.cursor/skills</code> は不要です。</p>
 <p>環境変数 <code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> は、絶対パスで両方指定することを推奨します。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存します。片方だけは不可です。解決した <code>content</code> には <code>files/en-us</code>、<code>translated-content</code> には <code>files/ja</code> がディレクトリとして必要です。名前だけの空フォルダではエラーになります。</p>
@@ -82,6 +91,7 @@
 <div class="tsd-accordion-details"><a href="#client-integration"><span>Client <wbr/>Integration</span></a>
 <ul>
 <li><a href="#stdio-と-streamable-http"><span>stdio と <wbr/>Streamable <wbr/>HTTP</span></a></li>
+<li><a href="#npm-公開後の-npx-起動"><span>npm 公開後の npx 起動</span></a></li>
 <li><a href="#最小（必須）"><span>最小（必須）</span></a></li>
 <li><a href="#cursor（optional）"><span>Cursor（optional）</span></a></li>
 <li><a href="#claude-desktop"><span>Claude <wbr/>Desktop</span></a></li>

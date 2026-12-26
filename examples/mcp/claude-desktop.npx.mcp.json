@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mdn-translation-ja": {
+      "command": "npx",
+      "args": ["-y", "mdn-translation-ja-mcp@1.0.0"],
+      "env": {
+        "MDN_CONTENT_ROOT": "/absolute/path/to/content",
+        "MDN_TRANSLATED_CONTENT_ROOT": "/absolute/path/to/translated-content"
+      }
+    }
+  }
+}

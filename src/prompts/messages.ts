@@ -55,6 +55,15 @@ const HUMAN_REVIEW_ITEMS = `## 人手確認項目
 - \`STYLE_LIST_AND_PROCEDURE_VOICE\` — 箇条書き・手順で体言止めとです・ます調が混在していないか
 - 機械レビューの findings（報告のみ。自動では修正しない）`;
 
+const POST_REVIEW_FIX_FLOW = `## レビュー指摘後の修正依頼
+
+レビュー結果を報告したあと:
+
+- ユーザーが明示しない限り対象ファイルは編集しない。
+- ユーザーが「指摘箇所を直して」等と明示したら、指摘に沿って修正する。
+- 修正後、同じ \`jaFile\` で \`mdn_trans_review\` を再実行して結果を報告する。
+- 人手確認項目を提示する。`;
+
 function promptResult(description: string, text: string): GetPromptResult {
   return {
     description,
@@ -102,8 +111,11 @@ ${COMMON_CONSTRAINTS}
 7. MCP ツール \`mdn_trans_replace_glossary\` を、翻訳ファイルの \`jaFile\`（対象 URL \`${url}\`、絶対パス、または \`files/ja/...\`）で呼び出す。
 8. MCP ツール \`mdn_trans_review\` を同じ \`jaFile\` で呼び出す。読み取り専用。レビュー結果を理由に当該ファイルを編集・保存してはならない（ユーザーが明示的に修正を依頼した場合のみ可）。
 9. 次の人手確認項目を提示する。
+10. ユーザーが明示的に修正を依頼した場合のみ、次の「レビュー指摘後の修正依頼」に従う。
 
-${HUMAN_REVIEW_ITEMS}`;
+${HUMAN_REVIEW_ITEMS}
+
+${POST_REVIEW_FIX_FLOW}`;
 
   return promptResult(requirePromptDescription("mdn_translate"), text);
 }
@@ -146,8 +158,11 @@ ${COMMON_CONSTRAINTS}
 3. レビュー結果を理由に当該ファイルを編集・保存してはならない。ユーザーが「修正して」等と明示した場合のみ編集してよい。
 4. ガイドラインの詳細は Resources（\`mdn://guidelines/editorial\` / \`mdn://guidelines/l10n\` / \`mdn://guidelines/japanese-style\` / \`mdn://glossary\`）を読む。
 5. 次の人手確認項目を提示する。シェルで同名コマンドを探したり、手動スキャンに置き換えたりしない。
+6. ユーザーが明示的に修正を依頼した場合のみ、次の「レビュー指摘後の修正依頼」に従う。
 
-${HUMAN_REVIEW_ITEMS}`;
+${HUMAN_REVIEW_ITEMS}
+
+${POST_REVIEW_FIX_FLOW}`;
 
   return promptResult(requirePromptDescription("mdn_review"), text);
 }

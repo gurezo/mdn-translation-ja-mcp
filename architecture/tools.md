@@ -1,5 +1,6 @@
 ---
 title: Tools Contract
+category: 設計文書
 ---
 
 # MCP Tools の責務と翻訳ワークフロー API

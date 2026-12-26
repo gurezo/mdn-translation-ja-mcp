@@ -24,6 +24,7 @@ MCP クライアント（Cursor / Claude / VS Code など）からサーバー�
 <li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html">Translation Workflow</a></li>
 <li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Client_Integration.html">Client Integration</a></li>
 <li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Agent_Skills.html">Agent Skills</a></li>
+<li><a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Troubleshooting.html">Troubleshooting</a></li>
 </ul>
 <p>公開先はこの URL だけです。移行前の <a href="https://gurezo.github.io/mdn-translation-ja-mcp/">https://gurezo.github.io/mdn-translation-ja-mcp/</a> は非公開です。リダイレクトは無く、再公開しません。</p>
 <h2 id="目的" class="tsd-anchor-link">目的<a href="#目的" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -264,56 +265,7 @@ integrations/cursor/   … optional UX
 <p>本番で問題が起きたときの戻しは、Firebase コンソールの Hosting でサイト <code>gurezo-portal</code> を開き、Release history から以前のリリースへ戻します。<code>hosting:clone</code> は、プレビューチャネルの現行リリースを live へコピーする用途です。過去リリースの選択には使いません。戻しは Angular サイトと、取り込んでいる静的ドキュメント一式を含むサイト全体の差し替えです。</p>
 <p>検証結果と、旧 GitHub Pages を再公開しない方針は <a href="media/docs-migration-validation.md">移行検証</a> です。</p>
 <h2 id="トラブルシュート" class="tsd-anchor-link">トラブルシュート<a href="#トラブルシュート" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<table>
-<thead>
-<tr>
-<th>症状</th>
-<th>確認すること</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>HTTP で MCP に接続できない</td>
-<td><strong><code>npm run start:http</code> が起動しているか</strong>。クライアントの <code>url</code>（ホスト・ポート・パス <code>/mcp</code>）が一致しているか。</td>
-</tr>
-<tr>
-<td>MCP が起動しない / <code>Cannot find module</code></td>
-<td><code>npm run build</code> 済みか。stdio のときは <code>args</code> のパスが <strong><code>dist/index.js</code> の絶対パス</strong>か。</td>
-</tr>
-<tr>
-<td><code>npx mdn-translation-ja-mcp</code> が失敗する</td>
-<td>パッケージはまだ npm に公開していない。公開までは clone してビルドした <code>dist/index.js</code> を使う。</td>
-</tr>
-<tr>
-<td><code>dist/index.js</code> が無い</td>
-<td>リポジトリルートで <code>npm install</code> と <code>npm run build</code>。</td>
-</tr>
-<tr>
-<td>ワークスペースが解決できない</td>
-<td><code>MDN_CONTENT_ROOT</code> と <code>MDN_TRANSLATED_CONTENT_ROOT</code> は <strong>両方</strong>セットするか、<strong>両方</strong>未設定にする。</td>
-</tr>
-<tr>
-<td><code>content</code> / <code>translated-content</code> が見つからない</td>
-<td>環境変数を絶対パスで指定しているか。省略している場合は、サーバープロセスの cwd の親に両方があるか。<code>files/en-us</code> / <code>files/ja</code> があるかも見る。<code>npm run doctor</code> で一括確認できる。</td>
-</tr>
-<tr>
-<td>名前だけの空フォルダでエラーになる</td>
-<td><code>content</code> には <code>files/en-us</code>、<code>translated-content</code> には <code>files/ja</code> がディレクトリとして必要。fork したリポジトリを clone し直す。</td>
-</tr>
-<tr>
-<td><code>mdn_trans_commit_get</code> が git 関連で失敗する</td>
-<td><code>content</code> が <strong>fork した <a href="https://github.com/mdn/content">mdn/content</a> を clone</strong> したリポジトリか、対象ファイルが追跡されているか。</td>
-</tr>
-<tr>
-<td>Node のバージョンエラー</td>
-<td><code>package.json</code> の <code>engines</code> は <code>node &gt;= 24</code>。<code>npm run doctor</code> でも確認できる。</td>
-</tr>
-<tr>
-<td><code>mdn_trans_review</code> がシェルで見つからない</td>
-<td><strong>MCP ツールとして呼ぶ</strong>（<code>npm start</code> では解決しない）。クライアントにサーバーが接続済みか。フォールバック: <code>npm run mdn:trans:review -- --jaFile=files/ja/.../index.md</code></td>
-</tr>
-</tbody>
-</table>
+<p>導入や接続で止まったときは、公開ドキュメントの <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Troubleshooting.html">Troubleshooting</a> を見てください。症状ごとの確認先と、<code>npm run doctor</code> での一括確認をまとめています。</p>
 <h2 id="ライセンスと第三者表記" class="tsd-anchor-link">ライセンスと第三者表記<a href="#ライセンスと第三者表記" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
 <li>本リポジトリのソースコード: <a href="media/LICENSE">MIT License</a>。</li>

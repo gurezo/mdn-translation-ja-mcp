@@ -1,5 +1,6 @@
 ---
 title: MCP Tools
+category: 利用者向け
 ---
 
 # MCP Tools

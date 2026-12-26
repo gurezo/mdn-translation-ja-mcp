@@ -1,5 +1,6 @@
 ---
 title: Client Verification
+category: 設計文書
 ---
 
 # Cursor 以外の MCP クライアント検証

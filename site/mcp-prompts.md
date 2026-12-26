@@ -1,5 +1,6 @@
 ---
 title: MCP Prompts
+category: 利用者向け
 ---
 
 # MCP Prompts

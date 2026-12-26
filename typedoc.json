@@ -9,6 +9,11 @@
   "excludeProtected": true,
   "excludeInternal": true,
   "sort": ["documents-first", "source-order"],
+  "navigation": {
+    "includeCategories": true
+  },
+  "categoryOrder": ["利用者向け", "設計文書", "API リファレンス"],
+  "defaultCategory": "API リファレンス",
   "projectDocuments": [
     "site/architecture.md",
     "site/getting-started.md",
@@ -18,6 +23,7 @@
     "site/translation-workflow.md",
     "site/client-integration.md",
     "site/agent-skills.md",
+    "site/troubleshooting.md",
     "architecture/mcp-native.md",
     "architecture/tools.md",
     "architecture/client-verification.md",

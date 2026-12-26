@@ -1,5 +1,6 @@
 ---
 title: MCP Resources
+category: 利用者向け
 ---
 
 # MCP Resources

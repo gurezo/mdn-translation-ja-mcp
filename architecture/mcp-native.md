@@ -1,5 +1,6 @@
 ---
 title: MCP-native Architecture
+category: 設計文書
 ---
 
 # MCP-native アーキテクチャと責務境界

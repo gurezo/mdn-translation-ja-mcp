@@ -1,5 +1,6 @@
 ---
 title: Client Integration
+category: 利用者向け
 ---
 
 # Client Integration

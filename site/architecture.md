@@ -1,5 +1,6 @@
 ---
 title: Architecture
+category: 利用者向け
 ---
 
 # Architecture

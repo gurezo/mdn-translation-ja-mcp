@@ -1,5 +1,6 @@
 ---
 title: Responsibility Inventory
+category: 設計文書
 ---
 
 # MCP / Cursor / Agent Skills の責務棚卸し

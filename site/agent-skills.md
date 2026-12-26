@@ -1,5 +1,6 @@
 ---
 title: Agent Skills
+category: 利用者向け
 ---
 
 # Agent Skills

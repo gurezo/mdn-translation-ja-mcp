@@ -21,16 +21,21 @@ npm run docs:verify
 
 `docs:build` は `docs/` を削除したあと `typedoc --options typedoc.json` を実行する。出力先は `docs/`。`docs:verify` は次が欠けていれば終了コード 1 で止まる。
 
-| パス | 条件 |
-| --- | --- |
-| `docs/index.html` | 空でないファイル |
-| `docs/assets/style.css` | 空でないファイル |
-| `docs/assets/main.js` | 空でないファイル |
-| `docs/assets/search.js` | 空でないファイル |
-| `docs/assets/navigation.js` | 空でないファイル |
-| `docs/assets/icons.svg` | 空でないファイル |
-| `docs/documents/` | `.html` が 1 件以上 |
-| `docs/functions/` | `.html` が 1 件以上 |
+| パス                                          | 条件                |
+| --------------------------------------------- | ------------------- |
+| `docs/index.html`                             | 空でないファイル    |
+| `docs/assets/style.css`                       | 空でないファイル    |
+| `docs/assets/main.js`                         | 空でないファイル    |
+| `docs/assets/search.js`                       | 空でないファイル    |
+| `docs/assets/navigation.js`                   | 空でないファイル    |
+| `docs/assets/icons.svg`                       | 空でないファイル    |
+| `docs/documents/`                             | `.html` が 1 件以上 |
+| `docs/functions/`                             | `.html` が 1 件以上 |
+| `docs/documents/MCP-native_Architecture.html` | 空でないファイル    |
+
+必須ファイルの確認に加え、`docs:verify` は生成 HTML の内容も見る。`docs/index.html` に公開先 `gurezo.net/mdn-translation-ja-mcp` があること、古い案内「GitHub Pages（TypeDoc）」が無いこと、リンク文字が `site/mcp-tools.md` のようなソースパスでないこと。`docs/documents/MCP-native_Architecture.html` に `../media/mcp` と `../media/cursor` が無いこと。
+
+`docs/` 全体のバイト一致は見ない。TypeDoc の `Defined in` に生成時点の HEAD SHA が入るため、README を変えていなくても差分が出る。内容検査を `docs:verify` に置く判断は [#142](https://github.com/gurezo/mdn-translation-ja-mcp/issues/142) による。portal の取り込みも同じ `docs:verify` を実行する。
 
 CI の `docs` ジョブは、`test` ジョブの `npm run build` を待たずに同じコマンドを実行する。GitHub Actions artifact と Release asset は作らない。
 

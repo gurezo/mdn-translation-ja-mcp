@@ -195,6 +195,8 @@ HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1
 5. **`mdn_trans_replace_glossary`** — `{{glossary}}` 第 2 引数を補完する
 6. **`mdn_trans_review`** — 機械チェックする（対象ファイルは変更しない）
 
+レビュー結果だけを理由に対象ファイルは編集しません。ユーザーが明示的に修正を依頼した場合のみ指摘に沿って直し、同じ `jaFile` で再レビューして人手確認します。
+
 既存訳の同期は `mdn_sync`、レビューだけなら `mdn_review` です。手順の全体は [Translation Workflow](https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html) です。
 
 ## Cursor integration（optional）

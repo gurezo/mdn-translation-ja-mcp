@@ -82,6 +82,8 @@ npx --yes @modelcontextprotocol/inspector --cli node dist/index.js --method init
 --method tools/call --tool-name mdn_trans_review --tool-arg jaFile=files/ja/glossary/e2e_inspector/index.md
 ```
 
+`jaFile` には同じ対象の MDN URL（例: `https://developer.mozilla.org/en-US/docs/Glossary/E2E_inspector`）も渡せる。
+
 列挙: `mdn_trans_start` / `mdn_trans_commit_get` / `mdn_trans_replace_glossary` / `mdn_trans_review`
 
 呼び出し結果（structuredContent）:

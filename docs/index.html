@@ -149,7 +149,7 @@ integrations/cursor/   … optional UX
 </tbody>
 </table>
 <p><code>url</code> は <code>https://developer.mozilla.org/en-US/docs/...</code> 形式です。URL 側の <code>/docs/</code> はファイルパスに現れません。</p>
-<p><code>jaFile</code> は translated-content 内の絶対パス、または <code>files/ja/</code> からの相対パスです。MCP はエディタの「開いているファイル」を知りません。</p>
+<p><code>jaFile</code> は translated-content 内の絶対パス、<code>files/ja/</code> からの相対パス、または <code>https://developer.mozilla.org/en-US/docs/...</code> 形式の URL です。MCP はエディタの「開いているファイル」を知りません。</p>
 <p>詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Tools.html">MCP Tools</a> です。</p>
 <h2 id="mcp-resources" class="tsd-anchor-link">MCP Resources<a href="#mcp-resources" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>人手翻訳ではガイドラインを Resource から読んでください。<code>.agents/skills</code> のコピーは不要です。</p>
@@ -220,6 +220,7 @@ integrations/cursor/   … optional UX
 </tr>
 </tbody>
 </table>
+<p><code>mdn_review</code> の <code>jaFile</code> も、Tools と同じくパスまたは MDN URL を受け付けます。</p>
 <p>詳細は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Prompts.html">MCP Prompts</a> です。</p>
 <h2 id="翻訳フロー" class="tsd-anchor-link">翻訳フロー<a href="#翻訳フロー" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>翻訳の前に、fork した <code>content</code> と <code>translated-content</code> を上流へ同期し、<code>translated-content</code> で作業ブランチを切ります。<code>mdn_trans_commit_get</code> はローカルの <code>content</code> の git 履歴を読むため、同期を忘れると古い原文や古い <code>sourceCommit</code> が入ります。手順は <a href="https://gurezo.net/mdn-translation-ja-mcp/documents/Translation_Workflow.html">Translation Workflow</a> です。</p>

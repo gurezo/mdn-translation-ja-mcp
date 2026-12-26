@@ -63,4 +63,24 @@ describe("mdnTransReplaceGlossary", () => {
     expect(r.skipped).toEqual([]);
     expect(writeSpy).not.toHaveBeenCalled();
   });
+
+  it("MDN URL を jaFile に渡しても対象ファイルを置換する", () => {
+    const { contentRoot, translatedRoot, jaPath } = setupJa(
+      '本文 {{glossary("compile")}}\n',
+    );
+
+    const r = mdnTransReplaceGlossary(
+      { contentRoot, translatedRoot },
+      {
+        jaFile:
+          "https://developer.mozilla.org/en-US/docs/Glossary/E2E_glossary",
+      },
+    );
+
+    expect(r.replaced).toBe(1);
+    expect(r.jaFile).toBe(jaPath);
+    expect(fs.readFileSync(jaPath, "utf8")).toContain(
+      '{{glossary("compile", "Compile (コンパイル)")}}',
+    );
+  });
 });

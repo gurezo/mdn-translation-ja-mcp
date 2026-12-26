@@ -71,13 +71,13 @@ URL 側の `/docs/` はファイルパスに現れない。解決は [src/shared
 | 項目 | 内容 |
 | --- | --- |
 | 実装 | [src/tools/replace-glossary.ts](../src/tools/replace-glossary.ts) `mdnTransReplaceGlossary` |
-| 引数 | `jaFile`（必須。translated-content 内の絶対パス、または `files/ja/` からの相対） |
+| 引数 | `jaFile`（必須。translated-content 内の絶対パス、`files/ja/` からの相対、または `https://developer.mozilla.org/en-US/docs/...` 形式の URL） |
 | 副作用 | 1 引数 `{{glossary("id")}}` を用語 JSON に基づき第 2 引数付きへ置換して保存。置換が 0 件なら書き込まない。用語未定義の id は skipped |
 | 読み取り | 対象 `index.md` と `glossary-terms.json`（Resource `mdn://data/glossary-terms` と同一ファイル） |
 | やらないこと | 訳語の新規決定、ガイドライン本文の解釈、レビュー、LLM 実行。translated-content 外へのパスは拒否 |
 | 典型的な次の一手 | `mdn_trans_review`（Prompt `mdn_translate`） |
 
-MCP はエディタの開いているファイルを知らない。`jaFile` は呼び出し側が明示する。
+MCP はエディタの開いているファイルを知らない。`jaFile` は呼び出し側が明示する。URL を渡した場合は `files/ja/.../index.md` へ解決する。戻り値の `jaFile` は解決後の絶対パス。
 
 ### `mdn_trans_review`
 
@@ -118,6 +118,7 @@ mdn_translate（Prompt）
 ## 互換
 
 - 既存 4 Tools の **名前・引数・副作用の範囲は維持**する。改名・統合・削除はしない。
+- `jaFile` は既存のパス指定を維持したまま、MDN URL も受け付ける。
 - テキスト応答は維持する。`structuredContent` は互換な追加である。
 - stdio と Streamable HTTP は同じ Tool 集合を出す。
 

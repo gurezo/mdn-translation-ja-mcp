@@ -125,7 +125,7 @@
 </tr>
 <tr>
 <td>引数</td>
-<td><code>jaFile</code>（必須。translated-content 内の絶対パス、または <code>files/ja/</code> からの相対）</td>
+<td><code>jaFile</code>（必須。translated-content 内の絶対パス、<code>files/ja/</code> からの相対、または <code>https://developer.mozilla.org/en-US/docs/...</code> 形式の URL）</td>
 </tr>
 <tr>
 <td>副作用</td>
@@ -145,7 +145,7 @@
 </tr>
 </tbody>
 </table>
-<p>MCP はエディタの開いているファイルを知らない。<code>jaFile</code> は呼び出し側が明示する。</p>
+<p>MCP はエディタの開いているファイルを知らない。<code>jaFile</code> は呼び出し側が明示する。URL を渡した場合は <code>files/ja/.../index.md</code> へ解決する。戻り値の <code>jaFile</code> は解決後の絶対パス。</p>
 <h3 id="_-3" class="tsd-anchor-link"><code>mdn_trans_review</code><a href="#_-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <table>
 <thead>
@@ -204,6 +204,7 @@
 <h2 id="互換" class="tsd-anchor-link">互換<a href="#互換" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
 <li>既存 4 Tools の <strong>名前・引数・副作用の範囲は維持</strong>する。改名・統合・削除はしない。</li>
+<li><code>jaFile</code> は既存のパス指定を維持したまま、MDN URL も受け付ける。</li>
 <li>テキスト応答は維持する。<code>structuredContent</code> は互換な追加である。</li>
 <li>stdio と Streamable HTTP は同じ Tool 集合を出す。</li>
 </ul>

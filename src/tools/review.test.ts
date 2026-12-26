@@ -50,7 +50,7 @@ describe("mdnTransReview", () => {
     fs.mkdirSync(path.dirname(jaPath), { recursive: true });
     fs.writeFileSync(
       jaPath,
-      "---\ntitle: Audio\n---\n下さい確認して {{glossary(\"foo\")}}\n",
+      '---\ntitle: Audio\n---\n下さい確認して {{glossary("foo")}}\n',
       "utf8",
     );
 
@@ -70,5 +70,32 @@ describe("mdnTransReview", () => {
     expect(r.summaryBySkill["mozilla-l10n-glossary"]).toBe(1);
     expect(r.message).toContain("READ-ONLY: mdn_trans_review");
     expect(r.message).toContain("## japanese-style");
+  });
+
+  it("MDN URL を jaFile に渡しても対象ファイルを読み取る", () => {
+    parent = fs.mkdtempSync(path.join(os.tmpdir(), "mdn-review-"));
+    const translatedRoot = path.join(parent, "translated-content");
+    const jaRel = "files/ja/glossary/symbol/index.md";
+    const jaPath = path.join(translatedRoot, jaRel);
+    fs.mkdirSync(path.dirname(jaPath), { recursive: true });
+    fs.writeFileSync(
+      jaPath,
+      "---\ntitle: x\nl10n:\n  sourceCommit: abc123\n---\n本文はOK\n",
+      "utf8",
+    );
+    writeSpy.mockClear();
+
+    const r = mdnTransReview(
+      {
+        contentRoot: path.join(parent, "content"),
+        translatedRoot,
+      },
+      {
+        jaFile: "https://developer.mozilla.org/en-US/docs/Glossary/Symbol",
+      },
+    );
+
+    expect(r.jaFile).toBe(jaPath);
+    expect(writeSpy).not.toHaveBeenCalled();
   });
 });

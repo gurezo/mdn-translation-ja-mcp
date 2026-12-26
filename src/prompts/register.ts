@@ -57,7 +57,7 @@ export function registerTranslationPrompts(server: McpServer): void {
         jaFile: z
           .string()
           .describe(
-            "translated-content 内のパス（絶対パス、または files/ja/ からの相対）",
+            "translated-content 内のパス（絶対パス、または files/ja/ からの相対）、または https://developer.mozilla.org/en-US/docs/... 形式の URL",
           ),
       },
     },

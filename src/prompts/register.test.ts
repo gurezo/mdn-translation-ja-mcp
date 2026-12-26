@@ -105,6 +105,12 @@ describe("MCP translation prompts", () => {
       arguments: { jaFile: SAMPLE_JA_FILE },
     });
     expect(promptText(review)).toContain(SAMPLE_JA_FILE);
+
+    const reviewByUrl = await client.getPrompt({
+      name: "mdn_review",
+      arguments: { jaFile: SAMPLE_URL },
+    });
+    expect(promptText(reviewByUrl)).toContain(SAMPLE_URL);
   });
 
   it("各 Prompt 本文に Tool 名と Resource URI が含まれる", async () => {

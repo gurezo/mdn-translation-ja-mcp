@@ -148,7 +148,7 @@ HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1
 
 `url` は `https://developer.mozilla.org/en-US/docs/...` 形式です。URL 側の `/docs/` はファイルパスに現れません。
 
-`jaFile` は translated-content 内の絶対パス、または `files/ja/` からの相対パスです。MCP はエディタの「開いているファイル」を知りません。
+`jaFile` は translated-content 内の絶対パス、`files/ja/` からの相対パス、または `https://developer.mozilla.org/en-US/docs/...` 形式の URL です。MCP はエディタの「開いているファイル」を知りません。
 
 詳細は [MCP Tools](https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Tools.html) です。
 
@@ -177,6 +177,8 @@ HTTP は公開後、環境変数を渡して `npx -y -p mdn-translation-ja-mcp@1
 | `mdn_translate` | `url` | 翻訳開始からレビューまでの標準フロー |
 | `mdn_sync` | `url` | 既存訳の `l10n.sourceCommit` 同期 |
 | `mdn_review` | `jaFile` | 機械レビューと人手確認項目 |
+
+`mdn_review` の `jaFile` も、Tools と同じくパスまたは MDN URL を受け付けます。
 
 詳細は [MCP Prompts](https://gurezo.net/mdn-translation-ja-mcp/documents/MCP_Prompts.html) です。
 

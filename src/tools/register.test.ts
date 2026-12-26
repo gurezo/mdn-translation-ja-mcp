@@ -166,4 +166,29 @@ describe("MCP translation tools", () => {
     expect(Array.isArray(sc.findings)).toBe(true);
     expect(sc.summaryBySkill).toEqual(expect.any(Object));
   });
+
+  it("mdn_trans_replace_glossary と mdn_trans_review は MDN URL を jaFile として受け付ける", async () => {
+    await client.callTool({
+      name: "mdn_trans_start",
+      arguments: { url: SAMPLE_URL, overwrite: true },
+    });
+
+    const glossary = await client.callTool({
+      name: "mdn_trans_replace_glossary",
+      arguments: { jaFile: SAMPLE_URL },
+    });
+    expect(glossary.isError).toBeFalsy();
+    const glossarySc = glossary.structuredContent as Record<string, unknown>;
+    expect(glossarySc.replaced).toBe(1);
+    expect(String(glossarySc.jaFile)).toContain(JA_REL);
+
+    const review = await client.callTool({
+      name: "mdn_trans_review",
+      arguments: { jaFile: SAMPLE_URL },
+    });
+    expect(review.isError).toBeFalsy();
+    const reviewSc = review.structuredContent as Record<string, unknown>;
+    expect(reviewSc.readsFileOnly).toBe(true);
+    expect(String(reviewSc.jaFile)).toContain(JA_REL);
+  });
 });

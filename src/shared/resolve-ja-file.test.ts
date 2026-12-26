@@ -57,4 +57,76 @@ describe("resolveJaFile", () => {
       /translated-content の外/,
     );
   });
+
+  it("Glossary の MDN URL を files/ja 配下へ解決する", () => {
+    const r = roots();
+    expect(
+      resolveJaFile(
+        r,
+        "https://developer.mozilla.org/en-US/docs/Glossary/Symbol",
+      ),
+    ).toBe(
+      path.join(
+        r.translatedRoot,
+        "files",
+        "ja",
+        "glossary",
+        "symbol",
+        "index.md",
+      ),
+    );
+  });
+
+  it("Web/API の MDN URL も files/ja 配下へ解決する", () => {
+    const r = roots();
+    expect(
+      resolveJaFile(
+        r,
+        "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+      ),
+    ).toBe(
+      path.join(
+        r.translatedRoot,
+        "files",
+        "ja",
+        "web",
+        "api",
+        "fetch_api",
+        "index.md",
+      ),
+    );
+  });
+
+  it("末尾スラッシュ付きの MDN URL を受け入れる", () => {
+    const r = roots();
+    expect(
+      resolveJaFile(
+        r,
+        "https://developer.mozilla.org/en-US/docs/Glossary/Symbol/",
+      ),
+    ).toBe(
+      path.join(
+        r.translatedRoot,
+        "files",
+        "ja",
+        "glossary",
+        "symbol",
+        "index.md",
+      ),
+    );
+  });
+
+  it("developer.mozilla.org 以外の URL はエラー", () => {
+    const r = roots();
+    expect(() =>
+      resolveJaFile(r, "https://example.com/en-US/docs/Glossary/Symbol"),
+    ).toThrow(/developer\.mozilla\.org/);
+  });
+
+  it("/en-US/docs/ が含まれない URL はエラー", () => {
+    const r = roots();
+    expect(() =>
+      resolveJaFile(r, "https://developer.mozilla.org/en-US/plus/"),
+    ).toThrow(/\/en-US\/docs\//);
+  });
 });

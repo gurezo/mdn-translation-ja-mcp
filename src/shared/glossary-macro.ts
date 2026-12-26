@@ -1,6 +1,6 @@
-/** {{glossary("id")}} または {{glossary('id')}}（1引数のみ） */
+/** {{glossary("id")}} / {{Glossary("id")}} または単引用符（1引数のみ） */
 const SINGLE_ARG_GLOSSARY =
-  /\{\{\s*glossary\s*\(\s*(["'])([^"']+)\1\s*\)\s*\}\}/g;
+  /\{\{\s*(glossary)\s*\(\s*(["'])([^"']+)\2\s*\)\s*\}\}/gi;
 
 export type GlossaryMacroMatch = {
   full: string;
@@ -17,7 +17,7 @@ export function findSingleArgGlossaryMacros(
   while ((m = SINGLE_ARG_GLOSSARY.exec(body)) !== null) {
     out.push({
       full: m[0],
-      termId: m[2],
+      termId: m[3],
       index: m.index,
     });
   }
@@ -30,9 +30,10 @@ export function replaceGlossarySecondArgs(
 ): { next: string; replaced: number; skipped: string[] } {
   const skipped: string[] = [];
   let replaced = 0;
+  SINGLE_ARG_GLOSSARY.lastIndex = 0;
   const next = body.replace(
     SINGLE_ARG_GLOSSARY,
-    (full, _quote: string, termId: string) => {
+    (full, macroName: string, _quote: string, termId: string) => {
       const second = resolveSecondArg(termId);
       if (second === undefined) {
         skipped.push(termId);
@@ -40,7 +41,7 @@ export function replaceGlossarySecondArgs(
       }
       replaced += 1;
       const safeSecond = second.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-      return `{{glossary("${termId}", "${safeSecond}")}}`;
+      return `{{${macroName}("${termId}", "${safeSecond}")}}`;
     },
   );
   return { next, replaced, skipped };

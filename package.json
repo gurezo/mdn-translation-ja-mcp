@@ -11,6 +11,7 @@
     "inspect": "npx --yes @modelcontextprotocol/inspector node dist/index.js",
     "mdn:trans:review": "node dist/cli/review.js",
     "setup:translated-content-cursor": "node scripts/setup-translated-content-cursor.mjs",
+    "doctor": "node scripts/doctor.mjs",
     "docs:clean": "rm -rf docs",
     "docs:build": "npm run docs:clean && typedoc --options typedoc.json",
     "docs:publish": "npm run docs:build",

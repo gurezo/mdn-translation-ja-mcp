@@ -77,9 +77,12 @@ git clone https://github.com/gurezo/mdn-translation-ja-mcp.git
 cd mdn-translation-ja-mcp
 npm install
 npm run build
+npm run doctor
 ```
 
 `dist/index.js`（stdio）と `dist/http.js`（Streamable HTTP）が生成されます。チャットのエージェントのために **`npm start` を手動で走らせる必要はありません**。クライアントが MCP 設定経由でサーバーを起動します。`npm start` / `npm run start:http` は単体確認用です。
+
+`npm run doctor` は Node.js のバージョン、`dist/` の有無、`content` / `translated-content` と `files/en-us` / `files/ja`、`content` が git リポジトリかを一括で確認します。問題があるときは原因と次の操作を日本語で表示します。ビルド前でも実行できます。
 
 ### サーバー登録
 
@@ -237,9 +240,10 @@ npm run docs:publish
 | MCP が起動しない / `Cannot find module` | `npm run build` 済みか。stdio のときは `args` のパスが **`dist/index.js` の絶対パス**か。 |
 | `dist/index.js` が無い | リポジトリルートで `npm install` と `npm run build`。 |
 | ワークスペースが解決できない | `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は **両方**セットするか、**両方**未設定にする。 |
-| `content` / `translated-content` が見つからない | 環境変数を絶対パスで指定しているか。省略している場合は、サーバープロセスの cwd の親に両方があるか。 |
+| `content` / `translated-content` が見つからない | 環境変数を絶対パスで指定しているか。省略している場合は、サーバープロセスの cwd の親に両方があるか。`files/en-us` / `files/ja` があるかも見る。`npm run doctor` で一括確認できる。 |
+| 名前だけの空フォルダでエラーになる | `content` には `files/en-us`、`translated-content` には `files/ja` がディレクトリとして必要。fork したリポジトリを clone し直す。 |
 | `mdn_trans_commit_get` が git 関連で失敗する | `content` が **fork した [mdn/content](https://github.com/mdn/content) を clone** したリポジトリか、対象ファイルが追跡されているか。 |
-| Node のバージョンエラー | `package.json` の `engines` は `node >= 24`。 |
+| Node のバージョンエラー | `package.json` の `engines` は `node >= 24`。`npm run doctor` でも確認できる。 |
 | `mdn_trans_review` がシェルで見つからない | **MCP ツールとして呼ぶ**（`npm start` では解決しない）。クライアントにサーバーが接続済みか。フォールバック: `npm run mdn:trans:review -- --jaFile=files/ja/.../index.md` |
 
 ## ライセンスと第三者表記

@@ -34,7 +34,7 @@ Claude Desktop の custom connector は Anthropic 側から公開 HTTPS へつ�
 
 MCP サーバーを登録するだけです。`.cursor/rules` や `.cursor/skills` は不要です。
 
-環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は、絶対パスで両方指定することを推奨します。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存します。片方だけは不可です。
+環境変数 `MDN_CONTENT_ROOT` と `MDN_TRANSLATED_CONTENT_ROOT` は、絶対パスで両方指定することを推奨します。両方未設定のときは兄弟ディレクトリ解決になり、サーバープロセスの cwd に依存します。片方だけは不可です。解決した `content` には `files/en-us`、`translated-content` には `files/ja` がディレクトリとして必要です。名前だけの空フォルダではエラーになります。
 
 省略時の cwd の目安は次のとおりです。
 

@@ -64,7 +64,9 @@ describe.skipIf(!fs.existsSync(DIST_INDEX))(
       fs.mkdirSync(path.join(contentRoot, path.dirname(EN_REL)), {
         recursive: true,
       });
-      fs.mkdirSync(translatedRoot, { recursive: true });
+      fs.mkdirSync(path.join(translatedRoot, "files", "ja"), {
+        recursive: true,
+      });
       fs.writeFileSync(
         path.join(contentRoot, EN_REL),
         '---\ntitle: E2E stdio\n---\n{{glossary("compile")}}\n',

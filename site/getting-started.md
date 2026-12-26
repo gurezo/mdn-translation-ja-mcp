@@ -149,3 +149,5 @@ After（日本語訳）:
 ```markdown
 **HTML** (HyperText Markup Language) は、ウェブページの構造を指定する記述言語です。
 ```
+
+導入や接続で止まったときは [Troubleshooting](./troubleshooting.md) を見てください。

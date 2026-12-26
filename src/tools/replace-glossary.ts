@@ -7,7 +7,7 @@ import { getGlossaryTermsPath } from "../shared/paths.js";
 import { resolveJaFile } from "../shared/resolve-ja-file.js";
 
 export type ReplaceGlossaryArgs = {
-  /** translated-content 配下の絶対パス、または files/ja/... からの相対パス */
+  /** translated-content 配下の絶対パス、files/ja/... からの相対パス、または MDN ドキュメント URL */
   jaFile: string;
 };
 

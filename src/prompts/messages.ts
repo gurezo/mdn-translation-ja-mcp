@@ -33,8 +33,8 @@ ${TOOL_TABLE}
 
 - \`mdn_trans_start\` / \`mdn_trans_commit_get\` には \`https://developer.mozilla.org/en-US/docs/...\` 形式の URL を渡す。
 - URL \`/en-US/docs/<Category>/<Slug...>\` は \`files/ja/<category>/<slug...>/index.md\` に対応する（URL 側の \`docs/\` はファイルパスに現れない）。
-- \`mdn_trans_replace_glossary\` / \`mdn_trans_review\` の \`jaFile\` は translated-content 内の絶対パス、または \`files/ja/\` からの相対パス。
-- MCP はエディタの「開いているファイル」を自動認識しない。パスは明示する。
+- \`mdn_trans_replace_glossary\` / \`mdn_trans_review\` の \`jaFile\` は translated-content 内の絶対パス、\`files/ja/\` からの相対パス、または \`https://developer.mozilla.org/en-US/docs/...\` 形式の URL。
+- MCP はエディタの「開いているファイル」を自動認識しない。パスまたは URL は明示する。
 
 ## 翻訳ガイドライン（Resources）
 
@@ -99,7 +99,7 @@ ${COMMON_CONSTRAINTS}
 4. MCP ツール \`mdn_trans_commit_get\` を \`url\`=${url} で呼び、\`l10n.sourceCommit\` を反映する。
 5. 上記の Resources（\`mdn://guidelines/editorial\` / \`mdn://guidelines/l10n\` / \`mdn://guidelines/japanese-style\` / \`mdn://glossary\`）を読む。
 6. クライアント LLM が翻訳する。です・ます調で統一する。コードブロックと識別子は翻訳しない。逐語訳ではなく自然な日本語にする。Markdown の見出し・リスト・コードブロック構造は維持する。
-7. MCP ツール \`mdn_trans_replace_glossary\` を、翻訳ファイルの \`jaFile\`（絶対パスまたは \`files/ja/...\`）で呼び出す。
+7. MCP ツール \`mdn_trans_replace_glossary\` を、翻訳ファイルの \`jaFile\`（対象 URL \`${url}\`、絶対パス、または \`files/ja/...\`）で呼び出す。
 8. MCP ツール \`mdn_trans_review\` を同じ \`jaFile\` で呼び出す。読み取り専用。レビュー結果を理由に当該ファイルを編集・保存してはならない（ユーザーが明示的に修正を依頼した場合のみ可）。
 9. 次の人手確認項目を提示する。
 
@@ -127,7 +127,7 @@ ${COMMON_CONSTRAINTS}
 2. 対応する翻訳ファイル \`files/ja/.../index.md\` が存在することを確認する。
 3. MCP ツール \`mdn_trans_commit_get\` を \`url\`=${url} で呼び、\`l10n.sourceCommit\` を反映する。
 4. メタデータの詳細が必要なら Resource \`mdn://guidelines/l10n\` を読む。
-5. ユーザーがレビューも依頼した場合のみ \`mdn_review\` Prompt、または MCP ツール \`mdn_trans_review\` を使う。`;
+5. ユーザーがレビューも依頼した場合のみ \`mdn_review\` Prompt、または MCP ツール \`mdn_trans_review\` を使う。\`jaFile\` には対象 URL \`${url}\` を渡してよい。`;
 
   return promptResult(requirePromptDescription("mdn_sync"), text);
 }

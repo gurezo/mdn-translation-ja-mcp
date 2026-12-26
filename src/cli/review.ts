@@ -29,6 +29,9 @@ function main() {
       "用法: npm run mdn:trans:review -- --jaFile=files/ja/.../index.md",
     );
     console.error(
+      "  または --jaFile=https://developer.mozilla.org/en-US/docs/...",
+    );
+    console.error(
       "環境変数 MDN_CONTENT_ROOT と MDN_TRANSLATED_CONTENT_ROOT を設定するか、",
     );
     console.error(

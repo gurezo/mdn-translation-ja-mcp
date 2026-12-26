@@ -18,6 +18,7 @@ const REVIEW_READ_ONLY_BANNER = [
 ].join("\n");
 
 export type ReviewArgs = {
+  /** translated-content 配下の絶対パス、files/ja/... からの相対パス、または MDN ドキュメント URL */
   jaFile: string;
 };
 

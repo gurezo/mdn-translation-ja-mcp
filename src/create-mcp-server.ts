@@ -92,7 +92,7 @@ export function createMcpServer(): McpServer {
         jaFile: z
           .string()
           .describe(
-            "translated-content 内のパス（絶対パス、または files/ja/ からの相対）",
+            "translated-content 内のパス（絶対パス、または files/ja/ からの相対）、または https://developer.mozilla.org/en-US/docs/... 形式の URL",
           ),
       },
     },
@@ -126,7 +126,7 @@ export function createMcpServer(): McpServer {
         jaFile: z
           .string()
           .describe(
-            "読み取り対象。translated-content 内のパス（絶対パス、または files/ja/ からの相対）。このファイルは変更しない。",
+            "読み取り対象。translated-content 内のパス（絶対パス、または files/ja/ からの相対）、または https://developer.mozilla.org/en-US/docs/... 形式の URL。このファイルは変更しない。",
           ),
       },
     },
